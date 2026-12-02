@@ -55,6 +55,9 @@
 .wh-big svg{width:34px;height:34px;flex:none}
 .wh-big small{display:block;font-size:.82rem;font-weight:600;opacity:.92;letter-spacing:0}
 .wh-big span{text-align:start;line-height:1.15}
+.st-intro .wh-big{margin:0 auto 22px}
+.st-intro.has-deck .wh-big{margin:0 0 22px}
+@media (max-width:760px){.st-intro.has-deck .wh-big{margin:0 auto 18px}}
 .wh-fab{position:fixed;left:16px;bottom:16px;z-index:2500;width:62px;height:62px;border-radius:50%;border:3px solid #fff;background:${RED};color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 28px -8px rgba(224,20,30,.75)}
 .wh-fab svg{width:32px;height:32px}
 .wh-b[hidden],.wh-fab[hidden]{display:none}
@@ -253,8 +256,8 @@
     const big = el('button', 'wh-big'); big.type = 'button';
     const draw = () => { big.innerHTML = icon + '<span></span>'; const s = big.querySelector('span'); s.appendChild(document.createTextNode(t('btn'))); s.appendChild(el('small', null, t('sub'))); };
     draw(); big.addEventListener('click', start);
-    const title = document.querySelector('.hs-title');
-    if (title) title.after(big);
+    const hero = document.querySelector('.st-intro-inner > div'), title = document.querySelector('.hs-title');
+    if (hero) hero.prepend(big); else if (title) title.after(big);
     const fab = el('button', 'wh-fab'); fab.type = 'button'; fab.innerHTML = icon; fab.setAttribute('aria-label', t('btn'));
     fab.addEventListener('click', start); document.body.appendChild(fab);
     // Only show the small floating whistle once the big one scrolls off screen
