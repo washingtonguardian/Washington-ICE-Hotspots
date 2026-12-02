@@ -7,6 +7,8 @@
   const TX = {
     get: { en: 'Get the app', es: 'Instala la app', ar: 'ثبّت التطبيق', fa: 'نصب برنامه' },
     ios: { en: 'Tap the Share button, then "Add to Home Screen".', es: 'Toca Compartir y luego "Agregar a inicio".', ar: 'اضغط زر المشاركة ثم "إضافة إلى الشاشة الرئيسية".', fa: 'دکمه اشتراک را بزنید، سپس «افزودن به صفحه اصلی».' },
+    scan: { en: 'Scan with your phone to open the app.', es: 'Escanea con tu teléfono para abrir la app.', ar: 'امسح الرمز بهاتفك لفتح التطبيق.', fa: 'با گوشی خود اسکن کنید تا برنامه باز شود.' },
+    install: { en: 'Install on this device', es: 'Instalar en este dispositivo', ar: 'ثبّت على هذا الجهاز', fa: 'نصب روی این دستگاه' },
     hide: { en: 'Hide', es: 'Ocultar', ar: 'إخفاء', fa: 'پنهان' },
     on: { en: 'Turn on alerts', es: 'Activar alertas', ar: 'تفعيل التنبيهات', fa: 'روشن کردن هشدارها' },
     live: { en: 'Alerts on', es: 'Alertas activas', ar: 'التنبيهات مفعّلة', fa: 'هشدارها روشن' },
@@ -85,6 +87,10 @@
 .ap-btn img{width:24px;height:24px;border-radius:7px;background:#fff}
 .ap-x{position:fixed;right:10px;bottom:62px;z-index:2501;font:inherit;font-size:.75rem;color:#555;background:#fff;border:1px solid #ddd;border-radius:999px;padding:3px 9px;cursor:pointer}
 .ap-tip{position:fixed;right:16px;bottom:74px;z-index:2501;max-width:260px;background:#111;color:#fff;font-size:.92rem;line-height:1.35;padding:12px 14px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.ap-tip .ap-qr{display:block;width:180px;height:180px;margin:0 auto 10px;image-rendering:pixelated;background:#fff;border-radius:8px}
+.ap-tip p{margin:0;text-align:center}
+.ap-tip p+p{margin-top:8px}
+.ap-inst{display:block;width:100%;margin-top:10px;background:#e0141e;color:#fff;border:0;border-radius:999px;padding:9px 12px;font:inherit;font-weight:700;cursor:pointer}
 @keyframes apIn{from{transform:translateY(30px);opacity:0}}
 @media (prefers-reduced-motion:reduce){.ap-btn{animation:none}}`;
 
@@ -96,11 +102,20 @@
     const x = document.createElement('button'); x.type = 'button'; x.className = 'ap-x'; x.textContent = t('hide');
     const done = () => { b.remove(); x.remove(); const tip = document.querySelector('.ap-tip'); if (tip) tip.remove(); };
     x.addEventListener('click', () => { try { localStorage.setItem('app-btn-hidden', '1'); } catch (e) {} done(); document.documentElement.classList.add('al-solo'); });
-    b.addEventListener('click', async () => {
-      if (deferred) { deferred.prompt(); const r = await deferred.userChoice; deferred = null; if (r && r.outcome === 'accepted') done(); return; }
+    b.addEventListener('click', () => {
       let tip = document.querySelector('.ap-tip');
       if (tip) { tip.remove(); return; }
-      tip = document.createElement('div'); tip.className = 'ap-tip'; tip.textContent = t('ios'); document.body.appendChild(tip);
+      tip = document.createElement('div'); tip.className = 'ap-tip';
+      const img = document.createElement('img'); img.className = 'ap-qr'; img.alt = 'QR code'; img.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACUAAAAlAQAAAADt5R2uAAAA6UlEQVR42gHeACH/Af8AAAD5AgAAAAAAAMBmSLAYAh8UzMfAAvLbIl2AAgDuuWAAAgAGBoAAAg4EEMOAAuEIUNlAAP/B9L/4AdCosyUoAdzOF/GmAeMdDVAbAufcz+/gAM1VDwj4Afbu9szyAuWL458gAv4W1+HAAMIoLQnYAdPdIVE2Aflg5Dy/AuJFkwcABPzYsX84Aup6/ekgBB57yCDMBPFs71jMAN1i7wGYAP/PcZ0YAMBkphU4Ah/osgdAAvL9EiRgAgAR80zAAgD4WMZgAg4TCSOABOHnbfCdAf8AAAD5AgAAAAAANDFakrDGevsAAAAASUVORK5CYII=';
+      const p1 = document.createElement('p'); p1.textContent = t('scan');
+      tip.appendChild(img); tip.appendChild(p1);
+      if (ios) { const p2 = document.createElement('p'); p2.textContent = t('ios'); tip.appendChild(p2); }
+      if (deferred) {
+        const ib = document.createElement('button'); ib.type = 'button'; ib.className = 'ap-inst'; ib.textContent = t('install');
+        ib.addEventListener('click', async () => { if (!deferred) return; deferred.prompt(); const r = await deferred.userChoice; deferred = null; if (r && r.outcome === 'accepted') done(); });
+        tip.appendChild(ib);
+      }
+      document.body.appendChild(tip);
     });
     document.body.appendChild(b); document.body.appendChild(x);
   }
