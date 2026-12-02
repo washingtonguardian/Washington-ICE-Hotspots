@@ -21,9 +21,10 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin === location.origin) {
+    // If GitHub answers with an error (it can for a minute while a new version deploys), show the saved copy instead.
     e.respondWith(fetch(req, { cache: 'no-cache' }).then((res) => {
-      if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }
-      return res;
+      if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); return res; }
+      return caches.match(req, { ignoreSearch: true }).then((hit) => hit || res);
     }).catch(() => caches.match(req, { ignoreSearch: true }).then((hit) => hit || (req.mode === 'navigate' ? caches.match('index.html') : Response.error()))));
   } else if (CDN.test(req.url)) {
     e.respondWith(caches.match(req).then((hit) => {
