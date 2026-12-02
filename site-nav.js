@@ -21,6 +21,7 @@
     ["cameras", "Road cameras", "Cámaras de carretera"],
     ["locate", "Find someone detained", "Buscar a alguien detenido"],
     ["plates", "Your car and plates", "Tu auto y placas"],
+    ["whistle", "Whistle", "Silbato"],
     ["help", "Get help", "Pedir ayuda"],
     ["st-stories", "Stories", "Historias"],
     ["report", "Report a sighting", "Reportar un avistamiento"]
@@ -43,6 +44,7 @@
     "cameras": '<path d="M3 7h12v10H3z"/><path d="M15 10l6-3v10l-6-3"/>',
     "locate": '<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/>',
     "plates": '<path d="M5 16l1.5-6h11L19 16"/><rect x="3" y="16" width="18" height="4" rx="1"/><circle cx="7" cy="20" r="1"/><circle cx="17" cy="20" r="1"/>',
+    "whistle": '<circle cx="9" cy="14" r="6"/><path d="M13.5 10H22v4h-4"/><path d="M9 8V4"/><path d="M5 5.5 6.5 8"/><path d="M13 5.5 11.5 8"/>',
     "help": '<path d="M4 18v-5a8 8 0 0 1 16 0v5"/><rect x="2" y="14" width="4" height="6" rx="1"/><rect x="18" y="14" width="4" height="6" rx="1"/>',
     "st-stories": '<path d="M4 4h10l6 6v10H4z"/><path d="M14 4v6h6M8 14h8M8 17h5"/>',
     "report": '<path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/>'
