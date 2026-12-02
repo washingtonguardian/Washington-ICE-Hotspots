@@ -2,9 +2,9 @@
    Site files: always try the network first (so updates show right away), fall back to the saved copy offline.
    Libraries and fonts from CDNs: use the saved copy, refresh it in the background.
    Anything else (Wikipedia, form posts): network only. */
-const CACHE = 'wa-ice-v1', META = 'wa-ice-meta';
+const CACHE = 'wa-ice-v2', META = 'wa-ice-meta';
 const SHELL = ['./', 'index.html', 'data.json', 'news.json', 'social.json', 'stories.json', 'school-board.json',
-  'stories-widget.js', 'schools-widget.js', 'site-nav.js', 'motion.js', 'map3d.js', 'visuals.js', 'expand.js', 'app.js',
+  'stories-widget.js', 'schools-widget.js', 'site-nav.js', 'motion.js', 'map3d.js', 'visuals.js', 'expand.js', 'app.js', 'whistle.js', 'whistle.json',
   'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 const CDN = /^https:\/\/(cdnjs\.cloudflare\.com|cdn\.jsdelivr\.net|unpkg\.com|fonts\.googleapis\.com|fonts\.gstatic\.com)\//;
 
@@ -42,6 +42,7 @@ const metaSet = async (k, v) => (await caches.open(META)).put('meta/' + k, new R
 
 async function checkNew() {
   if (!(await metaGet('enabled')) || Notification.permission !== 'granted') return;
+  await checkWhistle();
   let rows;
   try { rows = await (await fetch('data.json', { cache: 'no-cache' })).json(); } catch (e) { return; }
   if (!Array.isArray(rows)) return;
@@ -55,6 +56,23 @@ async function checkNew() {
   const title = fresh.length === 1 ? 'New ICE report: ' + (fresh[0].town || 'Washington') : fresh.length + ' new ICE reports';
   const body = fresh.length === 1 ? [fresh[0].title, fresh[0].date, fresh[0].source_kind].filter(Boolean).join(' · ') : towns.slice(0, 6).join(', ');
   await self.registration.showNotification(title, { body, icon: 'icon-192.png', badge: 'icon-192.png', tag: 'wa-ice-new', renotify: true, data: { url: './#list' } });
+}
+
+/* Confirmed whistle alerts (whistle.json): a louder notification that stays until tapped, for alerts under 3 hours old. */
+async function checkWhistle() {
+  let rows;
+  try { rows = await (await fetch('whistle.json', { cache: 'no-cache' })).json(); } catch (e) { return; }
+  if (!Array.isArray(rows)) return;
+  const seen = new Set((await metaGet('whistle-seen')) || []);
+  const fresh = rows.filter((r) => r && r.id && r.time && !seen.has(r.id) && Date.now() - Date.parse(r.time) < 3 * 3600 * 1000);
+  await metaSet('whistle-seen', rows.map((r) => r && r.id).filter(Boolean).slice(-200));
+  for (const r of fresh) {
+    await self.registration.showNotification('🚨 Whistle alert' + (r.town ? ': ' + r.town : ''), {
+      body: [r.note || 'ICE encounter reported. Tap for the map.', new Date(r.time).toLocaleTimeString('en-US', { timeZone: 'America/Los_Angeles', hour: 'numeric', minute: '2-digit' })].join(' · '),
+      icon: 'icon-192.png', badge: 'icon-192.png', tag: 'wa-ice-whistle-' + r.id, requireInteraction: true, vibrate: [500, 250, 500, 250, 500],
+      data: { url: r.lat && r.lng ? 'https://maps.google.com/?q=' + r.lat + ',' + r.lng : './#top' }
+    });
+  }
 }
 
 self.addEventListener('message', (e) => {
