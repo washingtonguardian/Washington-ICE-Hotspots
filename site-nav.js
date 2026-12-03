@@ -10,6 +10,7 @@
     ["help", "Get help", "Pedir ayuda"],
     ["whistle", "Whistle", "Silbato"],
     ["schools", "High school students", "Estudiantes de preparatoria"],
+    ["chat", "Chat room", "Sala de chat"],
     ["active", "Active sighting", "Avistamiento activo"],
     ["totals", "Totals", "Totales"],
     ["map3d", "Map", "Mapa"],
@@ -23,7 +24,6 @@
     ["locate", "Find someone detained", "Buscar a alguien detenido"],
     ["plates", "Your car and plates", "Tu auto y placas"],
     ["st-stories", "Stories", "Historias"],
-    ["chat", "Chat room", "Sala de chat"],
     ["stopice", "StopICE reports", "Reportes de StopICE"],
     ["stopice-plates", "Plate tracker", "Rastreador de placas"],
     ["report", "Report a sighting", "Reportar un avistamiento"]
