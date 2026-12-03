@@ -1,0 +1,18 @@
+name: Pull StopICE.net reports
+on:
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 stopice_pull.py
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add stopice.json stopice-plates.json
+          git diff --cached --quiet || (git commit -m "Update StopICE.net reports" && git push)
