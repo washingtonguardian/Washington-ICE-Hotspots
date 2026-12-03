@@ -1,4 +1,4 @@
-/* Left sidebar navigation, right-to-left support for Arabic and Farsi,
+/* Slide-out menu (opens from the Menu button, closes when you pick a section, click outside, or press Esc), right-to-left support for Arabic and Farsi,
    and keeps the "Report a sighting" section at the bottom of the page. */
 (function () {
   function lang() { try { var s = localStorage.getItem("site-lang"); return ["es", "ar", "fa"].indexOf(s) >= 0 ? s : "en"; } catch (e) { return "en"; } }
@@ -56,16 +56,17 @@
   }
 
   var css = ""
-    + "#sn-bar{position:fixed;top:0;left:0;bottom:0;width:220px;z-index:900;background:#fff;border-right:2px solid #e5e5e5;overflow-y:auto;padding:70px 10px 20px;box-sizing:border-box;font-family:'Source Sans 3',system-ui,sans-serif;transition:transform .25s ease}"
+    + "#sn-bar{position:fixed;top:0;left:0;bottom:0;width:220px;z-index:900;background:#fff;border-right:2px solid #e5e5e5;overflow-y:auto;padding:70px 10px 20px;box-sizing:border-box;font-family:'Source Sans 3',system-ui,sans-serif;transform:translateX(-100%);visibility:hidden;box-shadow:4px 0 24px rgba(0,0,0,.18);transition:transform .32s cubic-bezier(.2,.8,.2,1),visibility 0s linear .32s;overscroll-behavior:contain}"
+    + "#sn-bar.open{transform:none;visibility:visible;transition:transform .32s cubic-bezier(.2,.8,.2,1),visibility 0s}"
+    + "#sn-dim{position:fixed;inset:0;z-index:899;background:rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .3s}"
+    + "#sn-dim.on{opacity:1;pointer-events:auto}"
     + "#sn-bar h3{margin:0 8px 10px;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:#d10000}"
     + "#sn-bar a{display:flex;align-items:center;gap:10px;padding:9px 12px;margin:2px 0;border-radius:10px;color:#000;text-decoration:none;font-weight:700;font-size:1rem;line-height:1.25}"
     + ".sn-ic{flex:0 0 22px;width:22px;height:22px;fill:none;stroke:#d10000;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}"
     + "#sn-bar a.on .sn-ic{stroke:#fff}"
     + "#sn-bar a:hover,#sn-bar a:focus{background:#fdeaea;outline:none}"
     + "#sn-bar a.on{background:#d10000;color:#fff}"
-    + "#sn-btn{display:none;position:fixed;top:14px;left:14px;z-index:1001;font:inherit;font-weight:700;font-size:15px;background:#d10000;color:#fff;border:0;border-radius:999px;padding:8px 14px;cursor:pointer}"
-    + "@media (min-width:900px){body{padding-left:220px}}"
-    + "@media (max-width:899px){#sn-btn{display:block}#sn-bar{transform:translateX(-100%);box-shadow:4px 0 20px rgba(0,0,0,.15)}#sn-bar.open{transform:none}}"
+    + "#sn-btn{display:block;position:fixed;top:14px;left:14px;z-index:1001;font:inherit;font-weight:700;font-size:15px;background:#d10000;color:#fff;border:0;border-radius:999px;padding:8px 14px;cursor:pointer}"
     + "#sn-report-wrap{padding-top:0}"
     + "html[dir=rtl] #sn-bar,html[dir=rtl] #sn-btn{direction:rtl}";
 
@@ -104,19 +105,28 @@
     btn.setAttribute("aria-controls", "sn-bar");
     btn.setAttribute("aria-expanded", "false");
     btn.textContent = L === "es" ? "☰ Menú" : "☰ Menu";
+    var dim = document.createElement("div");
+    dim.id = "sn-dim";
+    document.body.appendChild(dim);
     document.body.appendChild(bar);
     document.body.appendChild(btn);
 
-    btn.addEventListener("click", function () {
-      var open = bar.classList.toggle("open");
+    var label = L === "es" ? "☰ Menú" : "☰ Menu", closeLabel = L === "es" ? "✕ Cerrar" : "✕ Close";
+    function setOpen(open) {
+      bar.classList.toggle("open", open);
+      dim.classList.toggle("on", open);
       btn.setAttribute("aria-expanded", open ? "true" : "false");
-    });
+      btn.textContent = open ? closeLabel : label;
+    }
+    btn.addEventListener("click", function () { setOpen(!bar.classList.contains("open")); });
+    dim.addEventListener("click", function () { setOpen(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") setOpen(false); });
     bar.addEventListener("click", function (e) {
       var a = e.target.closest("a");
       if (!a) return;
       var el = document.getElementById(a.getAttribute("href").slice(1));
       if (el) { e.preventDefault(); reveal(el); history.replaceState(null, "", a.getAttribute("href")); }
-      bar.classList.remove("open"); btn.setAttribute("aria-expanded", "false");
+      setOpen(false);
     });
 
     render();
