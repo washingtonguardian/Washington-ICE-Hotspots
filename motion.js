@@ -13,6 +13,8 @@ html{scroll-behavior:smooth}
 .mo-kb{overflow:hidden}
 .mo-kb>img,img.mo-kbimg{animation:mo-kb 14s ease-in-out infinite alternate;transform-origin:center;will-change:transform}
 .mo-kb:nth-of-type(2n)>img{animation-name:mo-kb2}
+.mo-kb>img,img.mo-kbimg{animation-play-state:paused}
+.mo-kb.mo-on>img,img.mo-kbimg.mo-on{animation-play-state:running}
 @keyframes mo-kb{from{transform:scale(1) translate(0,0)}to{transform:scale(1.12) translate(-2%,-2%)}}
 @keyframes mo-kb2{from{transform:scale(1.12) translate(2%,1%)}to{transform:scale(1) translate(0,0)}}
 .hs button,.st-btn,.hs-seg button{transition:transform .12s ease,background-color .2s,color .2s}
@@ -43,6 +45,11 @@ html{scroll-behavior:smooth}
       }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' })
     : null;
 
+  // Only run the photo zoom while a photo is on screen.
+  const kb = 'IntersectionObserver' in window
+    ? new IntersectionObserver((entries) => entries.forEach((e) => e.target.classList.toggle('mo-on', e.isIntersecting)))
+    : null;
+
   const prep = (root) => {
     if (!io) return;
     root.querySelectorAll(BLOCKS).forEach((el, i) => {
@@ -60,8 +67,8 @@ html{scroll-behavior:smooth}
       if (seen.has(img)) return;
       seen.add(img);
       const box = img.parentElement;
-      if (box && box.children.length === 1 && !box.matches('main,.hs,body')) box.classList.add('mo-kb');
-      else img.classList.add('mo-kbimg');
+      if (box && box.children.length === 1 && !box.matches('main,.hs,body')) { box.classList.add('mo-kb'); kb ? kb.observe(box) : box.classList.add('mo-on'); }
+      else { img.classList.add('mo-kbimg'); kb ? kb.observe(img) : img.classList.add('mo-on'); }
     });
   };
 
