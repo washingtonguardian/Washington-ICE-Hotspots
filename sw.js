@@ -2,9 +2,9 @@
    Site files: always try the network first (so updates show right away), fall back to the saved copy offline.
    Libraries and fonts from CDNs: use the saved copy, refresh it in the background.
    Anything else (Wikipedia, form posts): network only. */
-const CACHE = 'wa-ice-v2', META = 'wa-ice-meta';
+const CACHE = 'wa-ice-v3', META = 'wa-ice-meta';
 const SHELL = ['./', 'index.html', 'data.json', 'news.json', 'social.json', 'stories.json', 'school-board.json',
-  'stories-widget.js', 'schools-widget.js', 'site-nav.js', 'motion.js', 'map3d.js', 'visuals.js', 'expand.js', 'app.js', 'whistle.js', 'whistle.json',
+  'combine.js', 'stopice.json', 'stopice-plates.json', 'stories-widget.js', 'schools-widget.js', 'site-nav.js', 'motion.js', 'map3d.js', 'visuals.js', 'expand.js', 'app.js', 'whistle.js', 'whistle.json',
   'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 const CDN = /^https:\/\/(cdnjs\.cloudflare\.com|cdn\.jsdelivr\.net|unpkg\.com|fonts\.googleapis\.com|fonts\.gstatic\.com)\//;
 
