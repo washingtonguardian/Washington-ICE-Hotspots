@@ -282,7 +282,7 @@
       + '<input class="sc-search" id="sc-q" type="search" autocomplete="off">'
       + '<div class="sc-chips" id="sc-chips"></div><div id="sc-body"><p>' + T("Loading schools…", "Cargando escuelas…") + "</p></div>"
       + '<p class="sc-c">' + T("School list from Wikipedia's list of Washington high schools.", "Lista de escuelas de la lista de preparatorias de Washington en Wikipedia.") + "</p>";
-    var after = document.getElementById("totals") || document.getElementById("active");
+    var after = document.getElementById("whistle") || document.getElementById("totals") || document.getElementById("active");
     if (after && after.parentNode) after.parentNode.insertBefore(sec, after.nextSibling);
     else (document.querySelector(".hs") || document.body).appendChild(sec);
 
