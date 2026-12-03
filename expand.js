@@ -15,7 +15,10 @@
 .xp-btn:hover,.xp-btn:focus-visible{background:${RED};color:#fff;outline:none}
 .xp-btn:active{transform:scale(.95)}
 .xp-btn svg{width:14px;height:14px}
-#totals > .xp-btn{grid-column:1/-1}
+#totals > .xp-btn{grid-column:1/-1;justify-self:end;align-self:start;margin:0}
+section > h2 > .xp-btn,.hs-cardhead > .xp-btn{margin:0 0 0 auto;flex:none;align-self:center}
+.hs-cardhead > .hs-dive{margin-left:auto}
+.hs-cardhead > .hs-dive + .xp-btn{margin-left:8px}
 .vz{cursor:zoom-in}
 .xp-ov{position:fixed;inset:0;z-index:3000;display:flex;justify-content:center;align-items:flex-start;overflow-y:auto;padding:24px 16px 40px;box-sizing:border-box;
   background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;transition:opacity .35s ease}
@@ -87,7 +90,9 @@ html:has(dialog.hs-dlg[open]),html:has(dialog.hs-dlg[open]) body{overflow:hidden
     b.innerHTML = ICON + '<span>' + T('Expand', 'Ampliar') + '</span>';
     // stopPropagation keeps the page's own tap-for-details dialog from opening too.
     b.addEventListener('click', (e) => { e.stopPropagation(); expand(sec, b); });
-    sec.appendChild(b);
+    // Put it at the top: on the right of the section's heading, or first in the section if it has none.
+    const h = sec.querySelector(':scope > .hs-cardhead') || sec.querySelector(':scope > h2');
+    if (h) h.appendChild(b); else sec.insertBefore(b, sec.firstChild);
   }
 
   function scan() {
