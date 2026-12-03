@@ -49,7 +49,10 @@
     "whistle": '<circle cx="9" cy="14" r="6"/><path d="M13.5 10H22v4h-4"/><path d="M9 8V4"/><path d="M5 5.5 6.5 8"/><path d="M13 5.5 11.5 8"/>',
     "help": '<path d="M4 18v-5a8 8 0 0 1 16 0v5"/><rect x="2" y="14" width="4" height="6" rx="1"/><rect x="18" y="14" width="4" height="6" rx="1"/>',
     "st-stories": '<path d="M4 4h10l6 6v10H4z"/><path d="M14 4v6h6M8 14h8M8 17h5"/>',
-    "report": '<path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/>'
+    "report": '<path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/>',
+    "chat": '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
+    "stopice": '<path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17v.01"/>',
+    "stopice-plates": '<rect x="2" y="7" width="20" height="10" rx="2"/><path d="M6 12h3M11 12h2M15 12h3"/>'
   };
   function icon(id) {
     return P[id] ? '<svg class="sn-ic" viewBox="0 0 24 24" aria-hidden="true">' + P[id] + "</svg>" : "";
