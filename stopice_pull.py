@@ -18,16 +18,22 @@ def month_files():
 def fetch(name):
     req = urllib.request.Request(BASE.format(name), headers={"User-Agent": "washington-ice-site (credits stopice.net)"})
     raw = urllib.request.urlopen(req, timeout=60).read()
-    for enc in ("utf-8", "utf-16"):
-        try:
-            return raw.decode(enc)
-        except UnicodeDecodeError:
-            pass
-    return raw.decode("utf-8", "replace")
+    return txt(raw)
+
+
+def txt(raw):
+    if raw[:2] in (b"\xff\xfe", b"\xfe\xff"):
+        return raw.decode("utf-16", "replace")
+    return raw.replace(b"\x00", b"").decode("utf-8", "replace")
 
 
 def in_wa(lat, lon, loc):
     return 45.54 < lat < 49.01 and -124.9 < lon < -116.9 and re.search(r"\b(WA|Washington)\b", loc)
+
+
+def num(s):
+    d = re.sub(r"\D", "", s or "")
+    return int(d) if d else 0
 
 
 reports = {}
@@ -59,7 +65,7 @@ for name in month_files():
             "preview": next((m for m in media if "/preview." in m), ""),
         }
 
-rows = sorted(reports.values(), key=lambda r: int(r["id"]), reverse=True)
+rows = sorted(reports.values(), key=lambda r: num(r["id"]), reverse=True)
 
 
 # ---- Plate Tracker: read only the XML index out of the nightly ZIP using range requests ----
@@ -101,7 +107,7 @@ def plate_index():
         if name.endswith(".xml") and "/media/" not in name:
             h = rng(url, off, off + 29)
             start = off + 30 + struct.unpack_from("<H", h, 26)[0] + struct.unpack_from("<H", h, 28)[0]
-            return zlib.decompress(rng(url, start, start + csz - 1), -15).decode("utf-8", "replace")
+            return txt(zlib.decompress(rng(url, start, start + csz - 1), -15))
         p += 46 + nl + el + cl
     return ""
 
@@ -124,7 +130,7 @@ try:
             "token": token,
             "wa": bool(re.search(r"\bWA\b|\bWashington\s*(State)?\s*\d{0,5}\s*$", addr, re.I)),
         })
-    plates.sort(key=lambda r: (not r["wa"], -int(r["token"] or 0)))  # Washington first, newest first
+    plates.sort(key=lambda r: (not r["wa"], -num(r["token"])))  # Washington first, newest first
 except Exception as e:
     print("plates skipped", e)
 
