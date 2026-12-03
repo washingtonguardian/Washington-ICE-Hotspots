@@ -7,6 +7,7 @@
 
   var ITEMS = [
     ["top", "Home", "Inicio"],
+    ["help", "Get help", "Pedir ayuda"],
     ["active", "Active sighting", "Avistamiento activo"],
     ["totals", "Totals", "Totales"],
     ["map3d", "Map", "Mapa"],
@@ -21,7 +22,6 @@
     ["locate", "Find someone detained", "Buscar a alguien detenido"],
     ["plates", "Your car and plates", "Tu auto y placas"],
     ["whistle", "Whistle", "Silbato"],
-    ["help", "Get help", "Pedir ayuda"],
     ["st-stories", "Stories", "Historias"],
     ["report", "Report a sighting", "Reportar un avistamiento"]
   ];
