@@ -73,18 +73,19 @@ import struct
 import zlib
 
 PT = "https://www.stopice.net/platetracker/"
+UA = {"User-Agent": "Mozilla/5.0 (compatible; washington-ice-site; credits stopice.net)"}
 
 
 def rng(url, a, b):
-    req = urllib.request.Request(url, headers={"Range": f"bytes={a}-{b}", "User-Agent": "washington-ice-site (credits stopice.net)"})
+    req = urllib.request.Request(url, headers={"Range": f"bytes={a}-{b}", **UA})
     return urllib.request.urlopen(req, timeout=120).read()
 
 
 def plate_index():
-    page = urllib.request.urlopen(urllib.request.Request(PT + "?data=1", headers={"User-Agent": "washington-ice-site"}), timeout=60).read().decode("utf-8", "replace")
+    page = urllib.request.urlopen(urllib.request.Request(PT + "?data=1", headers=UA), timeout=60).read().decode("utf-8", "replace")
     href = re.search(r'href="([^"]+\.zip)"', page).group(1)
     url = urllib.parse.urljoin(PT + "?data=1", href)
-    size = int(urllib.request.urlopen(urllib.request.Request(url, method="HEAD"), timeout=60).headers["Content-Length"])
+    size = int(urllib.request.urlopen(urllib.request.Request(url, method="HEAD", headers=UA), timeout=60).headers["Content-Length"])
     tail = rng(url, size - 200000, size - 1)
     z = tail.rfind(b"PK\x06\x06")
     cd_size, cd_off = struct.unpack_from("<QQ", tail, z + 40)
@@ -134,7 +135,7 @@ try:
 except Exception as e:
     print("plates skipped", e)
 
-out = {"source": "StopICE.net Alert Network (https://www.stopice.net/?data=1) and StopICE Plate Tracker (https://www.stopice.net/platetracker/?data=1)", "updated": dt.datetime.utcnow().isoformat() + "Z", "reports": rows}
+out = {"source": "StopICE.net Alert Network (https://www.stopice.net/?data=1) and StopICE Plate Tracker (https://www.stopice.net/platetracker/?data=1)", "updated": dt.datetime.now(dt.timezone.utc).isoformat(), "reports": rows}
 with open("stopice.json", "w", encoding="utf-8") as f:
     json.dump(out, f, ensure_ascii=False, indent=1)
 if plates:  # keep the last good file if the plate pull failed
