@@ -54,6 +54,8 @@
   if (anchor && anchor.id === 'st-stories') anchor.after(sec);
   else if (anchor) anchor.before(sec);
   else document.body.appendChild(sec);
+  // Sit right under the High school students section once it has loaded.
+  document.addEventListener('DOMContentLoaded', () => { const s = document.getElementById('schools'); if (s) s.after(sec); });
 
   const $ = (id) => document.getElementById(id);
   const log = $('chLog'), form = $('chForm'), status = $('chStatus');
