@@ -1,6 +1,6 @@
 {
  "source": "StopICE.net Alert Network (https://www.stopice.net/?data=1) and StopICE Plate Tracker (https://www.stopice.net/platetracker/?data=1)",
- "updated": "2026-12-04T04:34:18.124996+00:00",
+ "updated": "2026-12-04T07:43:41.878116+00:00",
  "reports": [
   {
    "id": "a1816002220263949",
@@ -11,6 +11,17 @@
    "long": -120.90226,
    "timestamp": "nov 18, 2026 (16:00:22) PST",
    "comments": "black suv at the cascade license  antifreezeapp",
+   "preview": ""
+  },
+  {
+   "id": "1796316350504",
+   "url": "https://www.stopice.net/?alert=1796316350504",
+   "priority": "URGENT Confirmed ICE report",
+   "location": "19105 Hwy 99 Lynnwood WA 98036",
+   "lat": 47.8252996,
+   "long": -122.3098456,
+   "timestamp": "dec 3, 2026 (08:47:20) PST",
+   "comments": "the blue dodge durango parked in front of costco business center in lynnwood , caught me by suprise was driving and wasnt able to take any pictures please be careful",
    "preview": ""
   },
   {
