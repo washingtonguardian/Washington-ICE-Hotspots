@@ -1,6 +1,6 @@
 {
  "source": "StopICE.net Alert Network (https://www.stopice.net/?data=1) and StopICE Plate Tracker (https://www.stopice.net/platetracker/?data=1)",
- "updated": "2026-12-05T04:21:25.535300+00:00",
+ "updated": "2026-12-05T07:30:54.706513+00:00",
  "reports": [
   {
    "id": "a1816002220263949",
@@ -12,6 +12,17 @@
    "timestamp": "nov 18, 2026 (16:00:22) PST",
    "comments": "black suv at the cascade license  antifreezeapp",
    "preview": ""
+  },
+  {
+   "id": "1796420438880",
+   "url": "https://www.stopice.net/?alert=1796420438880",
+   "priority": "ICE Sighting",
+   "location": "962 Roosevelt Ave Enumclaw WA 98022",
+   "lat": 47.1986009,
+   "long": -121.9911605,
+   "timestamp": "dec 4, 2026 (13:42:16) PST",
+   "comments": "ice vehicles had a driver boxed in right in front of oreilly auto parts and the grocery outlet this afternoon",
+   "preview": "https://www.stopice.net/login/bookings/1796420438880.media/preview.png"
   },
   {
    "id": "1796316350504",
