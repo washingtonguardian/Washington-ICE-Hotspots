@@ -1,6 +1,6 @@
 {
  "source": "StopICE.net Alert Network (https://www.stopice.net/?data=1) and StopICE Plate Tracker (https://www.stopice.net/platetracker/?data=1)",
- "updated": "2026-12-06T04:15:33.009927+00:00",
+ "updated": "2026-12-06T07:30:06.394391+00:00",
  "reports": [
   {
    "id": "a1816002220263949",
@@ -12,6 +12,17 @@
    "timestamp": "nov 18, 2026 (16:00:22) PST",
    "comments": "black suv at the cascade license  antifreezeapp",
    "preview": ""
+  },
+  {
+   "id": "1796494771322",
+   "url": "https://www.stopice.net/?alert=1796494771322",
+   "priority": "URGENT Confirmed ICE report",
+   "location": "12th Ave SW Seattle WA 98146",
+   "lat": 47.50008,
+   "long": -122.35768,
+   "timestamp": "dec 5, 2026 (10:21:01) PST",
+   "comments": "2 ice vehicles were seen in white center, one expedition parked by mt view elementary the other durango driving around dodge durango plate cwx8253 with side spotlight on mirror ford expedition plate 5392lh  smoked out plate cover",
+   "preview": "https://www.stopice.net/login/bookings/1796494771322.media/preview.png"
   },
   {
    "id": "1796420438880",
