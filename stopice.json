@@ -1,6 +1,6 @@
 {
  "source": "StopICE.net Alert Network (https://www.stopice.net/?data=1) and StopICE Plate Tracker (https://www.stopice.net/platetracker/?data=1)",
- "updated": "2026-12-13T17:52:29.309700+00:00",
+ "updated": "2026-12-14T07:59:19.750837+00:00",
  "reports": [
   {
    "id": "a1816002220263949",
@@ -12,6 +12,17 @@
    "timestamp": "nov 18, 2026 (16:00:22) PST",
    "comments": "black suv at the cascade license  antifreezeapp",
    "preview": ""
+  },
+  {
+   "id": "1797208104177",
+   "url": "https://www.stopice.net/?alert=1797208104177",
+   "priority": "ICE Sighting",
+   "location": "1902 A St SE Auburn WA 98002",
+   "lat": 47.2916927,
+   "long": -122.2273729,
+   "timestamp": "dec 13, 2026 (16:31:24) PST",
+   "comments": "this morning a confirmed ice vehicle was stopping and looking around the auburn glen apartments before being chased off by a community member  dodge durango plate cwx8253 this vehicle has also been spotted numerous times around shoreline, kent, tacoma, seattle and other areas",
+   "preview": "https://www.stopice.net/login/bookings/1797208104177.media/preview.png"
   },
   {
    "id": "1796494771322",
