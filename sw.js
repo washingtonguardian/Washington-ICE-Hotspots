@@ -2,8 +2,8 @@
    Site files: always try the network first (so updates show right away), fall back to the saved copy offline.
    Libraries and fonts from CDNs: use the saved copy, refresh it in the background.
    Anything else (Wikipedia, form posts): network only. */
-const CACHE = 'wa-ice-v3', META = 'wa-ice-meta';
-const SHELL = ['./', 'index.html', 'data.json', 'news.json', 'social.json', 'stories.json', 'school-board.json',
+const CACHE = 'wa-ice-v4', META = 'wa-ice-meta';
+const SHELL = ['./', 'index.html', 'data.json', 'news.json', 'social.json', 'stories.json', 'school-board.json', 'life.js', 'life.css', 'incidents.json',
   'combine.js', 'stopice.json', 'stopice-plates.json', 'stories-widget.js', 'schools-widget.js', 'site-nav.js', 'motion.js', 'map3d.js', 'visuals.js', 'expand.js', 'app.js', 'whistle.js', 'whistle.json',
   'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 const CDN = /^https:\/\/(cdnjs\.cloudflare\.com|cdn\.jsdelivr\.net|unpkg\.com|fonts\.googleapis\.com|fonts\.gstatic\.com)\//;
@@ -76,12 +76,45 @@ async function checkWhistle() {
   }
 }
 
+/* Nearby incident alerts (life.js Alerts tab) for when the app is closed (Android/Chrome periodic sync).
+   The page sends its settings here: on/off, a rounded area, distance, report types. Matching happens on the phone.
+   Same caps as the page: at most 4 alerts an hour, 3 minutes apart; the rest are grouped. */
+const milesBetween = (a, b) => { const R = 3958.8, r = Math.PI / 180, dLat = (b.lat - a.lat) * r, dLng = (b.lng - a.lng) * r;
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLng / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); };
+async function checkSafety() {
+  const p = await metaGet('safety-prefs');
+  if (!p || !p.on || !p.area || p.mode === 'demo' || Notification.permission !== 'granted') return;
+  let rows;
+  try {
+    if (p.api) rows = (await (await fetch(p.api + '/reports', { cache: 'no-store' })).json()).reports;
+    else rows = await (await fetch('incidents.json', { cache: 'no-cache' })).json();
+  } catch (e) { return; }
+  if (!Array.isArray(rows)) return;
+  const prev = await metaGet('safety-seen');
+  await metaSet('safety-seen', rows.map((r) => r.id).slice(0, 400));
+  if (!prev) return;
+  const seen = new Set(prev);
+  const hits = rows.filter((r) => r && r.id && !seen.has(r.id) && r.lat != null && Date.now() - r.ts < 3 * 3600e3 && p.kinds && p.kinds[r.kind]
+    && (r.verified || p.unverified) && (r.flags || 0) < 3 && milesBetween(p.area, r) <= p.radius);
+  if (!hits.length) return;
+  const log = ((await metaGet('safety-log')) || []).filter((t) => Date.now() - t < 3600e3);
+  if (log.length >= 4 || (log.length && Date.now() - log[log.length - 1] < 180e3)) return;
+  await metaSet('safety-log', [...log, Date.now()]);
+  const L = { ice: 'ICE sighting', shooting: 'Shooting', stabbing: 'Stabbing' };
+  const r = hits[0];
+  const title = hits.length === 1 ? (L[r.kind] || 'Report') + ' reported ' + milesBetween(p.area, r).toFixed(1) + ' mi away' : hits.length + ' new reports near you';
+  const body = hits.length === 1 ? [r.town, r.verified ? 'Confirmed' : 'Unverified', r.kind !== 'ice' ? 'Avoid the area. Emergency? Call 911.' : ''].filter(Boolean).join(' · ')
+    : hits.slice(0, 3).map((h) => (L[h.kind] || 'Report') + (h.town ? ' in ' + h.town : '')).join(', ');
+  await self.registration.showNotification(title, { body, icon: 'icon-192.png', badge: 'icon-192.png', tag: 'lf-near', renotify: true, data: { url: './#app-incidents' } });
+}
+
 self.addEventListener('message', (e) => {
   const m = e.data || {};
   if (m.type === 'alerts') e.waitUntil(metaSet('enabled', !!m.on).then(() => (m.on ? checkNew() : null)));
-  else if (m.type === 'check') e.waitUntil(checkNew());
+  else if (m.type === 'check') e.waitUntil(checkNew().then(checkSafety));
+  else if (m.type === 'safety-prefs') e.waitUntil(metaSet('safety-prefs', m.prefs || null));
 });
-self.addEventListener('periodicsync', (e) => { if (e.tag === 'check-reports') e.waitUntil(checkNew()); });
+self.addEventListener('periodicsync', (e) => { if (e.tag === 'check-reports') e.waitUntil(checkNew().then(checkSafety)); });
 self.addEventListener('notificationclick', (e) => {
   e.notification.close();
   const url = new URL((e.notification.data && e.notification.data.url) || './', self.registration.scope).href;

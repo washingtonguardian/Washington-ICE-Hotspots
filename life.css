@@ -1,0 +1,230 @@
+/* life.css: the "Night Signal" look and the four-screen app shell (ICE, Incidents, Circle, Alerts).
+   Loaded after the page's own styles, so it wins over the older white-and-red theme.
+   Each screen has its own accent: ICE amber, Incidents crimson, Circle violet, Alerts green. */
+html.lf {
+  --lf-bg: #0a0f1e; --lf-bg2: #0f1629; --lf-surface: #141c33; --lf-surface2: #1b2542; --lf-line: #28345a;
+  --lf-text: #eef1f8; --lf-muted: #9ba6c4; --lf-dim: #6c789a;
+  --lf-ice: #ffb020; --lf-inc: #ff3d5e; --lf-circ: #8f7dff; --lf-circ2: #2fe3c3; --lf-alert: #39d98a;
+  --lf-accent: var(--lf-ice);
+  --lf-tabs-h: 72px;
+  --lf-font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --lf-head: "Sora", "Inter", system-ui, sans-serif;
+  --color-bg: var(--lf-bg) !important; --color-panel: var(--lf-surface) !important; --color-fg: var(--lf-text) !important;
+  --color-fg-muted: var(--lf-muted) !important; --color-border-line: var(--lf-line) !important;
+  --color-ok: #39d98a !important; --color-warn: #ffb020 !important; --color-bad: #ff3d5e !important;
+  --cds-text-secondary: var(--lf-muted) !important; --cds-surface-popover: var(--lf-surface2) !important; --cds-border: var(--lf-line) !important;
+  --cds-chart-grid: #1e2847 !important; --cds-chart-axis: #4b5880 !important; --cds-chart-muted: #36426a !important;
+  --cds-font-size-body: 1rem !important; --cds-font-size-caption: .9rem !important; --cds-font-size-heading: 1.2rem !important; --cds-font-size-title: 2.2rem !important;
+  --cds-radius: 16px !important;
+  --font-anthropic-sans: var(--lf-font) !important; --font-anthropic-serif: var(--lf-head) !important;
+  color-scheme: dark !important;
+}
+html.lf, html.lf body { background: var(--lf-bg) !important; color: var(--lf-text) !important; font-family: var(--lf-font); }
+html.lf body { padding-bottom: calc(var(--lf-tabs-h) + env(safe-area-inset-bottom, 0px)); }
+html.lf[data-lf="incidents"] { --lf-accent: var(--lf-inc); }
+html.lf[data-lf="circle"] { --lf-accent: var(--lf-circ); }
+html.lf[data-lf="alerts"] { --lf-accent: var(--lf-alert); }
+
+/* Screens: only one shows at a time. The existing page is the ICE screen. */
+html.lf:not([data-lf="ice"]) main.site, html.lf:not([data-lf="ice"]) .skip { display: none !important; }
+.lf-screen { display: none; }
+html.lf[data-lf="incidents"] #lf-incidents, html.lf[data-lf="circle"] #lf-circle, html.lf[data-lf="alerts"] #lf-alerts { display: block; }
+
+/* ---------- ICE screen: the existing dashboard, re-skinned ---------- */
+html.lf .hs { max-width: 760px !important; gap: 18px !important; }
+html.lf .site { padding-top: 76px !important; }
+html.lf .hs-head { text-align: left !important; border-bottom: 0 !important; padding: 22px !important; border-radius: 24px; background:
+  radial-gradient(120% 140% at 100% 0%, rgba(255,176,32,.22), transparent 55%), linear-gradient(160deg, #18213d, #10172b) !important; border: 1px solid var(--lf-line) !important; }
+html.lf .hs-title { font-family: var(--lf-head) !important; font-weight: 700 !important; letter-spacing: -.03em; color: #fff !important; }
+html.lf .hs-title::before { content: "ICE WATCH"; display: block; font: 700 .72rem/1 var(--lf-font); letter-spacing: .18em; color: var(--lf-ice); margin-bottom: 10px; }
+html.lf .hs-take, html.lf .hs-caveat, html.lf .hs-hint, html.lf .hs .note { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; color: var(--lf-muted) !important; }
+html.lf .hs-take { color: var(--lf-text) !important; }
+html.lf .hs-caveat { border-left: 3px solid var(--lf-ice) !important; padding-left: 12px !important; }
+html.lf .hs-take b, html.lf .hs-caveat b { color: var(--lf-ice) !important; }
+html.lf .hs-card, html.lf .hs-active, html.lf .hs-dsec { background: var(--lf-surface) !important; border: 1px solid var(--lf-line) !important; border-radius: 22px !important; box-shadow: 0 10px 30px rgba(0,0,0,.25) !important; color: var(--lf-text) !important; }
+html.lf .hs-card h2, html.lf .hs-active h2 { font-family: var(--lf-head) !important; font-size: 1.2rem !important; font-weight: 600 !important; color: #fff !important; letter-spacing: -.01em; }
+html.lf .hs-card h2::before, html.lf .hs-active h2::before { width: 10px !important; height: 10px !important; border-radius: 3px !important; background: var(--lf-ice) !important; box-shadow: 0 0 12px var(--lf-ice) !important; }
+html.lf .hs-tile { background: var(--lf-surface2) !important; border: 1px solid var(--lf-line) !important; border-radius: 18px !important; text-align: left !important; }
+html.lf .hs-tile .v { color: var(--lf-ice) !important; font-family: var(--lf-head) !important; font-weight: 700 !important; }
+html.lf .hs-tile .l { color: var(--lf-muted) !important; font-weight: 500 !important; }
+html.lf .hs-seg button { border: 1px solid var(--lf-line) !important; background: var(--lf-surface) !important; color: var(--lf-text) !important; font-weight: 600 !important; }
+html.lf .hs-seg button[aria-pressed="true"] { background: var(--lf-ice) !important; border-color: var(--lf-ice) !important; color: #1a1200 !important; }
+html.lf .hs a { color: var(--lf-ice) !important; }
+html.lf .hs details, html.lf .hs-clock, html.lf .hs-clock span, html.lf .hs-foot { color: var(--lf-muted) !important; background: transparent !important; }
+html.lf .hs input, html.lf .hs select, html.lf .hs textarea { background: var(--lf-bg2) !important; color: var(--lf-text) !important; border-color: var(--lf-line) !important; }
+html.lf .hs-list th { background: var(--lf-surface) !important; }
+html.lf .hs-btn { background: var(--lf-ice) !important; color: #1a1200 !important; }
+
+/* The other widgets on the ICE screen (stories, StopICE, schools, chat, near me, 3D map, menu) */
+html.lf:not([data-lf="ice"]) body > :not(.lf-screen):not(.lf-tabs):not(.lf-top):not(dialog):not(.lf-toast):not(script):not(style):not(link) { display: none !important; }
+html.lf .st-intro { background: radial-gradient(90% 70% at 85% 20%, rgba(255,176,32,.18), transparent 60%), linear-gradient(180deg, #0f1629, var(--lf-bg)) !important; }
+html.lf .st-intro h1, html.lf .st-title, html.lf .st-head h2, html.lf .st-name, html.lf .nm h2, html.lf .nm-out h3 { color: #fff !important; font-family: var(--lf-head) !important; }
+html.lf .st-intro h1 span[style*="color"], html.lf .st-intro h1 em, html.lf .st-intro h1 b { color: var(--lf-ice) !important; }
+html.lf .st-intro p, html.lf .st-hint, html.lf .st-head p, html.lf .st-meta, html.lf .st-sum, html.lf .st-note, html.lf .st-credit, html.lf .st-news p, html.lf .st-status,
+html.lf .st-form label, html.lf .st-form label small, html.lf .si-card time, html.lf .si-credit, html.lf .ch-note, html.lf .ch-msg p, html.lf .nm-note, html.lf .nm-list small { color: var(--lf-muted) !important; }
+html.lf .site, html.lf .st-section { background: transparent !important; color: var(--lf-text) !important; }
+html.lf .st-card, html.lf .si-card, html.lf .st-empty, html.lf .ch-log, html.lf .ch-msg, html.lf .nm, html.lf #schools .sc-row, html.lf #schools .sc-box, html.lf #schools .sc-post, html.lf #map3d .m3-top, html.lf #map3d .m3-row {
+  background: var(--lf-surface) !important; border-color: var(--lf-line) !important; color: var(--lf-text) !important; box-shadow: none !important; }
+html.lf .st-photo, html.lf .st-photo.empty, html.lf #schools .sc-logo { background-color: var(--lf-surface2) !important; }
+html.lf .st-btn, html.lf #schools .sc-chip, html.lf #schools .sc-open, html.lf #map3d .m3-ctl button, html.lf .nm .nm-me, html.lf .nm-chip, html.lf .st-links a.rm {
+  background: var(--lf-surface2) !important; color: var(--lf-text) !important; border-color: var(--lf-line) !important; }
+html.lf .st-btn.primary { background: var(--lf-ice) !important; color: #1a1200 !important; border-color: var(--lf-ice) !important; }
+html.lf .st-form input[type=url], html.lf .st-form select, html.lf .st-form textarea, html.lf .ch-form input[type=text], html.lf .ch-form textarea, html.lf .nm input, html.lf .nm select,
+html.lf #schools .sc-search, html.lf #schools textarea, html.lf #schools select { background: var(--lf-bg2) !important; color: var(--lf-text) !important; border-color: var(--lf-line) !important; }
+html.lf .st-news a, html.lf .st-section a { color: var(--lf-ice) !important; }
+html.lf .st-lang { background: rgba(20,28,51,.92) !important; border-color: var(--lf-line) !important; position: static !important; margin: 70px auto 0 !important; width: max-content; max-width: calc(100vw - 24px); }
+html.lf .st-lang button { color: var(--lf-muted) !important; }
+html.lf #sn-btn { top: 9px !important; background: var(--lf-surface2) !important; border: 1px solid var(--lf-line) !important; color: #fff !important; z-index: 1001 !important; }
+html.lf #sn-bar { background: #0f1629 !important; border-color: var(--lf-line) !important; }
+html.lf #sn-bar a { color: var(--lf-text) !important; }
+html.lf #sn-bar a:hover, html.lf #sn-bar a:focus { background: var(--lf-surface2) !important; color: #fff !important; }
+
+/* ---------- Shell: top bar and bottom tabs ---------- */
+.lf-top { position: fixed; top: 0; left: 0; right: 0; z-index: 950; height: 58px; display: flex; align-items: center; gap: 10px; padding: 0 16px 0 118px;
+  background: rgba(10,15,30,.82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--lf-line); }
+.lf-brand { font: 700 1.05rem/1 var(--lf-head); color: #fff; letter-spacing: -.02em; display: flex; align-items: center; gap: 8px; }
+.lf-brand i { width: 10px; height: 10px; border-radius: 50%; background: var(--lf-accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--lf-accent) 25%, transparent); }
+.lf-where { margin-left: auto; font-size: .78rem; color: var(--lf-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lf-pill { font-size: .7rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--lf-line); color: var(--lf-muted); }
+.lf-pill.demo { color: #ffd27a; border-color: #6b5420; }
+
+.lf-tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 960; height: calc(var(--lf-tabs-h) + env(safe-area-inset-bottom, 0px)); padding-bottom: env(safe-area-inset-bottom, 0px);
+  display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; background: rgba(12,18,36,.94); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-top: 1px solid var(--lf-line); }
+.lf-tab { font: 600 .72rem/1.1 var(--lf-font); color: var(--lf-dim); background: none; border: 0; display: grid; justify-items: center; gap: 4px; padding: 8px 0; cursor: pointer; position: relative; }
+.lf-tab svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.lf-tab[aria-current="page"] { color: var(--c); }
+.lf-tab[aria-current="page"]::before { content: ""; position: absolute; top: -1px; width: 28px; height: 3px; border-radius: 0 0 3px 3px; background: var(--c); }
+.lf-tab .lf-badge { position: absolute; top: 4px; left: calc(50% + 6px); min-width: 16px; height: 16px; border-radius: 8px; background: var(--lf-inc); color: #fff; font-size: .65rem; display: grid; place-items: center; padding: 0 4px; }
+.lf-tab .lf-badge[hidden] { display: none; }
+.lf-plus { justify-self: center; width: 56px; height: 56px; margin-top: -26px; border-radius: 18px; border: 0; cursor: pointer; color: #fff;
+  background: linear-gradient(145deg, #ff5a78, #e0143a); box-shadow: 0 8px 24px rgba(255,61,94,.45), 0 0 0 5px var(--lf-bg); display: grid; place-items: center; }
+.lf-plus svg { width: 28px; height: 28px; stroke: #fff; stroke-width: 2.4; fill: none; stroke-linecap: round; }
+
+/* Push the site's other floating buttons above the tab bar. */
+html.lf .ap-btn, html.lf .ap-tip, html.lf .ap-x, html.lf .wh-btn, html.lf .wh-fab { bottom: calc(var(--lf-tabs-h) + 16px + env(safe-area-inset-bottom, 0px)) !important; }
+html.lf:not([data-lf="ice"]) .ap-btn, html.lf:not([data-lf="ice"]) .ap-tip, html.lf:not([data-lf="ice"]) .ap-x { display: none !important; }
+
+/* ---------- Shared pieces ---------- */
+.lf-screen { color: var(--lf-text); font-family: var(--lf-font); }
+.lf-btn { font: 600 .95rem/1 var(--lf-font); border: 0; border-radius: 14px; padding: 13px 18px; cursor: pointer; background: var(--lf-accent); color: #0b0f1d; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.lf-btn.ghost { background: transparent; color: var(--lf-text); border: 1px solid var(--lf-line); }
+.lf-btn.small { padding: 8px 12px; font-size: .82rem; border-radius: 11px; }
+.lf-btn[disabled] { opacity: .5; cursor: not-allowed; }
+.lf-chip { font: 600 .72rem/1 var(--lf-font); letter-spacing: .04em; text-transform: uppercase; padding: 4px 8px; border-radius: 999px; white-space: nowrap; }
+.lf-chip.unv { background: rgba(255,176,32,.14); color: #ffc85a; }
+.lf-chip.ok { background: rgba(57,217,138,.14); color: #5fe3a2; }
+.lf-input { font: inherit; width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--lf-line); background: var(--lf-bg2); color: var(--lf-text); }
+.lf-input:focus-visible, .lf-btn:focus-visible, .lf-tab:focus-visible, .lf-plus:focus-visible { outline: 2px solid var(--lf-accent); outline-offset: 2px; }
+.lf-note { font-size: .82rem; color: var(--lf-muted); margin: 0; line-height: 1.45; }
+.lf-toast { position: fixed; left: 50%; top: 70px; transform: translateX(-50%); z-index: 3000; width: min(92vw, 440px); background: #1d1020; border: 1px solid var(--lf-inc);
+  border-radius: 18px; padding: 14px 16px; box-shadow: 0 16px 40px rgba(0,0,0,.5); display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; animation: lfDrop .35s ease-out; }
+.lf-toast b { display: block; color: #fff; }
+.lf-toast span { font-size: .82rem; color: var(--lf-muted); }
+.lf-toast button { background: none; border: 0; color: var(--lf-muted); font-size: 1.3rem; cursor: pointer; }
+@keyframes lfDrop { from { transform: translate(-50%, -20px); opacity: 0; } }
+.lf-dot { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; font-size: 1.1rem; flex: none; }
+.lf-dot.ice { background: rgba(255,176,32,.16); } .lf-dot.shooting { background: rgba(255,61,94,.18); } .lf-dot.stabbing { background: rgba(255,120,60,.18); }
+
+/* ---------- Incidents screen: map + live feed (crimson) ---------- */
+#lf-incidents .lf-inc { display: grid; grid-template-rows: 40vh auto; min-height: calc(100dvh - var(--lf-tabs-h)); padding-top: 58px; box-sizing: border-box; }
+#lf-inc-map .leaflet-tile-pane { filter: invert(1) hue-rotate(200deg) brightness(.9) contrast(.9) saturate(.6); }
+#lf-inc-map { background: #0d1323; border-bottom: 1px solid var(--lf-line); }
+.lf-inc-panel { padding: 16px; display: grid; gap: 14px; align-content: start; grid-auto-rows: max-content; max-width: 760px; width: 100%; box-sizing: border-box; margin-inline: auto; }
+.lf-911 { display: flex; align-items: center; gap: 12px; justify-content: space-between; padding: 14px 16px; border-radius: 18px; background: linear-gradient(120deg, #3a0d1a, #24101d); border: 1px solid #6e1a32; }
+.lf-911 b { color: #fff; font-family: var(--lf-head); } .lf-911 span { font-size: .82rem; color: #f3b3c0; display: block; }
+.lf-911 a { background: var(--lf-inc); color: #fff; font-weight: 800; text-decoration: none; padding: 11px 16px; border-radius: 12px; white-space: nowrap; }
+.lf-filters { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; }
+.lf-filters button { font: 600 .85rem/1 var(--lf-font); padding: 9px 14px; border-radius: 999px; border: 1px solid var(--lf-line); background: var(--lf-surface); color: var(--lf-text); cursor: pointer; white-space: nowrap; }
+.lf-filters button[aria-pressed="true"] { background: var(--lf-inc); border-color: var(--lf-inc); color: #fff; }
+.lf-feed { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.lf-item { background: var(--lf-surface); border: 1px solid var(--lf-line); border-radius: 18px; padding: 14px; display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; }
+.lf-item.shooting, .lf-item.stabbing { border-left: 3px solid var(--lf-inc); }
+.lf-item.ice { border-left: 3px solid var(--lf-ice); }
+.lf-item h3 { margin: 0; font: 600 1rem/1.3 var(--lf-head); color: #fff; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.lf-item .meta { font-size: .8rem; color: var(--lf-muted); }
+.lf-item p { margin: 0; font-size: .92rem; color: #d6dbea; grid-column: 2; }
+.lf-item .acts { grid-column: 2; display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+.lf-item .call { grid-column: 2; font-size: .82rem; color: #ffb3c1; }
+.lf-item .call a { color: #fff; font-weight: 700; }
+.lf-empty { text-align: center; padding: 28px 12px; color: var(--lf-muted); border: 1px dashed var(--lf-line); border-radius: 18px; }
+@media (min-width: 900px) {
+  #lf-incidents .lf-inc { grid-template-rows: none; grid-template-columns: minmax(0, 1.3fr) minmax(360px, 1fr); height: calc(100dvh - var(--lf-tabs-h)); }
+  #lf-inc-map { border-bottom: 0; border-right: 1px solid var(--lf-line); }
+  .lf-inc-panel { overflow-y: auto; max-width: none; }
+}
+
+/* ---------- Circle screen: full map + bottom sheet (violet/teal) ---------- */
+#lf-circle .lf-circ { position: relative; height: calc(100dvh - var(--lf-tabs-h) - env(safe-area-inset-bottom, 0px)); padding-top: 58px; box-sizing: border-box; }
+#lf-circ-map { position: absolute; inset: 58px 0 0 0; background: #e9e5f5; }
+.lf-sheet { position: absolute; left: 0; right: 0; bottom: 0; z-index: 500; max-height: 48%; overflow-y: auto; background: rgba(17,20,40,.96); backdrop-filter: blur(16px);
+  border-radius: 26px 26px 0 0; border-top: 1px solid #3a3470; padding: 10px 18px 18px; box-shadow: 0 -16px 40px rgba(20,10,60,.35); max-width: 640px; margin-inline: auto; }
+.lf-sheet::before { content: ""; display: block; width: 44px; height: 5px; border-radius: 3px; background: #4a4580; margin: 0 auto 12px; }
+.lf-sheet h2 { margin: 0 0 4px; font: 700 1.3rem/1.2 var(--lf-head); color: #fff; }
+.lf-sheet .lf-btn { --lf-accent: var(--lf-circ); }
+.lf-members { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 4px; }
+.lf-member { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; padding: 10px; border-radius: 16px; cursor: pointer; }
+.lf-member:hover { background: rgba(143,125,255,.1); }
+.lf-av { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font: 700 1rem/1 var(--lf-head); color: #fff; border: 3px solid #fff; box-shadow: 0 4px 12px rgba(0,0,0,.3); }
+.lf-member b { color: #fff; display: block; } .lf-member span { font-size: .8rem; color: var(--lf-muted); }
+.lf-member .x { background: none; border: 0; color: var(--lf-dim); cursor: pointer; font-size: .8rem; }
+.lf-share { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px; border-radius: 16px; background: rgba(47,227,195,.08); border: 1px solid rgba(47,227,195,.3); }
+.lf-share b { color: #fff; } .lf-share span { font-size: .8rem; color: var(--lf-muted); display: block; }
+.lf-switch { appearance: none; width: 52px; height: 30px; border-radius: 15px; background: #3a3f5c; position: relative; cursor: pointer; flex: none; transition: background .2s; }
+.lf-switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: transform .2s; }
+.lf-switch:checked { background: var(--c, var(--lf-circ2)); } .lf-switch:checked::after { transform: translateX(22px); }
+.lf-code { font: 700 1.4rem/1 ui-monospace, Menlo, Consolas, monospace; letter-spacing: .18em; color: var(--lf-circ2); }
+.lf-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.lf-onb { display: grid; gap: 12px; }
+.lf-onb ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 6px; font-size: .86rem; color: var(--lf-muted); }
+.lf-pin { width: 40px; height: 40px; border-radius: 50% 50% 50% 4px; transform: rotate(-45deg); display: grid; place-items: center; border: 3px solid #fff; box-shadow: 0 6px 14px rgba(40,20,90,.4); }
+.lf-pin b { transform: rotate(45deg); color: #fff; font: 700 .9rem/1 var(--lf-head); }
+
+/* ---------- Alerts screen: control center (green) ---------- */
+#lf-alerts .lf-al { padding: 76px 16px 24px; max-width: 640px; margin-inline: auto; display: grid; gap: 14px; }
+.lf-al-hero { border-radius: 28px; padding: 24px; display: grid; gap: 14px; background: radial-gradient(130% 120% at 0% 0%, rgba(57,217,138,.25), transparent 60%), #10202a; border: 1px solid #1f4a3e; }
+.lf-al-hero h2 { margin: 0; font: 700 1.6rem/1.15 var(--lf-head); color: #fff; letter-spacing: -.02em; }
+.lf-al-hero .big { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.lf-al-hero .lf-switch { --c: var(--lf-alert); width: 64px; height: 36px; border-radius: 18px; }
+.lf-al-hero .lf-switch::after { width: 30px; height: 30px; } .lf-al-hero .lf-switch:checked::after { transform: translateX(28px); }
+.lf-block { background: var(--lf-surface); border: 1px solid var(--lf-line); border-radius: 22px; padding: 18px; display: grid; gap: 12px; }
+.lf-block h3 { margin: 0; font: 600 1rem/1.2 var(--lf-head); color: #fff; }
+.lf-radius { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.lf-radius button { font: 700 1.05rem/1 var(--lf-head); padding: 14px 0; border-radius: 16px; border: 1px solid var(--lf-line); background: var(--lf-bg2); color: var(--lf-text); cursor: pointer; }
+.lf-radius button small { display: block; font: 500 .7rem/1.4 var(--lf-font); color: var(--lf-muted); }
+.lf-radius button[aria-pressed="true"] { background: rgba(57,217,138,.15); border-color: var(--lf-alert); color: var(--lf-alert); }
+.lf-toggle { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 4px 0; }
+.lf-toggle b { color: #fff; font-weight: 600; } .lf-toggle span { display: block; font-size: .8rem; color: var(--lf-muted); }
+.lf-toggle .lf-switch { --c: var(--lf-alert); }
+.lf-hist { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--lf-line); margin-left: 8px; display: grid; gap: 14px; }
+.lf-hist li { position: relative; padding-left: 18px; font-size: .88rem; }
+.lf-hist li::before { content: ""; position: absolute; left: -7px; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: var(--lf-alert); box-shadow: 0 0 0 4px var(--lf-surface); }
+.lf-hist li span { display: block; font-size: .78rem; color: var(--lf-muted); }
+
+/* ---------- Report sheet ---------- */
+.lf-dlg { border: 0; padding: 0; width: min(100vw, 560px); max-width: 100vw; max-height: 92dvh; margin: auto auto 0; border-radius: 26px 26px 0 0; background: #121a30; color: var(--lf-text); }
+.lf-dlg::backdrop { background: rgba(3,6,15,.7); }
+@media (min-width: 700px) { .lf-dlg { margin: auto; border-radius: 26px; } }
+.lf-dlg form { padding: 20px; display: grid; gap: 14px; }
+.lf-dlg h2 { margin: 0; font: 700 1.35rem/1.2 var(--lf-head); color: #fff; }
+.lf-kinds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.lf-kinds label { cursor: pointer; }
+.lf-kinds input { position: absolute; opacity: 0; }
+.lf-kinds span { display: grid; justify-items: center; gap: 6px; padding: 14px 6px; border-radius: 16px; border: 1px solid var(--lf-line); background: var(--lf-bg2); font-weight: 600; font-size: .88rem; text-align: center; }
+.lf-kinds span i { font-style: normal; font-size: 1.5rem; }
+.lf-kinds input:checked + span { border-color: var(--lf-inc); background: rgba(255,61,94,.12); color: #fff; }
+.lf-kinds input[value="ice"]:checked + span { border-color: var(--lf-ice); background: rgba(255,176,32,.12); }
+.lf-kinds input:focus-visible + span { outline: 2px solid #fff; }
+.lf-dlg .lf-911 { padding: 12px 14px; }
+.lf-status { min-height: 1.2em; font-size: .86rem; margin: 0; }
+.lf-status.ok { color: var(--lf-alert); } .lf-status.bad { color: #ff8da0; }
+
+/* Leaflet bits */
+html.lf .leaflet-container { font-family: var(--lf-font); }
+html.lf .leaflet-popup-content-wrapper, html.lf .leaflet-popup-tip { background: #18213d; color: var(--lf-text); }
+html.lf .leaflet-control-attribution { background: rgba(10,15,30,.7) !important; color: #8a94b3 !important; font-size: 10px; }
+html.lf .leaflet-control-attribution a { color: #b5bede !important; }
+.lf-mk { width: 18px; height: 18px; border-radius: 50%; border: 3px solid #0a0f1e; box-shadow: 0 0 0 2px currentColor, 0 0 16px currentColor; background: currentColor; }
+.lf-mk.unv { opacity: .7; }
+@media (prefers-reduced-motion: reduce) { .lf-toast { animation: none; } }
+
+@media (max-width: 760px) { html.lf .st-intro { justify-content: flex-start !important; align-items: flex-start !important; padding-top: 18px !important; height: auto !important; min-height: calc(100dvh - 120px); } }
