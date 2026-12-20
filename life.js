@@ -216,7 +216,7 @@
   const top = el('header', { class: 'lf-top' },
     el('div', { class: 'lf-brand' }, el('i'), el('span', { id: 'lf-brand-t', text: 'WA Watch' })),
     el('span', { class: 'lf-where', id: 'lf-where' }),
-    MODE === 'demo' ? el('span', { class: 'lf-pill demo', title: 'Made-up data, stored only in this browser', text: 'Demo' }) : null);
+    null);
   const nav = el('nav', { class: 'lf-tabs', 'aria-label': 'App screens' });
   TABS.forEach(([id, label, c]) => {
     if (id === 'plus') { const b = el('button', { type: 'button', class: 'lf-plus', 'aria-label': 'Report something', onclick: () => openReport() }); b.innerHTML = svg('<path d="M12 5v14M5 12h14"/>'); nav.append(b); return; }

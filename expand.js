@@ -11,7 +11,7 @@
   const T = (en, es) => (ES() ? es : en);
 
   const css = `
-.xp-btn{display:inline-flex;align-items:center;gap:6px;justify-self:end;align-self:end;margin-top:6px;font:inherit;font-weight:700;font-size:.85rem;color:${RED};background:#fff;border:1.5px solid ${RED};border-radius:999px;padding:6px 14px;cursor:pointer;transition:background .2s,color .2s,transform .12s}
+.xp-btn{display:inline-flex;align-items:center;gap:6px;justify-self:end;align-self:end;margin-top:6px;font:inherit;font-weight:700;font-size:.85rem;color:${RED};background:transparent;border:1.5px solid ${RED};border-radius:999px;padding:6px 14px;cursor:pointer;transition:background .2s,color .2s,transform .12s}
 .xp-btn:hover,.xp-btn:focus-visible{background:${RED};color:#fff;outline:none}
 .xp-btn:active{transform:scale(.95)}
 .xp-btn svg{width:14px;height:14px}
@@ -21,7 +21,7 @@ section > h2 > .xp-btn,.hs-cardhead > .xp-btn{margin:0 0 0 auto;flex:none;align-
 .hs-cardhead > .hs-dive + .xp-btn{margin-left:8px}
 .vz{cursor:zoom-in}
 .xp-ov{position:fixed;inset:0;z-index:3000;display:flex;justify-content:center;align-items:flex-start;overflow-y:auto;padding:24px 16px 40px;box-sizing:border-box;
-  background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;transition:opacity .35s ease}
+  background:rgba(8,10,14,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;transition:opacity .35s ease}
 .xp-ov.on{opacity:1}
 .xp-box{position:relative;width:min(1180px,100%);transform:translateY(24px) scale(.96);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
 .xp-ov.on .xp-box{transform:none}
@@ -30,7 +30,7 @@ section > h2 > .xp-btn,.hs-cardhead > .xp-btn{margin:0 0 0 auto;flex:none;align-
 .xp-box > section .xp-btn{display:none}
 .xp-box .vz{height:clamp(170px,26vw,300px);cursor:default}
 .xp-box #map3d .m3-stage{height:calc(100vh - 210px);min-height:420px}
-.xp-box .hs-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;padding:24px;background:#fff;border-radius:22px}
+.xp-box .hs-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;padding:24px;background:#12161d;border-radius:22px}
 html.xp-lock,body.xp-lock{overflow:hidden!important;overscroll-behavior:none}
 .xp-ov,.hs-dlg{overscroll-behavior:contain}
 .xp-box .hs-list{max-height:none}
