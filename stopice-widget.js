@@ -45,17 +45,18 @@
     };
     more.onclick = page; page();
   }).catch(() => {});
-  fetch('stopice-plates.json?' + Date.now()).then((r) => r.json()).then((d) => plates(d.plates || [])).catch(() => {});
+  fetch('stopice-plates-wa.json?' + Date.now()).then((r) => r.json()).then((d) => plates(d.plates || [], d.total || 0)).catch(() => {});
 
-  function plates(rows) {
+  // Starts with Washington only. The list for every state is about 2 MB, so it loads when someone asks for it.
+  function plates(rows, total) {
     const P = es
-      ? { h: 'Rastreador de placas', p: 'Vehículos reportados al StopICE Plate Tracker en todo el país, tal como fueron publicados. Washington aparece primero. Busca una placa, marca o ciudad.', wa: 'Washington', all: 'Todos los estados', s: 'Buscar placa, vehículo o ciudad', open: 'Ver en StopICE', none: 'No se encontraron placas.' }
-      : { h: 'Plate tracker', p: 'Vehicles reported to the StopICE Plate Tracker nationwide, shown as posted. Washington comes first. Search by plate, make, or city.', wa: 'Washington', all: 'All states', s: 'Search plate, vehicle, or city', open: 'View on StopICE', none: 'No plates found.' };
+      ? { h: 'Rastreador de placas', p: 'Vehículos reportados al StopICE Plate Tracker en todo el país, tal como fueron publicados. Washington aparece primero. Busca una placa, marca o ciudad.', wa: 'Washington', all: 'Todos los estados', s: 'Buscar placa, vehículo o ciudad', open: 'Ver en StopICE', none: 'No se encontraron placas.', wait: 'Cargando todos los estados…', fail: 'No se pudo cargar la lista. Inténtalo de nuevo.' }
+      : { h: 'Plate tracker', p: 'Vehicles reported to the StopICE Plate Tracker nationwide, shown as posted. Washington comes first. Search by plate, make, or city.', wa: 'Washington', all: 'All states', s: 'Search plate, vehicle, or city', open: 'View on StopICE', none: 'No plates found.', wait: 'Loading every state…', fail: 'The list could not load. Try again.' };
     const ps = document.createElement('section');
     ps.className = 'st-section'; ps.id = 'stopice-plates';
     ps.innerHTML = `<div class="st-wrap"><div class="st-head"><h2>${P.h}</h2><p>${P.p}</p></div>
       <input type="search" id="ptQ" placeholder="${P.s}" style="font:inherit;font-size:18px;width:100%;max-width:520px;padding:12px 14px;border:1px solid #dbdbdb;border-radius:8px;margin-bottom:18px;box-sizing:border-box">
-      <div class="st-row" style="justify-content:flex-start;margin-bottom:16px"><button class="st-btn primary" id="ptWa" aria-pressed="true">${P.wa} (${rows.filter((r) => r.wa).length})</button><button class="st-btn" id="ptAll" aria-pressed="false">${P.all} (${rows.length})</button></div>
+      <div class="st-row" style="justify-content:flex-start;margin-bottom:16px"><button class="st-btn primary" id="ptWa" aria-pressed="true">${P.wa} (${rows.filter((r) => r.wa).length})</button><button class="st-btn" id="ptAll" aria-pressed="false">${P.all} (${total || rows.length})</button></div>
       <div class="si-list" id="ptList"></div>
       <p class="si-credit">Source: <a href="https://www.stopice.net/platetracker/" target="_blank" rel="noopener">StopICE Plate Tracker</a>, part of the StopICE.net Alert Network. Data from <a href="https://www.stopice.net/platetracker/?data=1" target="_blank" rel="noopener">stopice.net/platetracker/?data=1</a>, updated nightly.</p></div>`;
     (document.getElementById('stopice') || document.body).after(ps);
@@ -73,8 +74,20 @@
     };
     const q = ps.querySelector('#ptQ'), bw = ps.querySelector('#ptWa'), ba = ps.querySelector('#ptAll');
     const pick = (w) => { waOnly = w; bw.className = 'st-btn' + (w ? ' primary' : ''); ba.className = 'st-btn' + (w ? '' : ' primary'); bw.setAttribute('aria-pressed', w); ba.setAttribute('aria-pressed', !w); draw(q.value); };
-    bw.onclick = () => pick(true); ba.onclick = () => pick(false);
-    q.addEventListener('input', () => draw(q.value));
+    let full = false, asked = false;
+    bw.onclick = () => { asked = false; pick(true); };
+    ba.onclick = async () => {
+      asked = true;
+      if (!full) {
+        list.textContent = P.wait;
+        try {
+          const r = await fetch('stopice-plates.json'); if (!r.ok) throw new Error(r.status);
+          rows = (await r.json()).plates || rows; full = true;
+        } catch { if (asked) list.textContent = P.fail; asked = false; return; }
+      }
+      if (asked) pick(false); // unless they went back to Washington while it loaded
+    };
+    q.addEventListener('input', () => { if (!asked || full) draw(q.value); }); // while loading, the search runs when the list arrives
     draw('');
   }
 })();

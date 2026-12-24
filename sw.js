@@ -2,10 +2,11 @@
    Site files: always try the network first (so updates show right away), fall back to the saved copy offline.
    Libraries and fonts from CDNs: use the saved copy, refresh it in the background.
    Anything else (Wikipedia, form posts): network only. */
-const CACHE = 'wa-ice-v8', META = 'wa-ice-meta';
+const CACHE = 'wa-ice-v9', META = 'wa-ice-meta';
 const SHELL = ['./', 'index.html', 'data.json', 'news.json', 'social.json', 'stories.json', 'school-board.json', 'life.js', 'life.css', 'incidents.json',
-  'combine.js', 'stopice.json', 'stopice-plates.json', 'crime.json', 'area-check.js', 'stories-widget.js', 'schools-widget.js', 'site-nav.js', 'motion.js', 'map3d.js', 'visuals.js', 'expand.js', 'app.js', 'whistle.js', 'whistle.json', 'voice.js',
+  'combine.js', 'stopice.json', 'stopice-plates-wa.json', 'stopice-widget.js', 'chat-widget.js', 'near-me.js', 'crime.json', 'area-check.js', 'stories-widget.js', 'schools-widget.js', 'site-nav.js', 'motion.js', 'map3d.js', 'visuals.js', 'expand.js', 'app.js', 'whistle.js', 'whistle.json', 'voice.js',
   'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
+const BIG = /\/stopice-plates\.json$/; // every state, about 2 MB: only fetched when asked for, never saved
 const CDN = /^https:\/\/(cdnjs\.cloudflare\.com|cdn\.jsdelivr\.net|unpkg\.com|fonts\.googleapis\.com|fonts\.gstatic\.com)\//;
 
 self.addEventListener('install', (e) => {
@@ -23,7 +24,8 @@ self.addEventListener('fetch', (e) => {
   if (url.origin === location.origin) {
     // If GitHub answers with an error (it can for a minute while a new version deploys), show the saved copy instead.
     e.respondWith(fetch(req, { cache: 'no-cache' }).then((res) => {
-      if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); return res; }
+      // Save under the plain address. Pages add ?<time> to skip old copies, and saving each of those piled up a new copy on every visit.
+      if (res.ok) { if (!BIG.test(url.pathname)) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(url.origin + url.pathname, copy)); } return res; }
       return caches.match(req, { ignoreSearch: true }).then((hit) => hit || res);
     }).catch(() => caches.match(req, { ignoreSearch: true }).then((hit) => hit || (req.mode === 'navigate' ? caches.match('index.html') : Response.error()))));
   } else if (CDN.test(req.url)) {

@@ -141,4 +141,7 @@ with open("stopice.json", "w", encoding="utf-8") as f:
 if plates:  # keep the last good file if the plate pull failed
     with open("stopice-plates.json", "w", encoding="utf-8") as f:
         json.dump({"source": "StopICE Plate Tracker (https://www.stopice.net/platetracker/?data=1)", "updated": out["updated"], "plates": plates}, f, ensure_ascii=False, separators=(",", ":"))
+    # Washington only, for every visitor. The full list above loads only when someone picks All states.
+    with open("stopice-plates-wa.json", "w", encoding="utf-8") as f:
+        json.dump({"source": "StopICE Plate Tracker (https://www.stopice.net/platetracker/?data=1)", "updated": out["updated"], "total": len(plates), "plates": [r for r in plates if r["wa"]]}, f, ensure_ascii=False, separators=(",", ":"))
 print(len(rows), "Washington reports,", len(plates), "plates,", sum(r["wa"] for r in plates), "in Washington")

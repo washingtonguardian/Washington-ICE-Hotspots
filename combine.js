@@ -3,7 +3,7 @@
    When, Every report, Near me) gets one combined list:
      - the site's own reports (data.json)
      - StopICE.net reports inside Washington (stopice.json)
-     - StopICE.net plate tracker sightings in Washington (stopice-plates.json)
+     - StopICE.net plate tracker sightings in Washington (stopice-plates-wa.json)
      - confirmed whistle alerts (whistle.json)
    A StopICE or whistle report is skipped if a report from the same town on the same day is already
    in the list, so one event is not counted twice. Reports with no Washington town that can be
@@ -74,7 +74,7 @@
   var combined = null;
   function build() {
     if (combined) return combined;
-    combined = Promise.all([getJSON('data.json'), getJSON('stopice.json'), getJSON('stopice-plates.json'), getJSON('whistle.json')]).then(function (res) {
+    combined = Promise.all([getJSON('data.json'), getJSON('stopice.json'), getJSON('stopice-plates-wa.json'), getJSON('whistle.json')]).then(function (res) {
       var base = Array.isArray(res[0]) ? res[0] : [];
       var geo = {}, areaByTown = {};
       Object.keys(TOWNS).forEach(function (t) { geo[t] = TOWNS[t]; });
