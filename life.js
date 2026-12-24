@@ -262,39 +262,104 @@
   }, true);
 
   /* ---------- Incidents screen ---------- */
-  let reports = [], incMap = null, incLayer = null, filter = 'all', myPos = store.get('last-pos', null);
-  const visible = () => reports.filter((r) => (filter === 'all' || r.kind === filter) && (r.flags || 0) < 3).sort((a, b) => b.ts - a.ts);
+  let reports = [], records = [], incMap = null, incLayer = null, filter = 'all', myPos = store.get('last-pos', null);
+  /* Records: police shootings and stabbings (crime.json, refreshed daily) and the site's ICE reports (data.json),
+     so the tab is not empty when there are no fresh community reports. Shown only in the list and map, never alerted on. */
+  const RECORD_DAYS = 60;
+  const loadRecords = async () => {
+    const cut = new Date(Date.now() - RECORD_DAYS * 864e5).toISOString().slice(0, 10);
+    const get = (u) => fetch(u, { cache: 'no-cache' }).then((r) => r.json()).catch(() => null);
+    const [crime, ice] = await Promise.all([get('crime.json'), get('data.json')]);
+    const out = [], srcName = {};
+    ((crime && crime.sources) || []).forEach((x) => { srcName[x.id] = x.name; });
+    ((crime && crime.items) || []).forEach((x, i) => {
+      if (!x.d || x.d < cut || x.lat == null) return;
+      out.push({ id: 'rec-c' + i, rec: true, kind: x.t === 'stabbing' ? 'stabbing' : 'shooting', what: x.what, lat: x.lat, lng: x.lon, town: x.city,
+        note: x.where + (srcName[x.src] ? '. Source: ' + srcName[x.src] + '.' : ''), ts: Date.parse(x.d + 'T12:00:00'), verified: true, chip: 'Police record' });
+    });
+    const rows = ice ? (Array.isArray(ice) ? ice : ice.incidents || []) : [];
+    rows.forEach((x, i) => {
+      if (!x.date || String(x.date) < cut) return;
+      const p = geo()[x.town];
+      out.push({ id: 'rec-i' + i, rec: true, kind: 'ice', what: x.title || 'ICE report', lat: p ? p[0] : null, lng: p ? p[1] : null, town: x.town,
+        note: [x.place, x.source_kind].filter(Boolean).join('. '), url: x.url, ts: Date.parse(x.date + 'T12:00:00'), verified: !!x.evidence, chip: x.evidence ? 'Backed by proof' : 'Unconfirmed' });
+    });
+    return out;
+  };
+  let place = null, radius = 3, placeLayer = null, fitKey = ''; // place: { lat, lng, label } picked from the places menu or typed address
+  const near = (r) => !place || (r.lat != null && miles(place, r) <= radius);
+  const visible = () => reports.concat(records).filter((r) => (filter === 'all' || r.kind === filter) && (r.flags || 0) < 3 && near(r)).sort((a, b) => b.ts - a.ts);
+  const GEO_BOX = '&countrycodes=us&viewbox=-124.85,49.05,-116.9,45.5&bounded=1';
+  const geocode = (q) => fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1' + GEO_BOX + '&q=' + encodeURIComponent(q), { referrerPolicy: 'no-referrer' })
+    .then((r) => r.json()).then((a) => (a && a[0] ? { lat: +a[0].lat, lng: +a[0].lon } : null));
+  const setPlace = (p, msg) => { place = p; $('#lf-where-msg').textContent = msg || ''; renderIncidents(); };
+  const whereBox = () => {
+    const sel = el('select', { class: 'lf-input', id: 'lf-place', 'aria-label': 'Place' },
+      el('option', { value: '', text: 'Everywhere' }), el('option', { value: '@me', text: 'Near me' }));
+    const fillTowns = () => { if (sel.options.length > 2) return; Object.keys(geo()).sort().forEach((t) => sel.append(el('option', { value: t, text: t }))); };
+    fillTowns(); sel.addEventListener('focus', fillTowns); sel.addEventListener('pointerdown', fillTowns);
+    const rad = el('select', { class: 'lf-input', 'aria-label': 'Distance' }, ...[1, 3, 5, 10, 25].map((n) => el('option', { value: n, text: 'within ' + n + ' mi', selected: n === radius })));
+    rad.addEventListener('change', () => { radius = +rad.value; renderIncidents(); });
+    sel.addEventListener('change', async () => {
+      addr.value = '';
+      const v = sel.value;
+      if (!v) return setPlace(null);
+      if (v === '@me') {
+        $('#lf-where-msg').textContent = 'Finding you...';
+        try { const p = await getPos(false); myPos = { lat: round(p.lat, 3), lng: round(p.lng, 3) }; store.set('last-pos', myPos); setPlace({ ...myPos, label: 'you' }); }
+        catch (e) { sel.value = ''; setPlace(null, 'Could not get your location. Type an address instead.'); }
+        return;
+      }
+      const g = geo()[v]; if (g) setPlace({ lat: g[0], lng: g[1], label: v });
+    });
+    const addr = el('input', { class: 'lf-input', type: 'search', id: 'lf-addr', placeholder: 'Type an address or place', autocomplete: 'street-address', 'aria-label': 'Address' });
+    const form = el('form', { class: 'lf-where-addr', onsubmit: async (e) => {
+      e.preventDefault();
+      const q = addr.value.trim(); if (!q) return;
+      $('#lf-where-msg').textContent = 'Looking up the address...';
+      const p = await geocode(/\b(wa|washington)\b/i.test(q) ? q : q + ', Washington').catch(() => null);
+      if (!p) return setPlace(place, 'Could not find that address in Washington. Try adding the town.');
+      sel.value = ''; setPlace({ lat: round(p.lat, 4), lng: round(p.lng, 4), label: q });
+    } }, addr, el('button', { type: 'submit', class: 'lf-btn small', text: 'Search' }));
+    return el('div', { class: 'lf-where', role: 'search', 'aria-label': 'Search by place' },
+      el('div', { class: 'lf-where-row' }, sel, rad), form, el('p', { class: 'lf-note', id: 'lf-where-msg', 'aria-live': 'polite' }));
+  };
   scrInc.append(el('div', { class: 'lf-inc' },
     el('div', { id: 'lf-inc-map', role: 'region', 'aria-label': 'Map of recent incidents' }),
     el('div', { class: 'lf-inc-panel' },
       el('div', { class: 'lf-911' }, el('div', null, el('b', { text: 'Emergency happening now?' }), el('span', { text: 'This app does not contact police or medics. Call first, report after.' })), el('a', { href: 'tel:911', text: 'Call 911' })),
+      whereBox(),
       el('div', { class: 'lf-filters', role: 'group', 'aria-label': 'Show' },
         ...[['all', 'All'], ['shooting', 'Shootings'], ['stabbing', 'Stabbings'], ['ice', 'ICE']].map(([k, l]) => el('button', { type: 'button', 'data-f': k, 'aria-pressed': String(k === 'all'), text: l, onclick: (e) => {
           filter = k; scrInc.querySelectorAll('.lf-filters button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.f === k))); renderIncidents();
         } }))),
       el('p', { class: 'lf-note', id: 'lf-inc-note' }),
       el('ol', { class: 'lf-feed', id: 'lf-feed', 'aria-live': 'polite' }))));
+  const REC_NOTE = ' Also shows the last ' + RECORD_DAYS + ' days of police shootings and stabbings (Seattle and Tacoma only) and this site\'s ICE reports, marked with where they came from.';
   const NOTE = {
     live: 'Community reports appear right away and say Unverified until they are checked. Reports with 3 or more "not true" votes are hidden. Locations are rounded to about one block.',
     static: 'Shows reports after the site has checked them. New reports go to a review inbox first, so they do not show here right away.',
     demo: 'Demo mode: these reports are made up and saved only in this browser.'
   };
   const renderIncidents = async () => {
-    $('#lf-inc-note').textContent = NOTE[MODE];
+    $('#lf-inc-note').textContent = NOTE[MODE] + (MODE === 'demo' ? '' : REC_NOTE);
     const feed = $('#lf-feed'); feed.replaceChildren();
     const rows = visible();
-    if (!rows.length) feed.append(el('li', { class: 'lf-empty', text: 'No reports right now.' }));
+    const from = place || myPos;
+    if (place) $('#lf-where-msg').textContent = rows.length + (rows.length === 1 ? ' result' : ' results') + ' within ' + radius + ' mi of ' + place.label + ', last ' + RECORD_DAYS + ' days.';
+    if (!rows.length) feed.append(el('li', { class: 'lf-empty', text: filter === 'stabbing' ? 'No stabbings in the last ' + RECORD_DAYS + ' days. Seattle police data does not mark stabbings, so only Tacoma ones show.' : 'Nothing in the last ' + RECORD_DAYS + ' days.' }));
     rows.slice(0, 60).forEach((r) => {
       const k = KINDS[r.kind] || KINDS.ice;
-      const dist = myPos && r.lat ? miles(myPos, r) : null;
+      const dist = from && r.lat ? miles(from, r) : null;
       const li = el('li', { class: 'lf-item ' + r.kind, tabindex: '0', onclick: (e) => { if (!e.target.closest('button,a') && incMap && r.lat) incMap.setView([r.lat, r.lng], 14); } },
         el('div', { class: 'lf-dot ' + r.kind, text: k.icon }),
         el('div', null,
-          el('h3', null, k.label + (r.town ? ' · ' + r.town : ''), el('span', { class: 'lf-chip ' + (r.verified ? 'ok' : 'unv'), text: r.verified ? 'Confirmed' : 'Unverified' })),
-          el('div', { class: 'meta', text: [ago(r.ts), dist != null ? dist.toFixed(1) + ' mi away' : '', r.seen ? r.seen + ' saw it too' : ''].filter(Boolean).join(' · ') })),
+          el('h3', null, (r.what || k.label) + (r.town ? ' · ' + r.town : ''), el('span', { class: 'lf-chip ' + (r.verified ? 'ok' : 'unv'), text: r.chip || (r.verified ? 'Confirmed' : 'Unverified') })),
+          el('div', { class: 'meta', text: [r.rec ? new Date(r.ts).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : ago(r.ts), dist != null ? dist.toFixed(1) + ' mi away' : '', r.seen ? r.seen + ' saw it too' : ''].filter(Boolean).join(' · ') })),
         r.note ? el('p', { text: r.note }) : null,
-        VIOLENT(r.kind) ? el('div', { class: 'call' }, 'Emergency? ', el('a', { href: 'tel:911', text: 'Call 911' }), '. Stay away from the area.') : null,
-        MODE !== 'static' ? el('div', { class: 'acts' },
+        r.url && /^https:\/\//.test(r.url) ? el('p', null, el('a', { href: r.url, target: '_blank', rel: 'noopener', text: 'Read the source' })) : null,
+        VIOLENT(r.kind) && !r.rec ? el('div', { class: 'call' }, 'Emergency? ', el('a', { href: 'tel:911', text: 'Call 911' }), '. Stay away from the area.') : null,
+        MODE !== 'static' && !r.rec ? el('div', { class: 'acts' },
           el('button', { type: 'button', class: 'lf-btn ghost small', text: 'I saw this too', disabled: !!store.get('voted-' + r.id), onclick: async (e) => { if (await Reports.vote(r.id, 'seen').catch(() => false)) { e.target.disabled = true; refresh(); } } }),
           el('button', { type: 'button', class: 'lf-btn ghost small', text: 'Not true', disabled: !!store.get('voted-' + r.id), onclick: async (e) => { if (await Reports.vote(r.id, 'flag').catch(() => false)) { e.target.disabled = true; refresh(); } } })) : null);
       feed.append(li);
@@ -309,11 +374,18 @@
       }
       setTimeout(() => incMap.invalidateSize(), 60);
       incLayer.clearLayers();
+      if (placeLayer) { placeLayer.remove(); placeLayer = null; }
+      if (!place) fitKey = '';
+      if (place) {
+        placeLayer = L.circle([place.lat, place.lng], { radius: radius * 1609.34, color: '#7aa7ff', weight: 2, fillOpacity: .06 }).addTo(incMap);
+        const key = [place.lat, place.lng, radius].join();
+        if (key !== fitKey) { fitKey = key; incMap.fitBounds(placeLayer.getBounds(), { padding: [10, 10] }); }
+      }
       rows.forEach((r) => {
         if (!r.lat) return;
         const k = KINDS[r.kind] || KINDS.ice;
         const icon = L.divIcon({ className: '', html: '<div class="lf-mk' + (r.verified ? '' : ' unv') + '" style="color:' + k.color + '"></div>', iconSize: [18, 18] });
-        const pop = el('div', null, el('b', { text: k.label + (r.town ? ', ' + r.town : '') }), el('br'), (r.verified ? 'Confirmed' : 'Unverified') + ' · ' + ago(r.ts));
+        const pop = el('div', null, el('b', { text: (r.what || k.label) + (r.town ? ', ' + r.town : '') }), el('br'), (r.chip || (r.verified ? 'Confirmed' : 'Unverified')) + ' · ' + (r.rec ? new Date(r.ts).toLocaleDateString() : ago(r.ts)));
         L.marker([r.lat, r.lng], { icon, title: k.label }).bindPopup(pop).addTo(incLayer);
       });
     } catch (e) { $('#lf-inc-map').textContent = 'The map could not load. The list below still works.'; }
@@ -570,7 +642,8 @@
 
   /* ---------- refresh loop ---------- */
   const refresh = async () => {
-    try { reports = await Reports.list(); } catch (e) { return; }
+    if (MODE !== 'demo') records = await loadRecords().catch(() => records);
+    try { reports = await Reports.list(); } catch (e) { reports = []; }
     if (current === 'incidents') renderIncidents();
     updateBadge();
     checkAlerts(reports);

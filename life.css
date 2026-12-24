@@ -228,3 +228,10 @@ html.lf .leaflet-control-attribution a { color: #b5bede !important; }
 @media (prefers-reduced-motion: reduce) { .lf-toast { animation: none; } }
 
 @media (max-width: 760px) { html.lf .st-intro { justify-content: flex-start !important; align-items: flex-start !important; padding-top: 18px !important; height: auto !important; min-height: calc(100dvh - 120px); } }
+
+.lf-where { display: grid; gap: 8px; width: 100%; justify-self: stretch; }
+.lf-where > *, .lf-where-row > *, .lf-where-addr > * { margin: 0; max-width: none; min-width: 0; }
+.lf-where-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+.lf-where-addr { width: 100%; display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+.lf-where select.lf-input { padding: 10px 12px; }
+.lf-where .lf-note:empty { display: none; }
