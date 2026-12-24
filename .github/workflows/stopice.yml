@@ -15,4 +15,4 @@ jobs:
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
           git add stopice*.json
-          git diff --cached --quiet || (git commit -m "Update StopICE.net reports" && git push)
+          git diff --cached --quiet || (git commit -m "Update StopICE.net reports" && git pull --rebase && git push)
