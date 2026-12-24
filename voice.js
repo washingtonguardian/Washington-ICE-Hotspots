@@ -181,6 +181,9 @@
     });
   }
 
+  // Shared with schools-widget.js so its read-aloud buttons use this same voice.
+  window.siteVoice = { speak: speak, stop: () => { if (TTS) TTS.cancel(); } };
+
   // ---------- UI ----------
   const RED = '#e0141e';
   const css = document.createElement('style');
