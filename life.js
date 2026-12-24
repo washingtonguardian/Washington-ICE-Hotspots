@@ -266,6 +266,13 @@
   /* Records: police shootings and stabbings (crime.json, refreshed daily) and the site's ICE reports (data.json),
      so the tab is not empty when there are no fresh community reports. Shown only in the list and map, never alerted on. */
   const RECORD_DAYS = 60;
+  /* Social media links on confirmed ICE reports only (Charles's two-source rule: a post alone never puts a report on the site).
+     data.json rows may carry social: [{ url }] or [{ platform, url }]; the platform name is taken from the address. */
+  const PLATFORMS = [[/(^|\.)instagram\.com$/, 'Instagram'], [/(^|\.)(x|twitter)\.com$/, 'X'], [/(^|\.)reddit\.com$/, 'Reddit'],
+    [/(^|\.)facebook\.com$/, 'Facebook'], [/(^|\.)tiktok\.com$/, 'TikTok'], [/(^|\.)threads\.(net|com)$/, 'Threads'], [/(^|\.)bsky\.app$/, 'Bluesky'], [/(^|\.)youtube\.com$|^youtu\.be$/, 'YouTube']];
+  const platformOf = (u) => { try { const h = new URL(u).hostname; if (!/^https:/.test(u)) return ''; const m = PLATFORMS.find(([re]) => re.test(h)); return m ? m[1] : ''; } catch (e) { return ''; } };
+  const socialLinks = (x) => (Array.isArray(x.social) ? x.social : []).map((v) => (typeof v === 'string' ? v : v && v.url)).filter(Boolean)
+    .map((u) => ({ url: u, name: platformOf(u) })).filter((v) => v.name).slice(0, 6);
   const loadRecords = async () => {
     const cut = new Date(Date.now() - RECORD_DAYS * 864e5).toISOString().slice(0, 10);
     const get = (u) => fetch(u, { cache: 'no-cache' }).then((r) => r.json()).catch(() => null);
@@ -282,7 +289,7 @@
       if (!x.date || String(x.date) < cut) return;
       const p = geo()[x.town];
       out.push({ id: 'rec-i' + i, rec: true, kind: 'ice', what: x.title || 'ICE report', lat: p ? p[0] : null, lng: p ? p[1] : null, town: x.town,
-        note: [x.place, x.source_kind].filter(Boolean).join('. '), url: x.url, ts: Date.parse(x.date + 'T12:00:00'), verified: !!x.evidence, chip: x.evidence ? 'Backed by proof' : 'Unconfirmed' });
+        note: [x.place, x.source_kind].filter(Boolean).join('. '), url: x.url, social: x.evidence ? socialLinks(x) : [], ts: Date.parse(x.date + 'T12:00:00'), verified: !!x.evidence, chip: x.evidence ? 'Backed by proof' : 'Unconfirmed' });
     });
     return out;
   };
@@ -358,6 +365,7 @@
           el('div', { class: 'meta', text: [r.rec ? new Date(r.ts).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : ago(r.ts), dist != null ? dist.toFixed(1) + ' mi away' : '', r.seen ? r.seen + ' saw it too' : ''].filter(Boolean).join(' · ') })),
         r.note ? el('p', { text: r.note }) : null,
         r.url && /^https:\/\//.test(r.url) ? el('p', null, el('a', { href: r.url, target: '_blank', rel: 'noopener', text: 'Read the source' })) : null,
+        r.social && r.social.length ? el('p', { class: 'lf-social' }, 'Also posted on ', ...r.social.flatMap((v, i) => [i ? ', ' : '', el('a', { href: v.url, target: '_blank', rel: 'noopener nofollow', text: v.name })])) : null,
         VIOLENT(r.kind) && !r.rec ? el('div', { class: 'call' }, 'Emergency? ', el('a', { href: 'tel:911', text: 'Call 911' }), '. Stay away from the area.') : null,
         MODE !== 'static' && !r.rec ? el('div', { class: 'acts' },
           el('button', { type: 'button', class: 'lf-btn ghost small', text: 'I saw this too', disabled: !!store.get('voted-' + r.id), onclick: async (e) => { if (await Reports.vote(r.id, 'seen').catch(() => false)) { e.target.disabled = true; refresh(); } } }),
