@@ -286,7 +286,7 @@
     });
     return out;
   };
-  let place = null, radius = 3, placeLayer = null, fitKey = ''; // place: { lat, lng, label } picked from the places menu or typed address
+  let place = null, radius = 3, placeLayer = null, fitKey = '', recLoaded = MODE === 'demo'; // place: { lat, lng, label } picked from the places menu or typed address
   const near = (r) => !place || (r.lat != null && miles(place, r) <= radius);
   const visible = () => reports.concat(records).filter((r) => (filter === 'all' || r.kind === filter) && (r.flags || 0) < 3 && near(r)).sort((a, b) => b.ts - a.ts);
   const GEO_BOX = '&countrycodes=us&viewbox=-124.85,49.05,-116.9,45.5&bounded=1';
@@ -347,7 +347,7 @@
     const rows = visible();
     const from = place || myPos;
     if (place) $('#lf-where-msg').textContent = rows.length + (rows.length === 1 ? ' result' : ' results') + ' within ' + radius + ' mi of ' + place.label + ', last ' + RECORD_DAYS + ' days.';
-    if (!rows.length) feed.append(el('li', { class: 'lf-empty', text: filter === 'stabbing' ? 'No stabbings in the last ' + RECORD_DAYS + ' days. Seattle police data does not mark stabbings, so only Tacoma ones show.' : 'Nothing in the last ' + RECORD_DAYS + ' days.' }));
+    if (!rows.length) feed.append(el('li', { class: 'lf-empty', text: !recLoaded ? 'Loading reports...' : filter === 'stabbing' ? 'No stabbings in the last ' + RECORD_DAYS + ' days. Seattle police data does not mark stabbings, so only Tacoma ones show.' : 'Nothing in the last ' + RECORD_DAYS + ' days.' }));
     rows.slice(0, 60).forEach((r) => {
       const k = KINDS[r.kind] || KINDS.ice;
       const dist = from && r.lat ? miles(from, r) : null;
@@ -642,7 +642,7 @@
 
   /* ---------- refresh loop ---------- */
   const refresh = async () => {
-    if (MODE !== 'demo') records = await loadRecords().catch(() => records);
+    if (MODE !== 'demo') { records = await loadRecords().catch(() => records); recLoaded = true; if (current === 'incidents') renderIncidents(); }
     try { reports = await Reports.list(); } catch (e) { reports = []; }
     if (current === 'incidents') renderIncidents();
     updateBadge();
