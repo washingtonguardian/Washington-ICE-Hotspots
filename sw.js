@@ -2,7 +2,7 @@
    Site files: always try the network first (so updates show right away), fall back to the saved copy offline.
    Libraries and fonts from CDNs: use the saved copy, refresh it in the background.
    Anything else (Wikipedia, form posts): network only. */
-const CACHE = 'wa-ice-v4', META = 'wa-ice-meta';
+const CACHE = 'wa-ice-v5', META = 'wa-ice-meta';
 const SHELL = ['./', 'index.html', 'data.json', 'news.json', 'social.json', 'stories.json', 'school-board.json', 'life.js', 'life.css', 'incidents.json',
   'combine.js', 'stopice.json', 'stopice-plates.json', 'stories-widget.js', 'schools-widget.js', 'site-nav.js', 'motion.js', 'map3d.js', 'visuals.js', 'expand.js', 'app.js', 'whistle.js', 'whistle.json',
   'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
@@ -27,8 +27,11 @@ self.addEventListener('fetch', (e) => {
       return caches.match(req, { ignoreSearch: true }).then((hit) => hit || res);
     }).catch(() => caches.match(req, { ignoreSearch: true }).then((hit) => hit || (req.mode === 'navigate' ? caches.match('index.html') : Response.error()))));
   } else if (CDN.test(req.url)) {
+    // Scripts with an integrity check are fetched in CORS mode; a saved opaque copy would fail that check, so skip it.
+    const cors = req.mode === 'cors';
     e.respondWith(caches.match(req).then((hit) => {
-      const net = fetch(req).then((res) => { if (res.ok || res.type === 'opaque') { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); } return res; }).catch(() => hit);
+      if (hit && cors && hit.type === 'opaque') hit = undefined;
+      const net = fetch(req).then((res) => { if (res.ok || (!cors && res.type === 'opaque')) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); } return res; }).catch(() => hit);
       return hit || net;
     }));
   }
