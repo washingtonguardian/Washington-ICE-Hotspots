@@ -56,12 +56,15 @@ html.lf .hs-list th { background: var(--lf-surface) !important; }
 html.lf .hs-btn { background: var(--lf-ice) !important; color: #1a1200 !important; }
 
 /* The other widgets on the ICE screen (stories, StopICE, schools, chat, near me, 3D map, menu) */
-html.lf:not([data-lf="ice"]) body > :not(.lf-screen):not(.lf-tabs):not(.lf-top):not(dialog):not(.lf-toast):not(script):not(style):not(link) { display: none !important; }
+html.lf:not([data-lf="ice"]) body > :not(.lf-screen):not(.lf-tabs):not(.lf-top):not(dialog):not(.lf-toast):not(.vo-panel):not(script):not(style):not(link) { display: none !important; }
 html.lf .st-intro { background: radial-gradient(90% 70% at 85% 20%, rgba(255,176,32,.18), transparent 60%), linear-gradient(180deg, #0f1629, var(--lf-bg)) !important; }
 html.lf .st-intro h1, html.lf .st-title, html.lf .st-head h2, html.lf .st-name, html.lf .nm h2, html.lf .nm-out h3 { color: #fff !important; font-family: var(--lf-head) !important; }
 html.lf .st-intro h1 span[style*="color"], html.lf .st-intro h1 em, html.lf .st-intro h1 b { color: var(--lf-ice) !important; }
 html.lf .st-intro p, html.lf .st-hint, html.lf .st-head p, html.lf .st-meta, html.lf .st-sum, html.lf .st-note, html.lf .st-credit, html.lf .st-news p, html.lf .st-status,
 html.lf .st-form label, html.lf .st-form label small, html.lf .si-card time, html.lf .si-credit, html.lf .ch-note, html.lf .ch-msg p, html.lf .nm-note, html.lf .nm-list small { color: var(--lf-muted) !important; }
+/* Story cards grow a little as they fade in. Keep that inside the section, or the whole page gets wider than the phone. */
+html.lf .st-section { overflow-x: clip; }
+html.lf .nm input { flex: 1 1 200px; width: 0; min-width: 0; }
 html.lf .site, html.lf .st-section { background: transparent !important; color: var(--lf-text) !important; }
 html.lf .st-card, html.lf .si-card, html.lf .st-empty, html.lf .ch-log, html.lf .ch-msg, html.lf .nm, html.lf #schools .sc-row, html.lf #schools .sc-box, html.lf #schools .sc-post, html.lf #map3d .m3-top, html.lf #map3d .m3-row {
   background: var(--lf-surface) !important; border-color: var(--lf-line) !important; color: var(--lf-text) !important; box-shadow: none !important; }

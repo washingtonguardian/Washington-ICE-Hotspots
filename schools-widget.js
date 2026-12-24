@@ -315,7 +315,7 @@
       (text.match(/[^.!?;:]+[.!?;:]*\s*/g) || [text]).forEach(function (c) { var u = new SpeechSynthesisUtterance(c.trim()); u.lang = lg; if (v) u.voice = v; TTS.speak(u); });
     }
     // Clear the pressed look once speech ends.
-    var mine = btn, tick = setInterval(function () { if (sayBtn !== mine) return clearInterval(tick); if (TTS && !TTS.speaking && !TTS.pending) { clearInterval(tick); sayStop(); } }, 500);
+    var mine = btn, tick = setInterval(function () { if (sayBtn !== mine) return clearInterval(tick); if (window.siteVoice && window.siteVoice.busy ? !window.siteVoice.busy() : TTS && !TTS.speaking && !TTS.pending) { clearInterval(tick); sayStop(); } }, 500);
   }
   function sayText(el) {
     var c = el.cloneNode(true);

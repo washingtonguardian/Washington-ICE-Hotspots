@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Officer check · Washington ICE</title>
+<meta name="description" content="Search Washington State's official police misconduct and certification cases, and find where to file a complaint about an officer or ICE agent.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #11161d; color: #e4e9f0; line-height: 1.5; font-size: 17px;
+font-family: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif; }
+a { color: #f0b35a; }
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 20px 80px; }
+.top { text-align: center; padding: 22px 0 6px; font-size: 15px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.top a { color: inherit; text-decoration: none; }
+nav { padding: 6px 0 26px; }
+nav a { color: #9aa6b4; text-decoration: none; font-size: 15px; }
+nav a:hover { color: #e4e9f0; }
+h1 { font-size: clamp(40px, 7vw, 76px); line-height: 1.02; margin: 0 0 14px; }
+h1 em { font-style: normal; color: #e5484d; text-transform: uppercase; }
+.lead { color: #b3bdc9; font-size: 19px; max-width: 680px; margin: 0 0 28px; }
+h2 { font-size: 30px; line-height: 1.15; margin: 60px 0 6px; }
+h2 + p { color: #b3bdc9; margin: 0 0 20px; max-width: 680px; }
+h3 { font-size: 20px; margin: 0 0 6px; }
+label { display: block; font-weight: 700; font-size: 15px; margin: 0 0 5px; }
+input, select, textarea { width: 100%; font: inherit; color: #e4e9f0; background: #0d1117; border: 1px solid #55657a; border-radius: 8px; padding: 11px 12px; }
+textarea { min-height: 88px; resize: vertical; }
+input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid #f0b35a; outline-offset: 2px; }
+.btn { font: inherit; font-weight: 700; border: 0; border-radius: 8px; padding: 12px 20px; cursor: pointer; background: #e4e9f0; color: #11161d; }
+.btn.quiet { background: transparent; color: #e4e9f0; border: 1px solid #55657a; }
+form.search { display: grid; grid-template-columns: 1fr 240px auto; gap: 12px; align-items: end; }
+.note { border: 1px solid #55657a; border-radius: 10px; padding: 14px 16px; margin: 18px 0 0; color: #b3bdc9; }
+.note b { color: #e4e9f0; }
+#state { margin: 22px 0 10px; font-weight: 700; min-height: 1.5em; }
+.case { border-top: 1px solid #2a3542; padding: 18px 0; }
+.case .who { font-size: 22px; font-weight: 700; margin: 0; overflow-wrap: anywhere; }
+.case .where { color: #b3bdc9; margin: 0 0 8px; }
+.tag { display: inline-block; font-size: 15px; font-weight: 700; border-radius: 5px; padding: 3px 10px; margin: 0 0 8px; border: 1px solid #55657a; }
+.tag.bad { background: #b4262b; border-color: #b4262b; color: #fff; }
+.tag.open { border-color: #f0b35a; color: #f0b35a; }
+.case p { margin: 0 0 6px; }
+.case .small { color: #9aa6b4; font-size: 15px; overflow-wrap: anywhere; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.box { background: #1b2430; border: 1px solid #2a3542; border-radius: 12px; padding: 20px; }
+.box ul, .plain { margin: 10px 0 0; padding-left: 20px; }
+.box li, .plain li { margin: 0 0 12px; }
+.box p { margin: 0; color: #b3bdc9; }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.fields .full { grid-column: 1 / -1; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; align-items: center; }
+.lang { position: fixed; top: 14px; right: 16px; z-index: 1000; display: flex; background: rgba(17,22,29,.85);
+border: 1px solid #2a3542; border-radius: 999px; padding: 3px; }
+.lang button { font: inherit; font-size: 14px; font-weight: 700; border: 0; border-radius: 999px; padding: 6px 12px;
+cursor: pointer; background: transparent; color: #9aa6b4; }
+.lang button[aria-pressed="true"] { background: #e4e9f0; color: #11161d; }
+footer { color: #9aa6b4; font-size: 15px; border-top: 1px solid #2a3542; margin-top: 60px; padding-top: 24px; }
+[hidden] { display: none !important; }
+@media (max-width: 700px) {
+form.search, .two, .fields { grid-template-columns: 1fr; }
+.top { text-align: left; }
+}
+</style>
+</head>
+<body>
+<div class="lang" role="group" aria-label="Language / Idioma"><button type="button" data-l="en">English</button><button type="button" data-l="es">Español</button></div>
+<div class="wrap">
+<div class="top"><a href="./">Washington ICE</a></div>
+<nav><a href="./" data-en="← Back to the map" data-es="← Volver al mapa"></a></nav>
+<main>
+<h1><span data-en="Officer" data-es="Revisar">Officer</span> <em data-en="check" data-es="agente">check</em></h1>
+<p class="lead" data-en="Search Washington State's own record of police and corrections officer misconduct cases. Then find where to file a complaint about an officer or an ICE agent."
+data-es="Busca en el registro oficial del estado de Washington de casos de mala conducta de policías y agentes de prisiones. Luego encuentra dónde presentar una queja contra un policía o agente de ICE."></p>
+
+<form class="search" id="search">
+<div><label for="q" data-en="Officer name or agency" data-es="Nombre del agente o agencia"></label>
+<input id="q" type="search" maxlength="80" autocomplete="off" spellcheck="false"></div>
+<div><label for="kind" data-en="Outcome" data-es="Resultado"></label>
+<select id="kind">
+<option value="" data-en="Any outcome" data-es="Cualquier resultado"></option>
+<option value="lost" data-en="Revoked or denied" data-es="Revocada o negada"></option>
+<option value="open" data-en="Still open" data-es="Aún abierto"></option>
+</select></div>
+<button class="btn" data-en="Search" data-es="Buscar"></button>
+</form>
+<div class="note"><b data-en="A case is not proof." data-es="Un caso no es una prueba."></b>
+<span data-en="Anyone can file a complaint, and many are closed without a finding. Read the outcome on each one. Two people can share a name, so check the agency too."
+data-es="Cualquiera puede presentar una queja, y muchas se cierran sin una conclusión. Lee el resultado de cada una. Dos personas pueden tener el mismo nombre, así que revisa también la agencia."></span></div>
+<p class="note" data-en="ICE and Border Patrol agents are not in this list. They are federal, and the state does not certify them. No result does not mean a clean record."
+data-es="Los agentes de ICE y de la Patrulla Fronteriza no están en esta lista. Son federales y el estado no los certifica. Que no haya resultados no significa un historial limpio."></p>
+<div id="state" role="status" aria-live="polite"></div>
+<div id="results"></div>
+<button type="button" class="btn quiet" id="more" hidden data-en="Show more" data-es="Mostrar más"></button>
+
+<h2 data-en="File a complaint" data-es="Presentar una queja"></h2>
+<p data-en="Where to go depends on who the officer works for. If you are worried about your own immigration case, talk to a lawyer before you file."
+data-es="Depende de para quién trabaja el agente. Si te preocupa tu propio caso migratorio, habla con un abogado antes de presentarla."></p>
+<div class="two">
+<section class="box">
+<h3 data-en="ICE or other federal agents" data-es="ICE u otros agentes federales"></h3>
+<ul>
+<li><a href="https://hotline.oig.dhs.gov/" target="_blank" rel="noopener" data-en="Homeland Security Inspector General" data-es="Inspector General de Seguridad Nacional"></a><br>
+<span data-en="1-800-323-8603. You can stay anonymous, but they say it may limit what they can do." data-es="1-800-323-8603. Puedes ser anónimo, pero dicen que eso puede limitar lo que pueden hacer."></span></li>
+<li><a href="https://www.ice.gov/opr" target="_blank" rel="noopener" data-en="ICE Office of Professional Responsibility" data-es="Oficina de Responsabilidad Profesional de ICE"></a><br>
+<span data-en="1-833-442-3677. This is ICE investigating its own staff." data-es="1-833-442-3677. Aquí ICE investiga a su propio personal."></span></li>
+<li><a href="https://www.dhs.gov/make-civil-rights-complaint" target="_blank" rel="noopener" data-en="Homeland Security civil rights complaint" data-es="Queja de derechos civiles ante Seguridad Nacional"></a></li>
+</ul>
+</section>
+<section class="box">
+<h3 data-en="City, county or state officers" data-es="Policías de ciudad, condado o estado"></h3>
+<ul>
+<li><a href="https://cjtc.wa.gov/certification/certification-complaint-process" target="_blank" rel="noopener" data-en="State certification complaint" data-es="Queja estatal de certificación"></a><br>
+<span data-en="The commission that can take away an officer's certification. It accepts anonymous complaints." data-es="La comisión que puede quitarle la certificación a un agente. Acepta quejas anónimas."></span></li>
+<li><a href="https://www.seattle.gov/police-accountability" target="_blank" rel="noopener" data-en="Seattle police accountability" data-es="Supervisión de la policía de Seattle"></a></li>
+<li><a href="https://oii.wa.gov/" target="_blank" rel="noopener" data-en="State Office of Independent Investigations" data-es="Oficina Estatal de Investigaciones Independientes"></a><br>
+<span data-en="For deadly force by police." data-es="Para casos de fuerza letal de la policía."></span></li>
+<li data-en="For any other city or county, you can also complain to that police department or sheriff's office." data-es="En cualquier otra ciudad o condado, también puedes quejarte ante ese departamento de policía o alguacil."></li>
+</ul>
+</section>
+</div>
+
+<h2 data-en="Write down what happened" data-es="Anota lo que pasó"></h2>
+<p data-en="Fill in what you know, then copy it or save it as a file. This page does not send or keep any of it. Closing the page erases it."
+data-es="Llena lo que sepas y luego cópialo o guárdalo como archivo. Esta página no envía ni guarda nada. Al cerrarla se borra."></p>
+<form id="notes" class="fields" autocomplete="off">
+<div><label for="n1" data-en="Date and time" data-es="Fecha y hora"></label><input id="n1"></div>
+<div><label for="n2" data-en="Place" data-es="Lugar"></label><input id="n2"></div>
+<div><label for="n3" data-en="Agency on the uniform or car" data-es="Agencia en el uniforme o vehículo"></label><input id="n3"></div>
+<div><label for="n4" data-en="Officer name or badge number" data-es="Nombre o número de placa del agente"></label><input id="n4"></div>
+<div><label for="n5" data-en="Vehicle and license plate" data-es="Vehículo y matrícula"></label><input id="n5"></div>
+<div><label for="n6" data-en="Witnesses, photos or video" data-es="Testigos, fotos o video"></label><input id="n6"></div>
+<div class="full"><label for="n7" data-en="What you saw and heard, in order" data-es="Lo que viste y oíste, en orden"></label><textarea id="n7"></textarea></div>
+<div class="full"><label for="n8" data-en="Injuries or damage" data-es="Lesiones o daños"></label><textarea id="n8"></textarea></div>
+</form>
+<div class="row"><button type="button" class="btn" id="copy" data-en="Copy notes" data-es="Copiar notas"></button>
+<button type="button" class="btn quiet" id="save" data-en="Save as a file" data-es="Guardar como archivo"></button>
+<span id="said" role="status" aria-live="polite"></span></div>
+
+<h2 data-en="More records" data-es="Más registros"></h2>
+<ul class="plain">
+<li><a href="https://national.cpdp.co/" target="_blank" rel="noopener" data-en="National Police Index" data-es="Índice Nacional de Policía"></a><span data-en=": police job history in the states that release it." data-es=": historial laboral de policías en los estados que lo publican."></span></li>
+<li><a href="https://wadeps.org/" target="_blank" rel="noopener" data-en="Washington use of force data" data-es="Datos de uso de la fuerza en Washington"></a></li>
+<li><a href="https://www.atg.wa.gov/obtaining-records" target="_blank" rel="noopener" data-en="How to ask an agency for its public records" data-es="Cómo pedir registros públicos a una agencia"></a></li>
+<li><a href="https://www.nwirp.org/" target="_blank" rel="noopener" data-en="Northwest Immigrant Rights Project" data-es="Northwest Immigrant Rights Project"></a><span data-en=": immigration legal help in Washington." data-es=": ayuda legal de inmigración en Washington."></span></li>
+</ul>
+</main>
+<footer>
+<p><span data-en="Source: " data-es="Fuente: "></span><a href="https://data.wa.gov/d/r5ki-dmfz" target="_blank" rel="noopener" data-en="Officer Certification Cases, Washington State Criminal Justice Training Commission" data-es="Casos de certificación de agentes, Comisión de Capacitación en Justicia Penal del Estado de Washington"></a><span id="updated"></span>.</p>
+<p data-en="Searches go straight from your browser to data.wa.gov. This site does not record them. It is not run by the state." data-es="Las búsquedas van directo de tu navegador a data.wa.gov. Este sitio no las registra. No es un sitio del estado."></p>
+</footer>
+</div>
+<script>
+const API = "https://data.wa.gov/resource/r5ki-dmfz.json", PAGE = 25;
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const safeUrl = (u) => (/^https:\/\//i.test(u || "") ? u : "");
+let lang = "en"; try { lang = localStorage.getItem("site-lang") === "es" ? "es" : "en"; } catch {}
+const t = (en, es) => (lang === "es" ? es : en);
+
+// The state's outcome codes in plain words: [style, English, Spanish]. The state's own wording is shown under it.
+const OUT = {
+"Revocation - Default": ["bad", "Certification revoked: the officer did not contest it", "Certificación revocada: el agente no la disputó"],
+"Revocation - Surrendered Certification": ["bad", "Certification given up", "Certificación entregada"],
+"Revocation - Hearing": ["bad", "Certification revoked after a hearing", "Certificación revocada tras una audiencia"],
+"Revocation - Summary Judgment": ["bad", "Certification revoked by summary judgment", "Certificación revocada por fallo sumario"],
+"Denied Certification": ["bad", "Certification denied", "Certificación negada"],
+"Denied Reinstatement": ["bad", "Reinstatement denied", "Reincorporación negada"],
+"Discipline - Post Hearing": ["bad", "Disciplined after a hearing", "Disciplinado tras una audiencia"],
+"Admin Closure - Revoked": ["", "Case closed: listed as already revoked", "Caso cerrado: figura como ya revocado"],
+"Settlement": ["", "Settled", "Resuelto por acuerdo"],
+"Settlement - Completed": ["", "Settled, terms completed", "Resuelto por acuerdo, términos cumplidos"],
+"Eligibility Reinstated": ["", "Eligible for certification again", "Elegible otra vez para certificación"],
+"Charge(s) Dismissed": ["", "Charges dismissed", "Cargos desestimados"],
+"Decline": ["", "The commission declined to pursue it", "La comisión decidió no seguir el caso"],
+"Admin Closure - Lack of Jurisdiction": ["", "Closed: outside the commission's authority", "Cerrado: fuera de la autoridad de la comisión"],
+"Admin Closure - Duplicate Case": ["", "Closed: duplicate of another case", "Cerrado: duplicado de otro caso"],
+"Admin Closure - Not Certified, Expired, or Deceased": ["", "Closed: not certified, expired or deceased", "Cerrado: sin certificación, vencida o fallecido"],
+"Admin Closure - Insufficient Information": ["", "Closed: not enough information", "Cerrado: información insuficiente"],
+"Admin Closure - Discretionary": ["", "Closed by the commission's choice", "Cerrado por decisión de la comisión"],
+"Admin Closure - Implausible": ["", "Closed: found implausible", "Cerrado: considerado no creíble"],
+};
+const STATUS_ES = { "Closed": "Cerrado", "Investigative Queue": "En espera de investigador", "Investigation": "En investigación", "Settlement": "Acuerdo",
+"Assistant Director Review": "En revisión del subdirector", "Discipline - Post Hearing": "Disciplina tras audiencia", "Open - Pending Expiration": "Abierto, pendiente de vencimiento" };
+const LOST = Object.keys(OUT).filter((k) => /^(Revocation|Denied)/.test(k));
+
+function outcome(r) {
+const d = (r.case_determination || "").trim();
+if (OUT[d]) return [OUT[d][0], t(OUT[d][1], OUT[d][2])];
+if (d) return ["", d];
+if (r.status === "Closed") return ["", t("Closed, outcome not listed", "Cerrado, resultado no indicado")];
+return ["open", t("Open: nothing has been decided", "Abierto: no se ha decidido nada")];
+}
+const day = (s) => { const d = new Date(String(s || "").slice(0, 10) + "T12:00:00"); return isNaN(d) ? "" : d.toLocaleDateString(lang === "es" ? "es-US" : "en-US", { year: "numeric", month: "short", day: "numeric" }); };
+
+function where(q, kind) {
+const parts = [];
+// Every word must appear somewhere in the name, the agency or the case number. Quotes are doubled so a name like O'Brien works.
+q.split(/[\s,]+/).map((w) => w.replace(/[%_\\]/g, "").toUpperCase()).filter(Boolean).slice(0, 8).forEach((w) => {
+const v = "'%" + w.replace(/[’']/g, "''") + "%'";
+parts.push("(" + ["officer_name", "officer_first_name", "employer", "case", "legacy_case_number"].map((c) => `upper(${c}) like ${v}`).join(" or ") + ")");
+});
+if (kind === "lost") parts.push("case_determination in (" + LOST.map((k) => `'${k}'`).join(",") + ")");
+if (kind === "open") parts.push("status != 'Closed'");
+return parts.join(" and ");
+}
+async function ask(params) {
+const c = new AbortController(), timer = setTimeout(() => c.abort(), 20000);
+try {
+const r = await fetch(API + "?" + new URLSearchParams(params), { signal: c.signal, referrerPolicy: "no-referrer" });
+if (!r.ok) throw new Error("HTTP " + r.status);
+return await r.json();
+} finally { clearTimeout(timer); }
+}
+
+let run = 0, cur = null, rows = [], total = 0, mode = "";
+function say() {
+$("state").textContent = mode === "loading" ? t("Searching…", "Buscando…")
+: mode === "empty" ? t("Type a name or an agency first.", "Primero escribe un nombre o una agencia.")
+: mode === "error" ? t("The state's data site did not answer. Check your connection and search again.", "El sitio de datos del estado no respondió. Revisa tu conexión y busca otra vez.")
+: mode === "done" ? (total ? t(`${total.toLocaleString("en-US")} ${total === 1 ? "case" : "cases"}, newest first`, `${total.toLocaleString("en-US")} ${total === 1 ? "caso" : "casos"}, el más reciente primero`)
+: t("No cases found. Try only the last name, or check the spelling.", "No se encontraron casos. Prueba solo con el apellido o revisa la ortografía.")) : "";
+}
+function card(r) {
+const [cls, text] = outcome(r), name = [r.officer_first_name, r.officer_name].filter(Boolean).join(" ") || t("Name not listed", "Nombre no indicado");
+const doc = safeUrl(r.documents_link && r.documents_link.url);
+const dates = [r.date_received && t("Received ", "Recibido el ") + day(r.date_received), r.date_closed && t("closed ", "cerrado el ") + day(r.date_closed)].filter(Boolean).join(", ");
+const st = r.status ? t(r.status, STATUS_ES[r.status] || r.status) : "";
+return `<article class="case"><h3 class="who">${esc(name)}</h3><p class="where">${esc([r.employer, r.certification_type].filter(Boolean).join(" · "))}</p>
+<span class="tag ${cls}">${esc(text)}</span>
+${r.conduct_investigated ? `<p>${esc(t("Investigated for: ", "Investigado por: ") + r.conduct_investigated)}</p>` : ""}
+<p class="small">${esc([dates, t("Case ", "Caso ") + r.case, st && t("Status: ", "Estado: ") + st, r.case_determination && t("State's wording: ", "Texto del estado: ") + r.case_determination].filter(Boolean).join(" · "))}</p>
+${doc ? `<p><a href="${esc(doc)}" target="_blank" rel="noopener">${esc(t("Case documents", "Documentos del caso"))}</a></p>` : ""}</article>`;
+}
+function draw() { say(); $("results").innerHTML = rows.map(card).join(""); $("more").hidden = !(mode === "done" && rows.length < total); }
+
+async function load(more) {
+const me = ++run;
+$("more").disabled = true;
+if (!more) { rows = []; total = 0; mode = "loading"; draw(); }
+try {
+const w = cur;
+const [n, got] = await Promise.all([more ? null : ask({ $select: "count(*) as n", $where: w }),
+ask({ $where: w, $order: "date_received DESC, case DESC", $limit: PAGE, $offset: more ? rows.length : 0 })]);
+if (me !== run) return;
+if (n) total = +n[0].n;
+rows = rows.concat(got); mode = "done";
+draw();
+} catch (e) {
+if (me !== run) return;
+mode = "error"; say();
+$("more").hidden = !more; // a failed "Show more" keeps the button so it can be tried again
+} finally { if (me === run) $("more").disabled = false; }
+}
+$("search").addEventListener("submit", (e) => {
+e.preventDefault();
+const w = where($("q").value.trim(), $("kind").value);
+if (!w) { run++; rows = []; mode = "empty"; draw(); $("q").focus(); return; }
+cur = w; load(false);
+});
+$("more").addEventListener("click", () => load(true));
+
+// Notes: built only when asked for, never stored or sent.
+function notesText() {
+const out = [];
+document.querySelectorAll("#notes label").forEach((l) => { const v = $(l.htmlFor).value.trim(); if (v) out.push(l.textContent + ":\n" + v); });
+return out.join("\n\n");
+}
+const said = (en, es) => { const s = $("said"); s.dataset.en = en; s.dataset.es = es; s.textContent = t(en, es); };
+$("copy").addEventListener("click", async () => {
+const x = notesText(); if (!x) return said("Nothing written yet.", "Aún no hay nada escrito.");
+try { await navigator.clipboard.writeText(x); said("Copied.", "Copiado."); }
+catch { said("Copying is blocked here. Use Save as a file.", "Aquí no se puede copiar. Usa Guardar como archivo."); }
+});
+$("save").addEventListener("click", () => {
+const x = notesText(); if (!x) return said("Nothing written yet.", "Aún no hay nada escrito.");
+const u = URL.createObjectURL(new Blob([x.replace(/\n/g, "\r\n")], { type: "text/plain" })), a = document.createElement("a");
+a.href = u; a.download = t("what-happened.txt", "lo-que-paso.txt"); document.body.append(a); a.click(); a.remove();
+setTimeout(() => URL.revokeObjectURL(u), 5000);
+said("Saved to your downloads.", "Guardado en tus descargas.");
+});
+
+let updated = 0;
+function applyLang() {
+document.documentElement.lang = lang;
+document.title = t("Officer check · Washington ICE", "Revisar agente · Washington ICE");
+document.querySelectorAll("[data-en]").forEach((el) => { el.textContent = el.dataset[lang]; });
+document.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.l === lang));
+$("updated").textContent = updated ? t(", updated ", ", actualizado el ") + day(new Date(updated * 1000).toISOString()) : "";
+const keep = $("more").hidden; draw(); if (mode === "error") $("more").hidden = keep;
+}
+document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => {
+lang = b.dataset.l; try { localStorage.setItem("site-lang", lang); } catch {} applyLang();
+}));
+applyLang();
+fetch("https://data.wa.gov/api/views/r5ki-dmfz.json", { referrerPolicy: "no-referrer" }).then((r) => r.json()).then((m) => { updated = m.rowsUpdatedAt || 0; applyLang(); }).catch(() => {});
+</script>
+</body>
+</html>
