@@ -214,7 +214,7 @@
   const meta = $('meta[name="theme-color"]'); if (meta) meta.content = '#0a0f1e';
 
   const top = el('header', { class: 'lf-top' },
-    el('div', { class: 'lf-brand' }, el('i'), el('span', { id: 'lf-brand-t', text: 'WA Watch' })),
+    el('div', { class: 'lf-brand' }, el('i'), el('span', { id: 'lf-brand-t', text: 'Washington ICE' })),
     el('span', { class: 'lf-where', id: 'lf-where' }),
     null);
   const nav = el('nav', { class: 'lf-tabs', 'aria-label': 'App screens' });
@@ -233,7 +233,7 @@
   const moveLang = () => { const lg = $('.st-lang'), intro = $('.st-intro'); if (lg && intro && lg.nextElementSibling !== intro) intro.before(lg); return !!lg; };
   if (!moveLang()) setTimeout(moveLang, 1500);
 
-  const TITLES = { ice: 'ICE Watch', incidents: 'Incidents', circle: 'My Circle', alerts: 'Alerts' };
+  const TITLES = { ice: 'Washington ICE', incidents: 'Incidents', circle: 'My Circle', alerts: 'Alerts' };
   let current = null;
   const go = (id, keepHash) => {
     if (!TITLES[id]) id = 'ice';

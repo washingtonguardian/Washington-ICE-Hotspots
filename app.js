@@ -52,6 +52,7 @@
 .al-btn.on{color:#fff;background:${RED}}
 .al-btn svg{width:16px;height:16px}
 .is-app .al-btn,.al-solo .al-btn{bottom:16px}
+html.lf[data-lf="ice"] .al-btn:not(.on){display:none}
 .al-tip{position:fixed;right:16px;bottom:128px;z-index:2501;max-width:270px;background:#111;color:#fff;font-size:.92rem;line-height:1.35;padding:12px 14px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.3)}`;
     document.head.appendChild(st);
     const bell = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>';
@@ -92,6 +93,12 @@
 .ap-tip p+p{margin-top:8px}
 .ap-inst{display:block;width:100%;margin-top:10px;background:#e0141e;color:#fff;border:0;border-radius:999px;padding:9px 12px;font:inherit;font-weight:700;cursor:pointer}
 @keyframes apIn{from{transform:translateY(30px);opacity:0}}
+html.lf .ap-btn{bottom:74px}
+html.lf .ap-x{bottom:120px}
+html.lf .ap-tip{bottom:132px}
+html.lf:has(.al-btn.on) .ap-btn{bottom:128px}
+html.lf:has(.al-btn.on) .ap-x{bottom:174px}
+html.lf[data-lf="ice"]:not(.ap-past) .ap-btn,html.lf[data-lf="ice"]:not(.ap-past) .ap-x{display:none}
 @media (prefers-reduced-motion:reduce){.ap-btn{animation:none}}`;
 
   function show() {
@@ -119,6 +126,10 @@
     });
     document.body.appendChild(b); document.body.appendChild(x);
   }
+
+  // Keep the first screen clear: the floating app button waits until the visitor scrolls past the opening.
+  const past = () => document.documentElement.classList.toggle('ap-past', scrollY > innerHeight * 0.6);
+  addEventListener('scroll', past, { passive: true }); past();
 
   window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferred = e; show(); });
   window.addEventListener('appinstalled', () => { const b = document.querySelector('.ap-btn'); if (b) b.remove(); const x = document.querySelector('.ap-x'); if (x) x.remove(); });
