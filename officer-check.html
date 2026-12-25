@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Officer check · Washington ICE</title>
-<meta name="description" content="Look up Washington police and corrections officers in the state's official misconduct and certification cases, with photos where one is published.">
+<meta name="description" content="Who runs ICE in Washington, who works with it, and police officers with misconduct cases, with sources and photos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
@@ -28,6 +28,10 @@ form.search:focus-within { outline: 3px solid #11161d; outline-offset: 2px; }
 form.search input { flex: 1; min-width: 0; font: inherit; font-size: 20px; color: #11161d; background: #fff; border: 0; padding: 15px 16px; outline: 0; }
 form.search input::placeholder { color: #55606d; }
 form.search button { font: inherit; font-weight: 700; border: 0; background: #11161d; color: #fff; padding: 0 24px; cursor: pointer; }
+.tabs { display: flex; gap: 6px; margin: 26px 0 0; border-bottom: 1px solid #55657a; }
+.tabs button { font: inherit; font-size: 18px; font-weight: 700; color: #b3bdc9; background: transparent; border: 0; border-bottom: 4px solid transparent; padding: 10px 14px; cursor: pointer; }
+.tabs button[aria-pressed="true"] { color: #fff; border-color: #f0b35a; }
+.end { margin-top: auto; } .end .tag { margin: 0; font-size: 14px; padding: 2px 8px; } .head .tag { margin: 0 0 4px; }
 .tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin: 30px 0 18px; }
 .tools h2 { flex: 1 1 260px; font-size: 28px; line-height: 1.15; margin: 0; }
 .tools label { font-size: 14px; color: #b3bdc9; display: grid; gap: 3px; }
@@ -90,6 +94,7 @@ footer { color: #9aa6b4; font-size: 15px; border-top: 1px solid #2a3542; margin-
 @media (max-width: 700px) {
 .wrap { padding: 0 14px; } .bar { gap: 12px; } .bar a { white-space: nowrap; font-size: 15px; } .bar b { font-size: 13px; letter-spacing: .04em; } .bar .map { display: none; } .lang button { padding: 6px 9px; } .hero { padding: 28px 0 26px; }
 .grid { grid-template-columns: 1fr 1fr; gap: 12px; } .info { padding: 10px 11px 12px; } .info h3 { font-size: 18px; }
+.tabs button { flex: 1; font-size: 16px; padding: 9px 6px; }
 .tools label { flex: 1 1 140px; min-width: 0; } select { width: 100%; max-width: 100%; } .tools h2 { flex-basis: 100%; }
 form.search button { padding: 0 16px; }
 .two, .fields { grid-template-columns: 1fr; }
@@ -102,17 +107,19 @@ dialog { border: 0; border-radius: 0; height: 100dvh; margin: 0; }
 <header class="wrap bar"><a href="./"><b>Washington ICE</b></a><a class="map" href="./" data-en="Map" data-es="Mapa"></a><a href="#complain" data-en="File a complaint" data-es="Quejarse"></a>
 <div class="lang" role="group" aria-label="Language / Idioma"><button type="button" data-l="en" aria-label="English">EN</button><button type="button" data-l="es" aria-label="Español">ES</button></div></header>
 <section class="hero"><div class="wrap">
-<h1 data-en="Look up a Washington officer." data-es="Busca a un agente de Washington."></h1>
-<p data-en="Every officer in the state's misconduct and certification cases." data-es="Todos los agentes en los casos estatales de mala conducta y certificación."></p>
+<h1 data-en="Who runs ICE in Washington." data-es="Quién dirige ICE en Washington."></h1>
+<p data-en="ICE leaders, the people who work with them, and officers with misconduct cases." data-es="Jefes de ICE, quienes trabajan con ellos y policías con casos de mala conducta."></p>
 <form class="search" id="search" role="search"><input id="q" type="search" maxlength="80" autocomplete="off" spellcheck="false" aria-label="Search"><button data-en="Search" data-es="Buscar"></button></form>
 </div></section>
 <main class="wrap">
+<div class="tabs" role="group"><button type="button" data-v="ice" data-en="ICE and people tied to it" data-es="ICE y quienes trabajan con ICE"></button><button type="button" data-v="state" data-en="State and local officers" data-es="Policía estatal y local"></button></div>
 <div class="tools"><h2 id="state" role="status" aria-live="polite"></h2>
-<label><span data-en="Agency" data-es="Agencia"></span><select id="agency"></select></label>
-<label><span data-en="Outcome" data-es="Resultado"></span><select id="kind"><option value="" data-en="Any" data-es="Cualquiera"></option><option value="lost" data-en="Revoked or denied" data-es="Revocada o negada"></option><option value="open" data-en="Still open" data-es="Aún abierto"></option></select></label>
-<label><span data-en="Order" data-es="Orden"></span><select id="sort"><option value="photo" data-en="Photos first" data-es="Con foto primero"></option><option value="n" data-en="Most cases" data-es="Más casos"></option><option value="last" data-en="Newest case" data-es="Caso más reciente"></option><option value="az" data-en="Last name A to Z" data-es="Apellido A a Z"></option></select></label></div>
+<label data-only="ice"><span data-en="Show" data-es="Mostrar"></span><select id="group"></select></label>
+<label data-only="state"><span data-en="Agency" data-es="Agencia"></span><select id="agency"></select></label>
+<label data-only="state"><span data-en="Outcome" data-es="Resultado"></span><select id="kind"><option value="" data-en="Any" data-es="Cualquiera"></option><option value="lost" data-en="Revoked or denied" data-es="Revocada o negada"></option><option value="open" data-en="Still open" data-es="Aún abierto"></option></select></label>
+<label data-only="state"><span data-en="Order" data-es="Orden"></span><select id="sort"><option value="photo" data-en="Photos first" data-es="Con foto primero"></option><option value="n" data-en="Most cases" data-es="Más casos"></option><option value="last" data-en="Newest case" data-es="Caso más reciente"></option><option value="az" data-en="Last name A to Z" data-es="Apellido A a Z"></option></select></label></div>
 <ul class="grid" id="grid"></ul>
-<p class="center"><button type="button" class="btn" id="more" hidden data-en="Show more" data-es="Mostrar más"></button></p>
+<p class="center"><button type="button" class="btn main" id="also" hidden></button> <button type="button" class="btn" id="more" hidden data-en="Show more" data-es="Mostrar más"></button></p>
 <div class="more">
 <h2 id="complain" data-en="File a complaint" data-es="Presentar una queja"></h2>
 <p data-en="Where to go depends on who the officer works for. If you are worried about your own immigration case, talk to a lawyer before you file."
@@ -168,7 +175,7 @@ data-es="Llena lo que sepas y luego cópialo o guárdalo como archivo. Esta pág
 </div>
 </main>
 <footer class="wrap">
-<p><span data-en="Cases: " data-es="Casos: "></span><a href="https://data.wa.gov/d/r5ki-dmfz" target="_blank" rel="noopener" data-en="Officer Certification Cases, Washington State Criminal Justice Training Commission" data-es="Casos de certificación de agentes, Comisión de Capacitación en Justicia Penal del Estado de Washington"></a><span id="updated"></span>. <span data-en="ICE and Border Patrol agents are federal, so they are not in it." data-es="Los agentes de ICE y de la Patrulla Fronteriza son federales y no aparecen."></span></p>
+<p><span data-en="Cases: " data-es="Casos: "></span><a href="https://data.wa.gov/d/r5ki-dmfz" target="_blank" rel="noopener" data-en="Officer Certification Cases, Washington State Criminal Justice Training Commission" data-es="Casos de certificación de agentes, Comisión de Capacitación en Justicia Penal del Estado de Washington"></a><span id="updated"></span>. <span data-en="The ICE list is put together by this site from the sources on each profile. It shows leaders, partners and people convicted in court, not every agent." data-es="La lista de ICE la prepara este sitio con las fuentes de cada perfil. Muestra jefes, colaboradores y condenados por un tribunal, no a cada agente."></span></p>
 <p data-en="Photos come from the source named on each profile. What you search for stays in your browser. This site is not run by the state." data-es="Las fotos vienen de la fuente indicada en cada perfil. Lo que buscas se queda en tu navegador. Este sitio no es del estado."></p>
 </footer>
 <dialog id="prof" aria-labelledby="pname"><div class="shut"><button type="button" id="shut">×</button></div><div id="pbody"></div></dialog>
@@ -272,10 +279,12 @@ function nums(p) {
 const pic = (p) => `<div class="pic">${p.photo ? `<img src="${esc(p.photo.src)}" alt="${esc(t("Photo of ", "Foto de ") + nameOf(p))}" loading="lazy">` : NOPIC + `<span class="none">${esc(t("No photo yet", "Sin foto"))}</span>`}</div>`;
 const link = (p) => "#officer=" + encodeURIComponent(p.k);
 function draw() {
-  $("q").placeholder = t("Name, agency or case number", "Nombre, agencia o número de caso"); $("q").setAttribute("aria-label", $("q").placeholder);
+  $("q").placeholder = view === "ice" ? t("Name, job or agency", "Nombre, cargo o agencia") : t("Name, agency or case number", "Nombre, agencia o número de caso"); $("q").setAttribute("aria-label", $("q").placeholder);
   $("shut").setAttribute("aria-label", t("Close", "Cerrar"));
   const g = $("grid"), words = norm($("q").value).split(/[\s,]+/).filter(Boolean), a = $("agency").value, k = $("kind").value;
   $("more").hidden = true;
+  if (view === "ice") return drawIce();
+  $("also").hidden = true;
   if (mode === "loading") { $("state").textContent = t("Loading officers…", "Cargando agentes…"); g.innerHTML = '<li class="ghost"></li>'.repeat(8); return; }
   if (mode === "error") { $("state").textContent = t("The state's data site did not answer.", "El sitio de datos del estado no respondió."); g.innerHTML = `<li><button type="button" class="btn main" id="again">${esc(t("Try again", "Intentar otra vez"))}</button></li>`; $("again").onclick = load; return; }
   list = people.filter((p) => words.every((w) => p.find.includes(w)) && (!a || p.agency === a) && (!k || p[k])).sort(ORDER[$("sort").value]);
@@ -294,10 +303,68 @@ async function byNumber(v) { // a case number is not in the officer list, so ask
     if (me === caseRun && r) { const p = byKey.get(keyOf(r.officer_first_name, r.officer_name, r.employer)); if (p) location.hash = link(p); } } catch {}
 }
 const fresh = () => { shown = PAGE; draw(); };
-$("search").addEventListener("submit", (e) => { e.preventDefault(); caseRun++; fresh(); const v = $("q").value.trim(); if (/^\d{2,4}-\d+$/.test(v)) byNumber(v); $("q").blur(); $("state").scrollIntoView({ block: "start" }); });
+$("search").addEventListener("submit", (e) => { e.preventDefault(); caseRun++; fresh(); const v = $("q").value.trim(); if (/^\d{2,4}-\d+$/.test(v)) { setView("state"); byNumber(v); } $("q").blur(); $("state").scrollIntoView({ block: "start" }); });
 $("q").addEventListener("input", () => { caseRun++; fresh(); });
-["agency", "kind", "sort"].forEach((i) => $(i).addEventListener("change", fresh));
+document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => setView(b.dataset.v)));
+$("also").addEventListener("click", () => { setView("state"); $("state").scrollIntoView({ block: "start" }); });
+["agency", "kind", "sort", "group"].forEach((i) => $(i).addEventListener("change", fresh));
 $("more").addEventListener("click", () => { const at = shown; shown += PAGE; draw(); $("grid").children[at]?.querySelector("a").focus(); });
+
+// ICE and people tied to it. Only people in a public role, or convicted in court, each with a source that names them.
+// Never add home addresses, family, or agents identified by looks. Fields: fact = [English, Spanish, source name, link].
+const GROUPS = { ice: ["Runs ICE", "Dirige ICE"], bp: ["Border Patrol", "Patrulla Fronteriza"], jail: ["Detention center", "Centro de detención"], local: ["Local police", "Policía local"], guilty: ["Convicted", "Condenado"] };
+const GOV = "https://www.ice.gov/leadership";
+const ICE = [
+{ id: "laura-hermosillo", name: "Laura Hermosillo", g: "ice", org: "ICE Seattle", role: ["Field Office Director for arrests and deportations", "Directora de la oficina de arrestos y deportaciones"], facts: [
+  ["Named as Seattle Field Office Director in a federal court order filed November 2, 2026. Some court papers say acting director.", "Figura como directora de la oficina de Seattle en una orden judicial federal del 2 de noviembre de 2026. Algunos documentos dicen directora interina.", "Federal court order", "https://www.courthousenews.com/wp-content/uploads/2026/11/mjma-wamsley-order-nov-2.pdf"],
+  ["A defendant, as director, in the case where a federal judge ordered ICE to stop arrests without warrants in Oregon. The government has appealed.", "Demandada, como directora, en el caso en que un juez federal ordenó a ICE detener los arrestos sin orden judicial en Oregón. El gobierno apeló.", "Yahoo News", "https://www.yahoo.com/news/articles/federal-judge-halts-warrantless-ice-054717316.html"]] },
+{ id: "april-miller", name: "April Miller", g: "ice", org: "Homeland Security Investigations, Seattle", role: ["Acting Special Agent in Charge", "Agente especial a cargo, interina"], facts: [
+  ["Speaks for ICE's investigations branch in Seattle, which works on trafficking, drugs and fraud.", "Representa a la rama de investigaciones de ICE en Seattle, que trabaja en trata, drogas y fraude.", "KATU News", "https://katu.com/news/local/3-seattle-area-men-indicted-in-alleged-onlyfans-trafficking-scheme-in-bellevue-nikita-tyukalo-fraud-chaturbate-criminal-network-who-got-arresed-for-bellevue-onlyfans-house"]] },
+{ id: "bruce-scott", name: "Bruce Scott", g: "jail", org: "The GEO Group, Tacoma", role: ["Facility administrator, Northwest ICE Processing Center", "Administrador del centro de detención de ICE en Tacoma"], facts: [
+  ["Turned state health inspectors away from the detention center after checking with ICE, by the sworn statements in the case.", "Negó la entrada a inspectores de salud del estado tras consultar con ICE, según las declaraciones juradas del caso.", "Washington State Standard, January 2024", "https://washingtonstatestandard.com/2024/01/24/state-inspectors-denied-entry-to-privately-run-immigration-detention-center-in-tacoma/"],
+  ["In July 2026 a federal judge ruled that GEO must let state inspectors in.", "En julio de 2026 un juez federal decidió que GEO debe dejar entrar a los inspectores del estado.", "Washington State Standard, July 2026", "https://washingtonstatestandard.com/2026/07/09/wa-inspectors-must-be-let-inside-tacoma-immigrant-detention-center-judge-rules/"],
+  ["GEO sold the building to Homeland Security for $453 million in November 2026 and still runs it.", "GEO vendió el edificio a Seguridad Nacional por $453 millones en noviembre de 2026 y lo sigue operando.", "KIRO 7", "https://www.kiro7.com/news/local/department-homeland-security-buys-tacoma-ice-detention-center/VFFRBRHSRNDHFMWPNOJGUBJ65U/"]] },
+{ id: "dale-wagner", name: "Dale Wagner", g: "local", org: "Adams County Sheriff's Office", role: ["Sheriff", "Alguacil"], facts: [
+  ["In November 2026 a Spokane judge ruled that the sheriff's office broke state law by helping ICE, and ordered it to stop. Wagner said the office strongly disagrees and would appeal.", "En noviembre de 2026 una jueza de Spokane decidió que su oficina violó la ley estatal al ayudar a ICE y le ordenó parar. Wagner dijo que no está de acuerdo y que apelaría.", "The Spokesman-Review", "https://www.spokesman.com/stories/2026/nov/13/adams-county-illegally-cooperated-with-federal-imm/"],
+  ["The state attorney general sued in March 2025.", "La fiscalía general del estado presentó la demanda en marzo de 2025.", "Attorney General", "https://www.atg.wa.gov/news/news-releases/washington-state-sues-adams-county-stop-illegal-federal-immigration-enforcement"]] },
+{ id: "david-venturella", name: "David Venturella", g: "ice", org: "ICE headquarters", role: ["Leads ICE nationwide", "Dirige ICE en todo el país"], src: "ice-david-venturella.jpg", credit: "ICE", from: GOV, facts: [
+  ["Acting director since June 1, 2026.", "Director interino desde el 1 de junio de 2026.", "Wikipedia", "https://en.wikipedia.org/wiki/David_Venturella"],
+  ["Worked for the GEO Group from 2012 to 2023, then was its paid consultant until 2025. GEO runs the Tacoma detention center.", "Trabajó para GEO Group de 2012 a 2023 y luego fue su consultor pagado hasta 2025. GEO opera el centro de detención de Tacoma.", "Wikipedia", "https://en.wikipedia.org/wiki/David_Venturella"]] },
+{ id: "charles-wall", name: "Charles Wall", g: "ice", org: "ICE headquarters", role: ["Deputy Director", "Subdirector"], src: "ice-charles-wall.jpg", credit: "ICE", from: GOV, facts: [
+  ["Second in command of ICE nationwide.", "Segundo al mando de ICE en todo el país.", "ICE leadership page", GOV]] },
+{ id: "pete-vasquez", name: "Rosario “Pete” Vasquez", g: "bp", org: "U.S. Border Patrol", role: ["Chief", "Jefe"], src: "ice-pete-vasquez.jpg", credit: "U.S. Customs and Border Protection", from: "https://www.cbp.gov/about/leadership-organization/executive-assistant-commissioners-offices/us-border-patrol", facts: [
+  ["Became national chief in June 2026. Before that, ran the Blaine Sector in Washington.", "Jefe nacional desde junio de 2026. Antes dirigió el sector de Blaine, en Washington.", "U.S. Customs and Border Protection", "https://www.cbp.gov/about/leadership-organization/executive-assistant-commissioners-offices/us-border-patrol"]] },
+{ id: "jason-liebe", name: "Jason Liebe", g: "bp", org: "U.S. Border Patrol, Spokane Sector", role: ["Chief Patrol Agent", "Jefe del sector"], facts: [
+  ["Listed as Spokane Sector chief for a December 2026 border security conference.", "Figura como jefe del sector de Spokane en una conferencia de diciembre de 2026.", "Homeland Security & Defense Forum", "https://www.hsdf.org/border-2026/"]] },
+{ id: "raphael-sanchez", name: "Raphael Sanchez", g: "guilty", org: "Formerly ICE Seattle", role: ["Former chief counsel", "Exjefe de abogados"], facts: [
+  ["Sentenced in June 2018 to 48 months in prison for wire fraud and aggravated identity theft. Used ICE files to open loans and credit cards in immigrants' names.", "Condenado en junio de 2018 a 48 meses de prisión por fraude electrónico y robo de identidad agravado. Usó archivos de ICE para abrir préstamos y tarjetas a nombre de inmigrantes.", "ICE news release", "https://www.ice.gov/news/releases/former-seattle-chief-counsel-sentenced-4-years-prison-wire-fraud-aggravated-identity"]] },
+{ id: "koby-williams", name: "Koby Don Williams", g: "guilty", org: "Formerly ICE", role: ["Former ICE officer", "Exagente de ICE"], facts: [
+  ["Sentenced in September 2024 to 11 years and 3 months in federal prison after a Spokane jury found him guilty of attempted online enticement of a minor.", "Condenado en septiembre de 2024 a 11 años y 3 meses de prisión federal tras ser hallado culpable por un jurado de Spokane de intentar atraer a una menor por internet.", "Tri-City Herald, on AOL", "https://www.aol.com/news/federal-agent-planned-sex-13-222652122.html"]] },
+{ id: "jonathan-love", name: "Jonathan Love", g: "guilty", org: "Formerly ICE Seattle", role: ["Former ICE attorney", "Exabogado de ICE"], facts: [
+  ["Sentenced in April 2016 to 30 days in prison for using a falsified document against an immigrant in court. Also ordered to pay the victim $12,000.", "Condenado en abril de 2016 a 30 días de prisión por usar un documento falsificado contra un inmigrante en la corte. También debió pagar $12,000 a la víctima.", "ICE news release", "https://www.ice.gov/news/releases/ex-ice-attorney-sentenced-prison-falsifying-document-immigration-case"]] },
+];
+ICE.forEach((p) => { p.photo = p.src ? p : null; p.first = p.name; p.last = ""; p.find = norm([p.name, p.org, ...p.role, ...GROUPS[p.g], "ice"].join(" ")); });
+ICE.sort((a, b) => (b.src ? 1 : 0) - (a.src ? 1 : 0)); // photos first, otherwise in the order above
+const tagIce = (p) => `<span class="tag ${p.g === "guilty" ? "bad" : ""}">${esc(t(...GROUPS[p.g]))}</span>`;
+const linkIce = (p) => "#ice=" + p.id;
+let view = "ice";
+function drawIce() {
+  const words = norm($("q").value).split(/[\s,]+/).filter(Boolean), hit = (p) => words.every((w) => p.find.includes(w));
+  const got = ICE.filter((p) => hit(p) && (!$("group").value || p.g === $("group").value)), also = words.length && mode === "done" ? people.filter(hit).length : 0;
+  $("more").hidden = true;
+  $("state").textContent = got.length ? t(`${got.length} ${got.length === 1 ? "person" : "people"}`, `${got.length} ${got.length === 1 ? "persona" : "personas"}`) : t("No one by that search in the ICE list.", "Nadie con esa búsqueda en la lista de ICE.");
+  $("grid").innerHTML = got.map((p) => `<li><a class="card" href="${esc(linkIce(p))}">${pic(p)}<div class="info"><h3>${esc(p.name)}</h3><p>${esc(t(...p.role))}<br>${esc(p.org)}</p><div class="end">${tagIce(p)}</div></div></a></li>`).join("");
+  $("also").hidden = !also;
+  $("also").textContent = also ? t(`See ${also.toLocaleString("en-US")} ${also === 1 ? "match" : "matches"} in state and local officers`, `Ver ${also.toLocaleString("en-US")} en policía estatal y local`) : "";
+}
+function setView(v) { view = v; shown = PAGE; document.querySelectorAll(".tabs button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.v === v)); document.querySelectorAll("[data-only]").forEach((e) => { e.hidden = e.dataset.only !== v; }); draw(); }
+function iceProfile(p) {
+  $("pbody").innerHTML = `<div class="head"><div>${pic(p)}${p.src ? `<p class="credit">${esc(t("Photo: ", "Foto: "))}<a href="${esc(p.from)}" target="_blank" rel="noopener">${esc(p.credit)}</a></p>` : ""}</div>
+<div>${tagIce(p)}<h2 id="pname">${esc(p.name)}</h2><p>${esc(t(...p.role))}<br>${esc(p.org)}</p>
+${p.g === "guilty" ? "" : `<a class="btn main" style="display:inline-block;text-decoration:none" href="#complain" id="pcomplain">${esc(t("Where to file a complaint", "Dónde presentar una queja"))}</a>`}</div></div>
+<div class="cases"><h3>${esc(t("On the record", "Lo que consta"))}</h3>${p.facts.map((f) => `<article class="case"><p>${esc(t(f[0], f[1]))}</p><p class="small">${esc(t("Source: ", "Fuente: "))}<a href="${esc(f[3])}" target="_blank" rel="noopener">${esc(f[2])}</a></p></article>`).join("")}<p class="small">${esc(t("Checked December 24, 2026. Jobs change, so follow the source.", "Revisado el 24 de diciembre de 2026. Los cargos cambian; consulta la fuente."))}</p></div>`;
+  const c = $("pcomplain"); if (c) c.onclick = (e) => { e.preventDefault(); $("prof").close(); $("complain").scrollIntoView(); };
+}
 
 // Officer profile
 let cur = null, cases = null;
@@ -306,6 +373,7 @@ const caseRow = (r) => { const [cls, text] = outcome(r), doc = safeUrl(r.documen
 <p class="small">${esc([dates, t("Case ", "Caso ") + r.case, st && t("Status: ", "Estado: ") + st, r.case_determination && t("State's wording: ", "Texto del estado: ") + r.case_determination].filter(Boolean).join(" · "))}</p>${doc ? `<p><a href="${esc(doc)}" target="_blank" rel="noopener">${esc(t("Case documents", "Documentos del caso"))}</a></p>` : ""}</article>`; };
 function drawProfile() {
   const p = cur; if (!p) return;
+  if (p.id) return iceProfile(p);
   const twins = people.filter((x) => x !== p && p.last && x.first && norm(x.first) === norm(p.first) && norm(x.last) === norm(p.last)), c = p.photo;
   const main = Array.isArray(cases) ? cases.filter((r) => r.case_determination !== DUP) : [], dups = Array.isArray(cases) ? cases.filter((r) => r.case_determination === DUP) : [];
   $("pbody").innerHTML = `<div class="head"><div>${pic(p)}${c ? `<p class="credit">${esc(t("Photo: ", "Foto: "))}<a href="${esc(c.from)}" target="_blank" rel="noopener">${esc(c.credit)}</a>${c.license ? `, <a href="${esc(c.licenseUrl)}" target="_blank" rel="noopener">${esc(c.license)}</a>` : ""}</p>` : ""}</div>
@@ -324,15 +392,15 @@ async function getCases() {
   if (cur === p) { cases = got; drawProfile(); }
 }
 function route() {
-  const m = /^#officer=(.+)$/.exec(location.hash), d = $("prof"); let p = null;
+  const m = /^#officer=(.+)$/.exec(location.hash), i = /^#ice=([\w-]+)$/.exec(location.hash), d = $("prof"); let p = i ? ICE.find((x) => x.id === i[1]) || null : null;
   if (m && mode === "done") { try { p = byKey.get(decodeURIComponent(m[1])); } catch {} }
   if (p === cur && (p || !d.open)) return;
   cur = p;
   if (!p) { if (d.open) d.close(); return; }
   if (!d.open) { d.showModal(); document.body.classList.add("locked"); }
-  d.scrollTop = 0; getCases();
+  d.scrollTop = 0; if (p.id) iceProfile(p); else getCases();
 }
-$("prof").addEventListener("close", () => { document.body.classList.remove("locked"); cur = null; if (/^#officer=/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search); });
+$("prof").addEventListener("close", () => { document.body.classList.remove("locked"); cur = null; if (/^#(officer|ice)=/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search); });
 $("shut").addEventListener("click", () => $("prof").close());
 $("prof").addEventListener("click", (e) => { if (e.target === $("prof")) $("prof").close(); });
 addEventListener("hashchange", route);
@@ -363,10 +431,11 @@ function applyLang() {
   document.querySelectorAll("[data-en]").forEach((el) => { el.textContent = el.dataset[lang]; });
   document.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.l === lang));
   $("updated").textContent = updated ? t(", updated ", ", actualizado el ") + day(new Date(updated * 1000).toISOString()) : "";
+  const g = $("group").value; $("group").innerHTML = `<option value="">${esc(t("Everyone", "Todos"))}</option>` + Object.entries(GROUPS).map(([k, v]) => `<option value="${k}">${esc(t(...v))}</option>`).join(""); $("group").value = g;
   agencies(); draw(); drawProfile();
 }
 document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => { lang = b.dataset.l; try { localStorage.setItem("site-lang", lang); } catch {} applyLang(); }));
-applyLang(); load();
+setView("ice"); applyLang(); route(); load();
 fetch("https://data.wa.gov/api/views/r5ki-dmfz.json", { referrerPolicy: "no-referrer" }).then((r) => r.json()).then((m) => { updated = m.rowsUpdatedAt || 0; applyLang(); }).catch(() => {});
 </script>
 </body>

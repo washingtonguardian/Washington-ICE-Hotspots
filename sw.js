@@ -2,7 +2,7 @@
    Site files: always try the network first (so updates show right away), fall back to the saved copy offline.
    Libraries and fonts from CDNs: use the saved copy, refresh it in the background.
    Anything else (Wikipedia, form posts): network only. */
-const CACHE = 'wa-ice-v12', META = 'wa-ice-meta';
+const CACHE = 'wa-ice-v13', META = 'wa-ice-meta';
 const SHELL = ['./', 'index.html', 'data.json', 'news.json', 'social.json', 'stories.json', 'school-board.json', 'life.js', 'life.css', 'incidents.json',
   'combine.js', 'stopice.json', 'stopice-plates-wa.json', 'stopice-widget.js', 'chat-widget.js', 'near-me.js', 'crime.json', 'area-check.js', 'stories-widget.js', 'schools-widget.js', 'site-nav.js', 'motion.js', 'map3d.js', 'visuals.js', 'expand.js', 'app.js', 'whistle.js', 'whistle.json', 'voice.js', 'officer-check.html',
   'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
