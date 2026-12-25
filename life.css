@@ -65,7 +65,8 @@ html.lf .st-form label, html.lf .st-form label small, html.lf .si-card time, htm
 /* Story cards grow a little as they fade in. Keep that inside the section, or the whole page gets wider than the phone. */
 html.lf .st-section { overflow-x: clip; }
 html.lf .nm input { flex: 1 1 200px; width: 0; min-width: 0; }
-html.lf .site, html.lf .st-section { background: transparent !important; color: var(--lf-text) !important; }
+/* Solid background, painted above the sticky story intro, so the intro never shows through the sections below it. */
+html.lf .site, html.lf .st-section { background: var(--lf-bg) !important; color: var(--lf-text) !important; position: relative; z-index: 1; }
 html.lf .st-card, html.lf .si-card, html.lf .st-empty, html.lf .ch-log, html.lf .ch-msg, html.lf .nm, html.lf #schools .sc-row, html.lf #schools .sc-box, html.lf #schools .sc-post, html.lf #map3d .m3-top, html.lf #map3d .m3-row {
   background: var(--lf-surface) !important; border-color: var(--lf-line) !important; color: var(--lf-text) !important; box-shadow: none !important; }
 html.lf .st-photo, html.lf .st-photo.empty, html.lf #schools .sc-logo { background-color: var(--lf-surface2) !important; }
@@ -78,7 +79,10 @@ html.lf .st-news a, html.lf .st-section a { color: var(--lf-ice) !important; }
 html.lf .st-lang { background: rgba(20,28,51,.92) !important; border-color: var(--lf-line) !important; position: static !important; margin: 70px auto 0 !important; width: max-content; max-width: calc(100vw - 24px); }
 html.lf .st-lang button { color: var(--lf-muted) !important; }
 html.lf #sn-btn { top: 9px !important; background: var(--lf-surface2) !important; border: 1px solid var(--lf-line) !important; color: #fff !important; z-index: 1001 !important; }
-html.lf #sn-bar { background: #0f1629 !important; border-color: var(--lf-line) !important; }
+html.lf #sn-bar { background: #0f1629 !important; border-color: var(--lf-line) !important;
+  /* Stop the menu above the bottom tab bar, so its last items can be scrolled into view (they used to sit behind the tabs). */
+  bottom: calc(var(--lf-tabs-h) + env(safe-area-inset-bottom, 0px)) !important; height: auto !important;
+  padding-bottom: 24px !important; -webkit-overflow-scrolling: touch; touch-action: pan-y; }
 html.lf #sn-bar a { color: var(--lf-text) !important; }
 html.lf #sn-bar a:hover, html.lf #sn-bar a:focus { background: var(--lf-surface2) !important; color: #fff !important; }
 

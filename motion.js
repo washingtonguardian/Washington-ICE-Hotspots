@@ -42,7 +42,9 @@ html{scroll-behavior:smooth}
           if (el.matches('.hs-tile')) el.querySelector('.v')?.classList.add('mo-pop');
           io.unobserve(el);
         });
-      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' })
+      // threshold 0: show a block as soon as any of it is on screen. (A share like 0.12 never happened for
+      // very tall blocks such as the stories and StopICE sections on a phone, so they stayed invisible.)
+      }, { threshold: 0, rootMargin: '0px 0px -40px 0px' })
     : null;
 
   // Only run the photo zoom while a photo is on screen.
@@ -58,6 +60,8 @@ html{scroll-behavior:smooth}
       // Things already on screen at load just show, so nothing flashes.
       const r = el.getBoundingClientRect();
       if (r.top < innerHeight && r.bottom > 0 && document.readyState !== 'complete') return;
+      // Never hide something taller than the screen, or anything inside a block that is already being faded in.
+      if (r.height > innerHeight * 1.5 || el.parentElement?.closest('.mo-in')) return;
       el.classList.add('mo-in');
       el.style.transitionDelay = Math.min(i % 4, 3) * 70 + 'ms';
       io.observe(el);

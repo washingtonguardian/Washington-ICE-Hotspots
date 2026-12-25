@@ -292,7 +292,12 @@
   const onState = [];
   const setReading = (on) => { if (reading !== on) { reading = on; onState.forEach((f) => f(on)); } };
   // iPhones only allow speech that starts from a tap. Speaking nothing during the first tap lets the answer speak later.
-  function openSound() { if (!TTS || opened) return; opened = true; try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; TTS.speak(u); } catch (e) {} }
+  // iPhones and iPads (and Safari on a Mac) lose speech that starts outside the tap, so on those we never wait before speaking.
+  const APPLE = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+    || (/Safari/.test(navigator.userAgent) && !/Chrome|Chromium|CriOS|Edg|Firefox|FxiOS/.test(navigator.userAgent));
+  // Safari 17+: play speech like media, so the iPhone's silent switch doesn't mute it.
+  const loud = () => { try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {} };
+  function openSound() { if (!TTS) return; loud(); if (opened) return; opened = true; try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; TTS.speak(u); } catch (e) {} }
   const cut = () => { cutAt = Date.now(); try { TTS.cancel(); } catch (e) {} };
   function hush() { turn++; clearTimeout(timer); live = null; if (TTS && (reading || TTS.speaking || TTS.pending)) cut(); setReading(false); }
   function speak(text, lang, failed) {
@@ -310,20 +315,33 @@
       const v = plain ? null : voiceFor(lang);
       u.lang = v ? v.lang : lang; if (v) u.voice = v; u.rate = rate;
       let started = false, done = false;
-      const finish = () => { if (done || my !== turn) return; done = true; clearTimeout(timer); next(i + 1); };
+      const t0 = Date.now();
+      const finish = () => { if (done || my !== turn) return; done = true; clearInterval(timer); next(i + 1); };
       const again = () => { // nothing came out: try once more with the browser's own choice of voice
-        if (done || my !== turn) return; done = true; clearTimeout(timer);
+        if (done || my !== turn) return; done = true; clearInterval(timer);
         if (plain) return fail();
         plain = true; cut(); setTimeout(() => next(i), 150);
       };
-      u.onstart = () => { if (my !== turn) return; started = true; clearTimeout(timer); timer = setTimeout(finish, 6000 + (list[i].length * 130) / rate); };
-      u.onend = () => (started ? finish() : again());
-      u.onerror = () => again();
-      timer = setTimeout(again, 3500);
-      try { TTS.resume(); TTS.speak(u); } catch (e) { again(); }
+      // iPhones (above all the installed app) often skip the start and end events, or send them late.
+      // So also watch speechSynthesis.speaking, and never cut off speech that is actually playing.
+      u.onstart = () => { if (my === turn) started = true; };
+      u.onend = () => (started || Date.now() - t0 > 400 ? finish() : again());
+      u.onerror = (e) => { if (e && (e.error === 'interrupted' || e.error === 'canceled')) return; started ? finish() : again(); };
+      clearInterval(timer);
+      timer = setInterval(() => {
+        if (my !== turn || done) return clearInterval(timer);
+        const el = Date.now() - t0;
+        if (TTS.speaking) started = true;
+        if (!started && el > 9000) return again();
+        if (started && !TTS.speaking && !TTS.pending && el > 800) return finish(); // the end event never came
+        if (el > 30000 + (list[i].length * 200) / rate) finish();
+      }, 300);
+      try { if (TTS.paused) TTS.resume(); TTS.speak(u); } catch (e) { again(); }
     };
-    // Speech asked for right after a cancel() is lost in some browsers, so leave a short gap after one.
-    const gap = 140 - (Date.now() - cutAt);
+    loud();
+    // Speech asked for right after a cancel() is lost in Chrome, so leave a short gap there.
+    // Not on Apple devices: a wait there means the speech no longer counts as coming from the tap, and is blocked.
+    const gap = APPLE ? 0 : 140 - (Date.now() - cutAt);
     if (gap > 0) timer = setTimeout(() => next(0), gap); else next(0);
   }
 
