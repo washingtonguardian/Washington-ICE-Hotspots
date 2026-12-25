@@ -6,7 +6,7 @@
 <title>Officer check · Washington ICE</title>
 <meta name="description" content="Search Washington State's official police misconduct and certification cases, and find where to file a complaint about an officer or ICE agent.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 * { box-sizing: border-box; }
 body { margin: 0; background: #11161d; color: #e4e9f0; line-height: 1.5; font-size: 17px;
@@ -41,6 +41,10 @@ form.search { display: grid; grid-template-columns: 1fr 240px auto; gap: 12px; a
 .tag.bad { background: #b4262b; border-color: #b4262b; color: #fff; }
 .tag.open { border-color: #f0b35a; color: #f0b35a; }
 .case p { margin: 0 0 6px; }
+.case.pic { display: grid; grid-template-columns: 120px 1fr; gap: 18px; }
+.case figure { margin: 0; }
+.case figure img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: top; border-radius: 8px; background: #1b2430; }
+.case figcaption { color: #9aa6b4; font-size: 13px; line-height: 1.35; margin-top: 6px; overflow-wrap: anywhere; }
 .case .small { color: #9aa6b4; font-size: 15px; overflow-wrap: anywhere; }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .box { background: #1b2430; border: 1px solid #2a3542; border-radius: 12px; padding: 20px; }
@@ -60,6 +64,7 @@ footer { color: #9aa6b4; font-size: 15px; border-top: 1px solid #2a3542; margin-
 @media (max-width: 700px) {
 form.search, .two, .fields { grid-template-columns: 1fr; }
 .top { text-align: left; }
+.case.pic { grid-template-columns: 88px 1fr; gap: 14px; }
 }
 </style>
 </head>
@@ -89,6 +94,8 @@ data-es="Busca en el registro oficial del estado de Washington de casos de mala 
 data-es="Cualquiera puede presentar una queja, y muchas se cierran sin una conclusión. Lee el resultado de cada una. Dos personas pueden tener el mismo nombre, así que revisa también la agencia."></span></div>
 <p class="note" data-en="ICE and Border Patrol agents are not in this list. They are federal, and the state does not certify them. No result does not mean a clean record."
 data-es="Los agentes de ICE y de la Patrulla Fronteriza no están en esta lista. Son federales y el estado no los certifica. Que no haya resultados no significa un historial limpio."></p>
+<p class="note" data-en="Most cases have no photo. The state does not publish any, so a photo appears only when a named, credited source shows that officer."
+data-es="La mayoría de los casos no tiene foto. El estado no publica ninguna, así que solo aparece una foto cuando una fuente con nombre y crédito muestra a ese agente."></p>
 <div id="state" role="status" aria-live="polite"></div>
 <div id="results"></div>
 <button type="button" class="btn quiet" id="more" hidden data-en="Show more" data-es="Mostrar más"></button>
@@ -213,6 +220,16 @@ return await r.json();
 } finally { clearTimeout(timer); }
 }
 
+// Photos. The name AND the agency must both match the state's record, because people share names.
+// Add one only when its source names the person, and the license lets this site use it. Never match by looks.
+//   first, last, agency: spelled as in the state's data   src: image file in this folder   credit, license, from: shown and linked under the photo
+const PHOTOS = [
+{ first: "Loren", last: "Culp", agency: "Klickitat County Sheriff's Office", src: "officer-loren-culp.jpg", year: "2020",
+credit: "Culp for Governor", license: "CC BY 3.0", licenseUrl: "https://creativecommons.org/licenses/by/3.0/", from: "https://commons.wikimedia.org/wiki/File:Loren_Culp.png" },
+];
+const same = (a, b) => String(a || "").trim().toLowerCase() === String(b || "").trim().toLowerCase();
+const photoOf = (r) => PHOTOS.find((p) => same(p.first, r.officer_first_name) && same(p.last, r.officer_name) && same(p.agency, r.employer));
+
 let run = 0, cur = null, rows = [], total = 0, mode = "";
 function say() {
 $("state").textContent = mode === "loading" ? t("Searching…", "Buscando…")
@@ -226,11 +243,13 @@ const [cls, text] = outcome(r), name = [r.officer_first_name, r.officer_name].fi
 const doc = safeUrl(r.documents_link && r.documents_link.url);
 const dates = [r.date_received && t("Received ", "Recibido el ") + day(r.date_received), r.date_closed && t("closed ", "cerrado el ") + day(r.date_closed)].filter(Boolean).join(", ");
 const st = r.status ? t(r.status, STATUS_ES[r.status] || r.status) : "";
-return `<article class="case"><h3 class="who">${esc(name)}</h3><p class="where">${esc([r.employer, r.certification_type].filter(Boolean).join(" · "))}</p>
+const p = photoOf(r);
+const fig = p ? `<figure><img src="${esc(p.src)}" alt="${esc(t("Photo of ", "Foto de ") + name)}" loading="lazy"><figcaption>${esc(p.year)}. <a href="${esc(p.from)}" target="_blank" rel="noopener">${esc(p.credit)}</a>, <a href="${esc(p.licenseUrl)}" target="_blank" rel="noopener">${esc(p.license)}</a></figcaption></figure>` : "";
+return `<article class="case${p ? " pic" : ""}">${fig}<div><h3 class="who">${esc(name)}</h3><p class="where">${esc([r.employer, r.certification_type].filter(Boolean).join(" · "))}</p>
 <span class="tag ${cls}">${esc(text)}</span>
 ${r.conduct_investigated ? `<p>${esc(t("Investigated for: ", "Investigado por: ") + r.conduct_investigated)}</p>` : ""}
 <p class="small">${esc([dates, t("Case ", "Caso ") + r.case, st && t("Status: ", "Estado: ") + st, r.case_determination && t("State's wording: ", "Texto del estado: ") + r.case_determination].filter(Boolean).join(" · "))}</p>
-${doc ? `<p><a href="${esc(doc)}" target="_blank" rel="noopener">${esc(t("Case documents", "Documentos del caso"))}</a></p>` : ""}</article>`;
+${doc ? `<p><a href="${esc(doc)}" target="_blank" rel="noopener">${esc(t("Case documents", "Documentos del caso"))}</a></p>` : ""}</div></article>`;
 }
 function draw() { say(); $("results").innerHTML = rows.map(card).join(""); $("more").hidden = !(mode === "done" && rows.length < total); }
 
@@ -259,6 +278,8 @@ if (!w) { run++; rows = []; mode = "empty"; draw(); $("q").focus(); return; }
 cur = w; load(false);
 });
 $("more").addEventListener("click", () => load(true));
+// A photo that fails to load is taken out, so the case still reads normally.
+$("results").addEventListener("error", (e) => { if (e.target.tagName === "IMG") { e.target.closest(".case").classList.remove("pic"); e.target.closest("figure").remove(); } }, true);
 
 // Notes: built only when asked for, never stored or sent.
 function notesText() {
