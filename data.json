@@ -20,7 +20,7 @@
     "people_affected": "",
     "agents_involved": "",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-11-05-lynnwood-0",
@@ -36,7 +36,7 @@
     "date_is_filed": true,
     "url": "https://theicelist.org/index.php?title=2026-11-05_ICE_arrest_reported_in_Lynnwood,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-10-27-seattle-0",
@@ -52,7 +52,7 @@
     "date_is_filed": true,
     "url": "https://theicelist.org/index.php?title=2026-10-27_ICE_arrest_reported_in_Seattle,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-10-25-mill-creek-0",
@@ -68,7 +68,7 @@
     "date_is_filed": true,
     "url": "https://theicelist.org/index.php?title=2026-10-25_ICE_arrest_reported_in_Mill_Creek,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-10-24-burien-0",
@@ -84,7 +84,7 @@
     "date_is_filed": true,
     "url": "https://theicelist.org/index.php?title=2026-10-24_ICE_arrest_reported_in_Burien,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-10-21-port-orchard-0",
@@ -100,7 +100,7 @@
     "date_is_filed": true,
     "url": "https://theicelist.org/index.php?title=2026-10-21_ICE_arrest_reported_in_Port_Orchard,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-10-16-federal-way-0",
@@ -116,7 +116,7 @@
     "date_is_filed": true,
     "url": "https://theicelist.org/index.php?title=2026-10-16_ICE_arrest_reported_in_Federal_Way,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-10-13-seattle-0",
@@ -132,7 +132,7 @@
     "date_is_filed": true,
     "url": "https://theicelist.org/index.php?title=2026-10-13_ICE_arrest_reported_in_Seattle,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-10-12-tacoma-0",
@@ -148,23 +148,7 @@
     "date_is_filed": true,
     "url": "https://theicelist.org/index.php?title=2026-10-12_ICE_arrest_reported_in_Tacoma,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
-  },
-  {
-    "id": "2026-10-06-seattle-0",
-    "date": "2026-10-06",
-    "town": "Seattle",
-    "area": "king",
-    "source_kind": "Community alert (unconfirmed)",
-    "evidence": false,
-    "title": "Arrest reported",
-    "place_type": "Not given",
-    "place": "",
-    "time": "",
-    "date_is_filed": true,
-    "url": "https://theicelist.org/index.php?title=2026-10-06_ICE_arrest_reported_in_Seattle,_Washington",
-    "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-10-06-auburn-0",
@@ -180,7 +164,23 @@
     "date_is_filed": true,
     "url": "https://theicelist.org/index.php?title=2026-10-06_ICE_arrest_reported_in_Auburn,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
+  },
+  {
+    "id": "2026-10-06-seattle-0",
+    "date": "2026-10-06",
+    "town": "Seattle",
+    "area": "king",
+    "source_kind": "Community alert (unconfirmed)",
+    "evidence": false,
+    "title": "Arrest reported",
+    "place_type": "Not given",
+    "place": "",
+    "time": "",
+    "date_is_filed": true,
+    "url": "https://theicelist.org/index.php?title=2026-10-06_ICE_arrest_reported_in_Seattle,_Washington",
+    "as_of": "2026-12-24",
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-10-03-tacoma-0",
@@ -196,7 +196,7 @@
     "date_is_filed": true,
     "url": "https://theicelist.org/index.php?title=2026-10-03_ICE_arrest_reported_in_Tacoma,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-10-01-kent-0",
@@ -212,7 +212,7 @@
     "date_is_filed": true,
     "url": "https://theicelist.org/index.php?title=2026-10-01_ICE_arrest_reported_in_Kent,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-09-30-renton-0",
@@ -228,7 +228,7 @@
     "date_is_filed": true,
     "url": "https://theicelist.org/index.php?title=2026-09-30_ICE_arrest_reported_in_Renton,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-09-29-yakima-0",
@@ -244,7 +244,7 @@
     "date_is_filed": true,
     "url": "https://theicelist.org/index.php?title=2026-09-29_ICE_arrest_reported_in_Yakima,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-09-28-auburn-0",
@@ -260,23 +260,7 @@
     "date_is_filed": true,
     "url": "https://theicelist.org/index.php?title=2026-09-28_ICE_arrest_reported_in_Auburn,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
-  },
-  {
-    "id": "2026-09-27-tacoma-0",
-    "date": "2026-09-27",
-    "town": "Tacoma",
-    "area": "south",
-    "source_kind": "Community alert (unconfirmed)",
-    "evidence": false,
-    "title": "Arrest reported",
-    "place_type": "Not given",
-    "place": "",
-    "time": "",
-    "date_is_filed": true,
-    "url": "https://theicelist.org/index.php?title=2026-09-27_ICE_arrest_reported_in_Tacoma,_Washington",
-    "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-09-27-bothell-0",
@@ -292,13 +276,13 @@
     "date_is_filed": true,
     "url": "https://theicelist.org/index.php?title=2026-09-27_ICE_arrest_reported_in_Bothell,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
-    "id": "2026-09-26-seattle-0",
-    "date": "2026-09-26",
-    "town": "Seattle",
-    "area": "king",
+    "id": "2026-09-27-tacoma-0",
+    "date": "2026-09-27",
+    "town": "Tacoma",
+    "area": "south",
     "source_kind": "Community alert (unconfirmed)",
     "evidence": false,
     "title": "Arrest reported",
@@ -306,9 +290,9 @@
     "place": "",
     "time": "",
     "date_is_filed": true,
-    "url": "https://theicelist.org/index.php?title=2026-09-26_ICE_arrest_reported_in_Seattle,_Washington",
+    "url": "https://theicelist.org/index.php?title=2026-09-27_ICE_arrest_reported_in_Tacoma,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-09-26-everett-0",
@@ -324,12 +308,12 @@
     "date_is_filed": true,
     "url": "https://theicelist.org/index.php?title=2026-09-26_ICE_arrest_reported_in_Everett,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
-    "id": "2026-09-24-renton-0",
-    "date": "2026-09-24",
-    "town": "Renton",
+    "id": "2026-09-26-seattle-0",
+    "date": "2026-09-26",
+    "town": "Seattle",
     "area": "king",
     "source_kind": "Community alert (unconfirmed)",
     "evidence": false,
@@ -338,9 +322,9 @@
     "place": "",
     "time": "",
     "date_is_filed": true,
-    "url": "https://theicelist.org/index.php?title=2026-09-24_ICE_arrest_reported_in_Renton,_Washington",
+    "url": "https://theicelist.org/index.php?title=2026-09-26_ICE_arrest_reported_in_Seattle,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-09-24-burien-0",
@@ -356,23 +340,23 @@
     "date_is_filed": true,
     "url": "https://theicelist.org/index.php?title=2026-09-24_ICE_arrest_reported_in_Burien,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
-    "id": "2026-09-23-kent-0",
-    "date": "2026-09-23",
-    "town": "Kent",
+    "id": "2026-09-24-renton-0",
+    "date": "2026-09-24",
+    "town": "Renton",
     "area": "king",
-    "source_kind": "Court record",
-    "evidence": true,
-    "title": "Arrest at a scheduled ICE check-in",
-    "place_type": "ICE check-in",
-    "place": "Scheduled check-in",
+    "source_kind": "Community alert (unconfirmed)",
+    "evidence": false,
+    "title": "Arrest reported",
+    "place_type": "Not given",
+    "place": "",
     "time": "",
-    "date_is_filed": false,
-    "url": "https://theicelist.org/index.php?title=2026-09-23_ICE_arrests_Elvis_Reyes_Sira_at_a_scheduled_check-in_after_two_years_on_monitoring%3B_court_orders_release",
+    "date_is_filed": true,
+    "url": "https://theicelist.org/index.php?title=2026-09-24_ICE_arrest_reported_in_Renton,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-09-23-everett-0",
@@ -388,55 +372,23 @@
     "date_is_filed": true,
     "url": "https://theicelist.org/index.php?title=2026-09-23_ICE_arrest_reported_in_Everett,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
-    "id": "2026-09-22-seattle-1",
-    "date": "2026-09-22",
-    "town": "Seattle",
+    "id": "2026-09-23-kent-0",
+    "date": "2026-09-23",
+    "town": "Kent",
     "area": "king",
-    "source_kind": "Community alert (unconfirmed)",
-    "evidence": false,
-    "title": "Arrest reported",
-    "place_type": "Not given",
-    "place": "",
+    "source_kind": "Court record",
+    "evidence": true,
+    "title": "Arrest at a scheduled ICE check-in",
+    "place_type": "ICE check-in",
+    "place": "Scheduled check-in",
     "time": "",
-    "date_is_filed": true,
-    "url": "https://theicelist.org/index.php?title=2026-09-22_ICE_arrest_reported_in_Seattle,_Washington",
+    "date_is_filed": false,
+    "url": "https://theicelist.org/index.php?title=2026-09-23_ICE_arrests_Elvis_Reyes_Sira_at_a_scheduled_check-in_after_two_years_on_monitoring%3B_court_orders_release",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
-  },
-  {
-    "id": "2026-09-22-seattle-0",
-    "date": "2026-09-22",
-    "town": "Seattle",
-    "area": "king",
-    "source_kind": "Community alert (unconfirmed)",
-    "evidence": false,
-    "title": "Arrest reported",
-    "place_type": "Not given",
-    "place": "",
-    "time": "",
-    "date_is_filed": true,
-    "url": "https://theicelist.org/index.php?title=2026-09-22_ICE_arrest_reported_in_Haller_Lake,_Washington",
-    "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
-  },
-  {
-    "id": "2026-09-22-port-orchard-0",
-    "date": "2026-09-22",
-    "town": "Port Orchard",
-    "area": "south",
-    "source_kind": "Community alert (unconfirmed)",
-    "evidence": false,
-    "title": "Arrest reported",
-    "place_type": "Not given",
-    "place": "",
-    "time": "",
-    "date_is_filed": true,
-    "url": "https://theicelist.org/index.php?title=2026-09-22_ICE_arrest_reported_in_Port_Orchard,_Washington",
-    "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-09-22-bellevue-0",
@@ -452,12 +404,28 @@
     "date_is_filed": true,
     "url": "https://theicelist.org/index.php?title=2026-09-22_ICE_arrest_reported_in_Bellevue,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
-    "id": "2026-09-21-federal-way-0",
-    "date": "2026-09-21",
-    "town": "Federal Way",
+    "id": "2026-09-22-port-orchard-0",
+    "date": "2026-09-22",
+    "town": "Port Orchard",
+    "area": "south",
+    "source_kind": "Community alert (unconfirmed)",
+    "evidence": false,
+    "title": "Arrest reported",
+    "place_type": "Not given",
+    "place": "",
+    "time": "",
+    "date_is_filed": true,
+    "url": "https://theicelist.org/index.php?title=2026-09-22_ICE_arrest_reported_in_Port_Orchard,_Washington",
+    "as_of": "2026-12-24",
+    "checked_at": "2026-12-25T06:14:44Z"
+  },
+  {
+    "id": "2026-09-22-seattle-0",
+    "date": "2026-09-22",
+    "town": "Seattle",
     "area": "king",
     "source_kind": "Community alert (unconfirmed)",
     "evidence": false,
@@ -466,9 +434,25 @@
     "place": "",
     "time": "",
     "date_is_filed": true,
-    "url": "https://theicelist.org/index.php?title=2026-09-21_ICE_arrest_reported_in_Federal_Way,_Washington",
+    "url": "https://theicelist.org/index.php?title=2026-09-22_ICE_arrest_reported_in_Haller_Lake,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
+  },
+  {
+    "id": "2026-09-22-seattle-1",
+    "date": "2026-09-22",
+    "town": "Seattle",
+    "area": "king",
+    "source_kind": "Community alert (unconfirmed)",
+    "evidence": false,
+    "title": "Arrest reported",
+    "place_type": "Not given",
+    "place": "",
+    "time": "",
+    "date_is_filed": true,
+    "url": "https://theicelist.org/index.php?title=2026-09-22_ICE_arrest_reported_in_Seattle,_Washington",
+    "as_of": "2026-12-24",
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-09-21-everett-0",
@@ -484,13 +468,13 @@
     "date_is_filed": true,
     "url": "https://theicelist.org/index.php?title=2026-09-21_ICE_arrest_reported_in_Everett,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
-    "id": "2026-09-20-tacoma-0",
-    "date": "2026-09-20",
-    "town": "Tacoma",
-    "area": "south",
+    "id": "2026-09-21-federal-way-0",
+    "date": "2026-09-21",
+    "town": "Federal Way",
+    "area": "king",
     "source_kind": "Community alert (unconfirmed)",
     "evidence": false,
     "title": "Arrest reported",
@@ -498,9 +482,9 @@
     "place": "",
     "time": "",
     "date_is_filed": true,
-    "url": "https://theicelist.org/index.php?title=2026-09-20_ICE_arrest_reported_in_Tacoma,_Washington",
+    "url": "https://theicelist.org/index.php?title=2026-09-21_ICE_arrest_reported_in_Federal_Way,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-09-20-federal-way-0",
@@ -516,7 +500,23 @@
     "date_is_filed": true,
     "url": "https://theicelist.org/index.php?title=2026-09-20_ICE_arrest_reported_in_Federal_Way,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
+  },
+  {
+    "id": "2026-09-20-tacoma-0",
+    "date": "2026-09-20",
+    "town": "Tacoma",
+    "area": "south",
+    "source_kind": "Community alert (unconfirmed)",
+    "evidence": false,
+    "title": "Arrest reported",
+    "place_type": "Not given",
+    "place": "",
+    "time": "",
+    "date_is_filed": true,
+    "url": "https://theicelist.org/index.php?title=2026-09-20_ICE_arrest_reported_in_Tacoma,_Washington",
+    "as_of": "2026-12-24",
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-09-18-lynnwood-0",
@@ -532,7 +532,7 @@
     "date_is_filed": true,
     "url": "https://theicelist.org/index.php?title=2026-09-18_ICE_arrest_reported_in_Lynnwood,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-09-17-seattle-0",
@@ -548,23 +548,7 @@
     "date_is_filed": true,
     "url": "https://theicelist.org/index.php?title=2026-09-17_ICE_arrest_reported_in_Seattle,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
-  },
-  {
-    "id": "2026-09-13-tacoma-0",
-    "date": "2026-09-13",
-    "town": "Tacoma",
-    "area": "south",
-    "source_kind": "Community alert (unconfirmed)",
-    "evidence": false,
-    "title": "Arrest reported",
-    "place_type": "Not given",
-    "place": "",
-    "time": "",
-    "date_is_filed": true,
-    "url": "https://theicelist.org/index.php?title=2026-09-13_ICE_arrest_reported_in_Tacoma,_Washington",
-    "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-09-13-everett-0",
@@ -580,7 +564,23 @@
     "date_is_filed": true,
     "url": "https://theicelist.org/index.php?title=2026-09-13_ICE_arrest_reported_in_Everett,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
+  },
+  {
+    "id": "2026-09-13-tacoma-0",
+    "date": "2026-09-13",
+    "town": "Tacoma",
+    "area": "south",
+    "source_kind": "Community alert (unconfirmed)",
+    "evidence": false,
+    "title": "Arrest reported",
+    "place_type": "Not given",
+    "place": "",
+    "time": "",
+    "date_is_filed": true,
+    "url": "https://theicelist.org/index.php?title=2026-09-13_ICE_arrest_reported_in_Tacoma,_Washington",
+    "as_of": "2026-12-24",
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-09-12-lynnwood-0",
@@ -596,7 +596,7 @@
     "date_is_filed": true,
     "url": "https://theicelist.org/index.php?title=2026-09-12_ICE_arrest_reported_in_Lynnwood,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-09-11-bothell-0",
@@ -612,7 +612,7 @@
     "date_is_filed": true,
     "url": "https://theicelist.org/index.php?title=2026-09-11_ICE_arrest_reported_in_Bothell,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-09-10-mount-vernon-0",
@@ -628,7 +628,7 @@
     "date_is_filed": true,
     "url": "https://theicelist.org/index.php?title=2026-09-10_ICE_arrest_reported_in_Mount_Vernon,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-09-09-seattle-0",
@@ -644,7 +644,7 @@
     "date_is_filed": true,
     "url": "https://theicelist.org/index.php?title=2026-09-09_ICE_arrest_reported_in_Seattle,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-09-08-kent-0",
@@ -660,7 +660,7 @@
     "date_is_filed": true,
     "url": "https://theicelist.org/index.php?title=2026-09-08_ICE_arrest_reported_in_Kent,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-09-05-lacey-0",
@@ -676,7 +676,7 @@
     "date_is_filed": true,
     "url": "https://theicelist.org/index.php?title=2026-09-05_ICE_arrest_reported_in_Lacey,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-09-04-seattle-0",
@@ -692,7 +692,7 @@
     "date_is_filed": true,
     "url": "https://theicelist.org/index.php?title=2026-09-04_ICE_arrest_reported_in_Seattle,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-09-03-lynnwood-0",
@@ -708,7 +708,7 @@
     "date_is_filed": true,
     "url": "https://theicelist.org/index.php?title=2026-09-03_ICE_arrest_reported_in_Lynnwood,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-09-02-olympia-0",
@@ -724,23 +724,7 @@
     "date_is_filed": true,
     "url": "https://theicelist.org/index.php?title=2026-09-02_ICE_arrest_reported_in_Olympia,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
-  },
-  {
-    "id": "2026-09-01-seattle-0",
-    "date": "2026-09-01",
-    "town": "Seattle",
-    "area": "king",
-    "source_kind": "Community alert (unconfirmed)",
-    "evidence": false,
-    "title": "Arrest reported",
-    "place_type": "Not given",
-    "place": "",
-    "time": "",
-    "date_is_filed": true,
-    "url": "https://theicelist.org/index.php?title=2026-09-01_ICE_arrest_reported_in_Seattle,_Washington",
-    "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-09-01-federal-way-0",
@@ -756,7 +740,23 @@
     "date_is_filed": true,
     "url": "https://theicelist.org/index.php?title=2026-09-01_ICE_arrest_reported_in_Federal_Way,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
+  },
+  {
+    "id": "2026-09-01-seattle-0",
+    "date": "2026-09-01",
+    "town": "Seattle",
+    "area": "king",
+    "source_kind": "Community alert (unconfirmed)",
+    "evidence": false,
+    "title": "Arrest reported",
+    "place_type": "Not given",
+    "place": "",
+    "time": "",
+    "date_is_filed": true,
+    "url": "https://theicelist.org/index.php?title=2026-09-01_ICE_arrest_reported_in_Seattle,_Washington",
+    "as_of": "2026-12-24",
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-08-28-mountlake-terrace-0",
@@ -772,7 +772,7 @@
     "date_is_filed": true,
     "url": "https://theicelist.org/index.php?title=2026-08-28_ICE_arrest_reported_in_Mountlake_Terrace,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-08-24-burien-0",
@@ -788,7 +788,7 @@
     "date_is_filed": true,
     "url": "https://theicelist.org/index.php?title=2026-08-24_ICE_arrest_reported_in_Burien,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-08-22-tacoma-0",
@@ -804,7 +804,7 @@
     "date_is_filed": true,
     "url": "https://theicelist.org/index.php?title=2026-08-22_ICE_arrest_reported_in_Tacoma,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-08-18-seattle-0",
@@ -820,7 +820,7 @@
     "date_is_filed": false,
     "url": "https://theicelist.org/index.php?title=2026-08-18_ICE_enforcement_action_in_Seattle,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-08-13-seattle-0",
@@ -836,23 +836,7 @@
     "date_is_filed": true,
     "url": "https://theicelist.org/index.php?title=2026-08-13_ICE_arrest_reported_in_Seattle,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
-  },
-  {
-    "id": "2026-08-12-sunnyside-0",
-    "date": "2026-08-12",
-    "town": "Sunnyside",
-    "area": "central",
-    "source_kind": "Community alert (unconfirmed)",
-    "evidence": false,
-    "title": "Arrest reported",
-    "place_type": "Not given",
-    "place": "",
-    "time": "",
-    "date_is_filed": true,
-    "url": "https://theicelist.org/index.php?title=2026-08-12_ICE_arrest_reported_in_Sunnyside,_Washington",
-    "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-08-12-federal-way-0",
@@ -868,7 +852,23 @@
     "date_is_filed": true,
     "url": "https://theicelist.org/index.php?title=2026-08-12_ICE_arrest_reported_in_Federal_Way,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
+  },
+  {
+    "id": "2026-08-12-sunnyside-0",
+    "date": "2026-08-12",
+    "town": "Sunnyside",
+    "area": "central",
+    "source_kind": "Community alert (unconfirmed)",
+    "evidence": false,
+    "title": "Arrest reported",
+    "place_type": "Not given",
+    "place": "",
+    "time": "",
+    "date_is_filed": true,
+    "url": "https://theicelist.org/index.php?title=2026-08-12_ICE_arrest_reported_in_Sunnyside,_Washington",
+    "as_of": "2026-12-24",
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-08-08-seattle-0",
@@ -884,39 +884,7 @@
     "date_is_filed": true,
     "url": "https://theicelist.org/index.php?title=2026-08-08_ICE_arrest_reported_in_Seattle,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
-  },
-  {
-    "id": "2026-08-05-shoreline-0",
-    "date": "2026-08-05",
-    "town": "Shoreline",
-    "area": "king",
-    "source_kind": "Eyewitness report",
-    "evidence": true,
-    "title": "Four or five arrested near a store",
-    "place_type": "Restaurant or store",
-    "place": "Costco, N 205th St",
-    "time": "",
-    "date_is_filed": false,
-    "url": "https://theicelist.org/index.php?title=2026-08-05_Incident_in_Shoreline,_Washington",
-    "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
-  },
-  {
-    "id": "2026-08-05-seattle-1",
-    "date": "2026-08-05",
-    "town": "Seattle",
-    "area": "king",
-    "source_kind": "Eyewitness report",
-    "evidence": true,
-    "title": "One arrested by two agents",
-    "place_type": "Street or vehicle stop",
-    "place": "12500 block of Roosevelt Way NE",
-    "time": "",
-    "date_is_filed": false,
-    "url": "https://theicelist.org/index.php?title=2026-08-05_Incident_in_Seattle,_Washington",
-    "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-08-05-seattle-0",
@@ -932,23 +900,39 @@
     "date_is_filed": false,
     "url": "https://theicelist.org/index.php?title=2026-08-05_Incident_in_Seattle_Wedgwood_Neighborhood,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
-    "id": "2026-08-04-shoreline-0",
-    "date": "2026-08-04",
-    "town": "Shoreline",
+    "id": "2026-08-05-seattle-1",
+    "date": "2026-08-05",
+    "town": "Seattle",
     "area": "king",
-    "source_kind": "News report",
+    "source_kind": "Eyewitness report",
     "evidence": true,
-    "title": "Man surrounded by agents after a fender-bender",
+    "title": "One arrested by two agents",
     "place_type": "Street or vehicle stop",
-    "place": "",
+    "place": "12500 block of Roosevelt Way NE",
     "time": "",
     "date_is_filed": false,
-    "url": "https://theicelist.org/index.php?title=2026-08-04_Incident_in_Shoreline,_Washington",
+    "url": "https://theicelist.org/index.php?title=2026-08-05_Incident_in_Seattle,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
+  },
+  {
+    "id": "2026-08-05-shoreline-0",
+    "date": "2026-08-05",
+    "town": "Shoreline",
+    "area": "king",
+    "source_kind": "Eyewitness report",
+    "evidence": true,
+    "title": "Four or five arrested near a store",
+    "place_type": "Restaurant or store",
+    "place": "Costco, N 205th St",
+    "time": "",
+    "date_is_filed": false,
+    "url": "https://theicelist.org/index.php?title=2026-08-05_Incident_in_Shoreline,_Washington",
+    "as_of": "2026-12-24",
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-08-04-kent-0",
@@ -964,55 +948,23 @@
     "date_is_filed": false,
     "url": "https://theicelist.org/index.php?title=2026-08-04_Incident_in_Kent,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
-    "id": "2026-08-03-olympia-0",
-    "date": "2026-08-03",
-    "town": "Olympia",
-    "area": "south",
-    "source_kind": "Eyewitness report",
+    "id": "2026-08-04-shoreline-0",
+    "date": "2026-08-04",
+    "town": "Shoreline",
+    "area": "king",
+    "source_kind": "News report",
     "evidence": true,
-    "title": "One arrested on I-5",
-    "place_type": "Street or vehicle stop",
-    "place": "I-5 southbound, exit 107",
-    "time": "07:30",
-    "date_is_filed": false,
-    "url": "https://theicelist.org/index.php?title=2026-08-03_Incident_in_Olympia,_Washington",
-    "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
-  },
-  {
-    "id": "2026-08-03-laurel-0",
-    "date": "2026-08-03",
-    "town": "Laurel",
-    "area": "north",
-    "source_kind": "Eyewitness report",
-    "evidence": true,
-    "title": "Driver pulled over by four ICE vehicles",
+    "title": "Man surrounded by agents after a fender-bender",
     "place_type": "Street or vehicle stop",
     "place": "",
-    "time": "17:30",
+    "time": "",
     "date_is_filed": false,
-    "url": "https://theicelist.org/index.php?title=2026-08-03_Incident_in_Laurel,_Washington",
+    "url": "https://theicelist.org/index.php?title=2026-08-04_Incident_in_Shoreline,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
-  },
-  {
-    "id": "2026-08-03-bow-0",
-    "date": "2026-08-03",
-    "town": "Bow",
-    "area": "north",
-    "source_kind": "Eyewitness report",
-    "evidence": true,
-    "title": "One arrested at a farm",
-    "place_type": "Workplace",
-    "place": "Sakuma Bros. Farms, Benson Rd",
-    "time": "06:30",
-    "date_is_filed": false,
-    "url": "https://theicelist.org/index.php?title=2026-08-03_Incident_in_Bow,_Washington",
-    "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-08-03-auburn-0",
@@ -1028,55 +980,55 @@
     "date_is_filed": false,
     "url": "https://theicelist.org/index.php?title=2026-08-03_Incident_in_Auburn,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
-    "id": "2026-08-02-seattle-0",
-    "date": "2026-08-02",
-    "town": "Seattle",
-    "area": "king",
-    "source_kind": "Community alert (unconfirmed)",
-    "evidence": false,
-    "title": "Arrest reported",
-    "place_type": "Not given",
+    "id": "2026-08-03-bow-0",
+    "date": "2026-08-03",
+    "town": "Bow",
+    "area": "north",
+    "source_kind": "Eyewitness report",
+    "evidence": true,
+    "title": "One arrested at a farm",
+    "place_type": "Workplace",
+    "place": "Sakuma Bros. Farms, Benson Rd",
+    "time": "06:30",
+    "date_is_filed": false,
+    "url": "https://theicelist.org/index.php?title=2026-08-03_Incident_in_Bow,_Washington",
+    "as_of": "2026-12-24",
+    "checked_at": "2026-12-25T06:14:44Z"
+  },
+  {
+    "id": "2026-08-03-laurel-0",
+    "date": "2026-08-03",
+    "town": "Laurel",
+    "area": "north",
+    "source_kind": "Eyewitness report",
+    "evidence": true,
+    "title": "Driver pulled over by four ICE vehicles",
+    "place_type": "Street or vehicle stop",
     "place": "",
-    "time": "",
-    "date_is_filed": true,
-    "url": "https://theicelist.org/index.php?title=2026-08-02_ICE_arrest_reported_in_Seattle,_Washington",
+    "time": "17:30",
+    "date_is_filed": false,
+    "url": "https://theicelist.org/index.php?title=2026-08-03_Incident_in_Laurel,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
-    "id": "2026-08-02-kent-1",
-    "date": "2026-08-02",
-    "town": "Kent",
-    "area": "king",
+    "id": "2026-08-03-olympia-0",
+    "date": "2026-08-03",
+    "town": "Olympia",
+    "area": "south",
     "source_kind": "Eyewitness report",
     "evidence": true,
-    "title": "Arrest outside a restaurant",
-    "place_type": "Restaurant or store",
-    "place": "Azteca Mexican Restaurant",
-    "time": "11:20",
+    "title": "One arrested on I-5",
+    "place_type": "Street or vehicle stop",
+    "place": "I-5 southbound, exit 107",
+    "time": "07:30",
     "date_is_filed": false,
-    "url": "https://theicelist.org/index.php?title=2026-08-02_Incident_in_Kent,_Washington",
+    "url": "https://theicelist.org/index.php?title=2026-08-03_Incident_in_Olympia,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
-  },
-  {
-    "id": "2026-08-02-kent-0",
-    "date": "2026-08-02",
-    "town": "Kent",
-    "area": "king",
-    "source_kind": "Eyewitness report",
-    "evidence": true,
-    "title": "Arrest outside City Hall, with video",
-    "place_type": "Government building",
-    "place": "Kent City Hall",
-    "time": "14:45",
-    "date_is_filed": false,
-    "url": "https://theicelist.org/index.php?title=2026-08-02_Incident_in_Kent_City_Hall,_Washington",
-    "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-08-02-federal-way-0",
@@ -1092,7 +1044,55 @@
     "date_is_filed": false,
     "url": "https://theicelist.org/index.php?title=2026-08-02_Incident_in_Federal_Way,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
+  },
+  {
+    "id": "2026-08-02-kent-0",
+    "date": "2026-08-02",
+    "town": "Kent",
+    "area": "king",
+    "source_kind": "Eyewitness report",
+    "evidence": true,
+    "title": "Arrest outside City Hall, with video",
+    "place_type": "Government building",
+    "place": "Kent City Hall",
+    "time": "14:45",
+    "date_is_filed": false,
+    "url": "https://theicelist.org/index.php?title=2026-08-02_Incident_in_Kent_City_Hall,_Washington",
+    "as_of": "2026-12-24",
+    "checked_at": "2026-12-25T06:14:44Z"
+  },
+  {
+    "id": "2026-08-02-kent-1",
+    "date": "2026-08-02",
+    "town": "Kent",
+    "area": "king",
+    "source_kind": "Eyewitness report",
+    "evidence": true,
+    "title": "Arrest outside a restaurant",
+    "place_type": "Restaurant or store",
+    "place": "Azteca Mexican Restaurant",
+    "time": "11:20",
+    "date_is_filed": false,
+    "url": "https://theicelist.org/index.php?title=2026-08-02_Incident_in_Kent,_Washington",
+    "as_of": "2026-12-24",
+    "checked_at": "2026-12-25T06:14:44Z"
+  },
+  {
+    "id": "2026-08-02-seattle-0",
+    "date": "2026-08-02",
+    "town": "Seattle",
+    "area": "king",
+    "source_kind": "Community alert (unconfirmed)",
+    "evidence": false,
+    "title": "Arrest reported",
+    "place_type": "Not given",
+    "place": "",
+    "time": "",
+    "date_is_filed": true,
+    "url": "https://theicelist.org/index.php?title=2026-08-02_ICE_arrest_reported_in_Seattle,_Washington",
+    "as_of": "2026-12-24",
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-08-01-auburn-0",
@@ -1108,7 +1108,7 @@
     "date_is_filed": true,
     "url": "https://theicelist.org/index.php?title=2026-08-01_ICE_arrest_reported_in_Auburn,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-07-31-everett-0",
@@ -1124,7 +1124,7 @@
     "date_is_filed": false,
     "url": "https://theicelist.org/index.php?title=2026-07-31_Incident_in_Everett,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-07-29-seattle-0",
@@ -1140,7 +1140,7 @@
     "date_is_filed": true,
     "url": "https://theicelist.org/index.php?title=2026-07-29_ICE_shooting_reported_in_Seattle,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-07-28-vancouver-0",
@@ -1156,23 +1156,7 @@
     "date_is_filed": false,
     "url": "https://theicelist.org/index.php?title=2026-07-28_Incident_in_Vancouver,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
-  },
-  {
-    "id": "2026-07-27-wapato-0",
-    "date": "2026-07-27",
-    "town": "Wapato",
-    "area": "central",
-    "source_kind": "Eyewitness report",
-    "evidence": true,
-    "title": "One detained outside an auto parts store",
-    "place_type": "Restaurant or store",
-    "place": "O'Reilly Auto Parts, W 1st St",
-    "time": "10:30",
-    "date_is_filed": false,
-    "url": "https://theicelist.org/index.php?title=2026-07-27_Incident_in_Wapato,_Washington",
-    "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-07-27-seattle-0",
@@ -1188,7 +1172,23 @@
     "date_is_filed": false,
     "url": "https://theicelist.org/index.php?title=2026-07-27_Incident_in_Seattle,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
+  },
+  {
+    "id": "2026-07-27-wapato-0",
+    "date": "2026-07-27",
+    "town": "Wapato",
+    "area": "central",
+    "source_kind": "Eyewitness report",
+    "evidence": true,
+    "title": "One detained outside an auto parts store",
+    "place_type": "Restaurant or store",
+    "place": "O'Reilly Auto Parts, W 1st St",
+    "time": "10:30",
+    "date_is_filed": false,
+    "url": "https://theicelist.org/index.php?title=2026-07-27_Incident_in_Wapato,_Washington",
+    "as_of": "2026-12-24",
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-07-25-olympia-0",
@@ -1204,7 +1204,7 @@
     "date_is_filed": false,
     "url": "https://theicelist.org/index.php?title=2026-07-25_Incident_in_Olympia,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-07-24-port-orchard-0",
@@ -1220,39 +1220,7 @@
     "date_is_filed": false,
     "url": "https://theicelist.org/index.php?title=2026-07-24_Incident_in_Port_Orchard,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
-  },
-  {
-    "id": "2026-07-22-vancouver-0",
-    "date": "2026-07-22",
-    "town": "Vancouver",
-    "area": "southwest",
-    "source_kind": "Eyewitness report",
-    "evidence": true,
-    "title": "One person detained by four agents, with video",
-    "place_type": "Not given",
-    "place": "",
-    "time": "",
-    "date_is_filed": false,
-    "url": "https://theicelist.org/index.php?title=2026-07-22_Incident_in_Vancouver_,_Washington",
-    "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
-  },
-  {
-    "id": "2026-07-22-seattle-0",
-    "date": "2026-07-22",
-    "town": "Seattle",
-    "area": "king",
-    "source_kind": "Eyewitness report",
-    "evidence": true,
-    "title": "Arrest in SoDo",
-    "place_type": "Street or vehicle stop",
-    "place": "Occidental Ave S and S Holgate St",
-    "time": "",
-    "date_is_filed": false,
-    "url": "https://theicelist.org/index.php?title=2026-07-22_Incident_in_Seattle,_Washington",
-    "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-07-22-lynden-0",
@@ -1268,7 +1236,39 @@
     "date_is_filed": false,
     "url": "https://theicelist.org/index.php?title=2026-07-22_Incident_in_Lynden,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
+  },
+  {
+    "id": "2026-07-22-seattle-0",
+    "date": "2026-07-22",
+    "town": "Seattle",
+    "area": "king",
+    "source_kind": "Eyewitness report",
+    "evidence": true,
+    "title": "Arrest in SoDo",
+    "place_type": "Street or vehicle stop",
+    "place": "Occidental Ave S and S Holgate St",
+    "time": "",
+    "date_is_filed": false,
+    "url": "https://theicelist.org/index.php?title=2026-07-22_Incident_in_Seattle,_Washington",
+    "as_of": "2026-12-24",
+    "checked_at": "2026-12-25T06:14:44Z"
+  },
+  {
+    "id": "2026-07-22-vancouver-0",
+    "date": "2026-07-22",
+    "town": "Vancouver",
+    "area": "southwest",
+    "source_kind": "Eyewitness report",
+    "evidence": true,
+    "title": "One person detained by four agents, with video",
+    "place_type": "Not given",
+    "place": "",
+    "time": "",
+    "date_is_filed": false,
+    "url": "https://theicelist.org/index.php?title=2026-07-22_Incident_in_Vancouver_,_Washington",
+    "as_of": "2026-12-24",
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-07-19-tacoma-0",
@@ -1284,7 +1284,7 @@
     "date_is_filed": true,
     "url": "https://theicelist.org/index.php?title=2026-07-19_ICE_arrest_reported_in_Tacoma,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-07-17-burien-0",
@@ -1300,23 +1300,7 @@
     "date_is_filed": true,
     "url": "https://theicelist.org/index.php?title=2026-07-17_ICE_arrest_reported_in_Burien,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
-  },
-  {
-    "id": "2026-07-08-seattle-0",
-    "date": "2026-07-08",
-    "town": "Seattle",
-    "area": "king",
-    "source_kind": "Community alert (unconfirmed)",
-    "evidence": false,
-    "title": "Arrest reported",
-    "place_type": "Not given",
-    "place": "",
-    "time": "",
-    "date_is_filed": true,
-    "url": "https://theicelist.org/index.php?title=2026-07-08_ICE_arrest_reported_in_Seattle,_Washington",
-    "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-07-08-bellevue-0",
@@ -1332,7 +1316,23 @@
     "date_is_filed": true,
     "url": "https://theicelist.org/index.php?title=2026-07-08_ICE_arrest_reported_in_Bellevue,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
+  },
+  {
+    "id": "2026-07-08-seattle-0",
+    "date": "2026-07-08",
+    "town": "Seattle",
+    "area": "king",
+    "source_kind": "Community alert (unconfirmed)",
+    "evidence": false,
+    "title": "Arrest reported",
+    "place_type": "Not given",
+    "place": "",
+    "time": "",
+    "date_is_filed": true,
+    "url": "https://theicelist.org/index.php?title=2026-07-08_ICE_arrest_reported_in_Seattle,_Washington",
+    "as_of": "2026-12-24",
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-07-06-pasco-0",
@@ -1348,7 +1348,7 @@
     "date_is_filed": true,
     "url": "https://theicelist.org/index.php?title=2026-07-06_ICE_arrest_reported_in_Pasco,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-07-02-lakewood-0",
@@ -1364,7 +1364,7 @@
     "date_is_filed": true,
     "url": "https://theicelist.org/index.php?title=2026-07-02_ICE_arrest_reported_in_Lakewood,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-06-29-auburn-0",
@@ -1380,7 +1380,7 @@
     "date_is_filed": false,
     "url": "https://theicelist.org/index.php?title=2026-06-29_ICE_arrest_in_Auburn,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-06-22-lakewood-0",
@@ -1396,7 +1396,7 @@
     "date_is_filed": true,
     "url": "https://theicelist.org/index.php?title=2026-06-22_ICE_arrest_reported_in_Lakewood,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-06-13-kent-0",
@@ -1412,7 +1412,7 @@
     "date_is_filed": false,
     "url": "https://theicelist.org/index.php?title=2026-06-13_ICE_breaks_a_car_window_to_arrest_Alexander_Serrano-Guardado_outside_his_Kent_apartment%3B_court_orders_his_release",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-05-29-bellingham-0",
@@ -1428,7 +1428,7 @@
     "date_is_filed": true,
     "url": "https://theicelist.org/index.php?title=2026-05-29_ICE_arrest_reported_in_Bellingham,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-05-11-woodland-0",
@@ -1444,7 +1444,7 @@
     "date_is_filed": true,
     "url": "https://theicelist.org/index.php?title=2026-05-11_ICE_raid_reported_in_Woodland,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-05-06-toppenish-0",
@@ -1460,7 +1460,7 @@
     "date_is_filed": false,
     "url": "https://theicelist.org/index.php?title=2026-05-06_ICE_enforcement_action_in_Toppenish,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-04-20-lynden-0",
@@ -1476,7 +1476,7 @@
     "date_is_filed": false,
     "url": "https://theicelist.org/index.php?title=2026-04-20_ICE_raid_in_Lynden,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-04-08-seattle-0",
@@ -1492,7 +1492,7 @@
     "date_is_filed": false,
     "url": "https://theicelist.org/index.php?title=2026-04-08_ICE_enforcement_action_in_Seattle,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-03-24-spokane-0",
@@ -1508,7 +1508,7 @@
     "date_is_filed": false,
     "url": "https://www.spokesman.com/stories/2026/mar/24/a-father-is-reported-missing-from-a-brownes-additi",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-03-21-vancouver-0",
@@ -1524,7 +1524,7 @@
     "date_is_filed": true,
     "url": "https://theicelist.org/index.php?title=2026-03-21_ICE_arrest_reported_in_Vancouver,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-03-04-burien-0",
@@ -1540,23 +1540,7 @@
     "date_is_filed": true,
     "url": "https://theicelist.org/index.php?title=2026-03-04_ICE_arrest_reported_in_Burien,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
-  },
-  {
-    "id": "2026-02-19-wenatchee-0",
-    "date": "2026-02-19",
-    "town": "Wenatchee",
-    "area": "central",
-    "source_kind": "News report",
-    "evidence": true,
-    "title": "Mother and son detained",
-    "place_type": "Not given",
-    "place": "",
-    "time": "",
-    "date_is_filed": false,
-    "url": "https://www.knkx.org/law/2026-02-19/wenatchee-mother-and-son-detained-by-ice-are-no-longer-in-the-us",
-    "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-02-19-bellingham-0",
@@ -1572,7 +1556,23 @@
     "date_is_filed": true,
     "url": "https://theicelist.org/index.php?title=2026-02-19_ICE_arrest_reported_in_Bellingham,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
+  },
+  {
+    "id": "2026-02-19-wenatchee-0",
+    "date": "2026-02-19",
+    "town": "Wenatchee",
+    "area": "central",
+    "source_kind": "News report",
+    "evidence": true,
+    "title": "Mother and son detained",
+    "place_type": "Not given",
+    "place": "",
+    "time": "",
+    "date_is_filed": false,
+    "url": "https://www.knkx.org/law/2026-02-19/wenatchee-mother-and-son-detained-by-ice-are-no-longer-in-the-us",
+    "as_of": "2026-12-24",
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-02-17-tukwila-0",
@@ -1588,7 +1588,7 @@
     "date_is_filed": false,
     "url": "",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-02-09-bellingham-0",
@@ -1604,7 +1604,7 @@
     "date_is_filed": false,
     "url": "https://theicelist.org/index.php?title=2026-02-09_ICE_arrest_in_Bellingham,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-02-06-bellevue-0",
@@ -1620,7 +1620,7 @@
     "date_is_filed": false,
     "url": "https://theicelist.org/index.php?title=2026-02-06_Immigration_enforcement_detention_in_Bellevue,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-01-31-spokane-0",
@@ -1636,23 +1636,7 @@
     "date_is_filed": false,
     "url": "https://www.knkx.org/law/2026-01-31/border-patrol-cites-missed-check-ins-in-arrest-of-spokane-asylum-seeking-family-child-reportedly-sick",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
-  },
-  {
-    "id": "2026-01-29-vancouver-0",
-    "date": "2026-01-29",
-    "town": "Vancouver",
-    "area": "southwest",
-    "source_kind": "Community alert (unconfirmed)",
-    "evidence": false,
-    "title": "Raid reported",
-    "place_type": "Not given",
-    "place": "",
-    "time": "",
-    "date_is_filed": true,
-    "url": "https://theicelist.org/index.php?title=2026-01-29_ICE_raid_reported_in_Vancouver,_Washington",
-    "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-01-29-kent-0",
@@ -1668,7 +1652,23 @@
     "date_is_filed": true,
     "url": "https://theicelist.org/index.php?title=2026-01-29_ICE_arrest_reported_in_Kent,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
+  },
+  {
+    "id": "2026-01-29-vancouver-0",
+    "date": "2026-01-29",
+    "town": "Vancouver",
+    "area": "southwest",
+    "source_kind": "Community alert (unconfirmed)",
+    "evidence": false,
+    "title": "Raid reported",
+    "place_type": "Not given",
+    "place": "",
+    "time": "",
+    "date_is_filed": true,
+    "url": "https://theicelist.org/index.php?title=2026-01-29_ICE_raid_reported_in_Vancouver,_Washington",
+    "as_of": "2026-12-24",
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-01-22-tacoma-0",
@@ -1684,7 +1684,7 @@
     "date_is_filed": true,
     "url": "https://theicelist.org/index.php?title=2026-01-22_ICE_arrest_reported_in_Tacoma,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-01-19-renton-0",
@@ -1700,7 +1700,7 @@
     "date_is_filed": true,
     "url": "https://theicelist.org/index.php?title=2026-01-19_ICE_arrest_reported_in_Renton,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-01-09-kent-0",
@@ -1716,7 +1716,7 @@
     "date_is_filed": true,
     "url": "https://theicelist.org/index.php?title=2026-01-09_ICE_arrest_reported_in_Kent,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2026-01-07-seattle-0",
@@ -1732,7 +1732,7 @@
     "date_is_filed": false,
     "url": "https://theicelist.org/index.php?title=2026-01-07_ICE_enforcement_action_in_Seattle,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2025-12-30-tacoma-0",
@@ -1748,7 +1748,7 @@
     "date_is_filed": true,
     "url": "https://theicelist.org/index.php?title=2025-12-30_ICE_arrest_reported_in_Tacoma,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2025-12-29-everett-0",
@@ -1764,7 +1764,7 @@
     "date_is_filed": true,
     "url": "https://theicelist.org/index.php?title=2025-12-29_ICE_arrest_reported_in_Everett,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2025-12-24-yakima-0",
@@ -1780,7 +1780,7 @@
     "date_is_filed": false,
     "url": "https://theicelist.org/index.php?title=2025-12-24_ICE_detention_in_Yakima,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2025-12-08-granite-falls-0",
@@ -1796,7 +1796,7 @@
     "date_is_filed": true,
     "url": "https://theicelist.org/index.php?title=2025-12-08_ICE_raid_reported_in_Granite_Falls,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2025-12-06-longview-0",
@@ -1812,7 +1812,7 @@
     "date_is_filed": true,
     "url": "https://theicelist.org/index.php?title=2025-12-06_ICE_arrest_reported_in_Longview,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2025-11-28-vancouver-0",
@@ -1828,7 +1828,7 @@
     "date_is_filed": true,
     "url": "https://theicelist.org/index.php?title=2025-11-28_ICE_arrest_reported_in_Vancouver,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2025-11-23-longview-0",
@@ -1844,23 +1844,7 @@
     "date_is_filed": true,
     "url": "https://theicelist.org/index.php?title=2025-11-23_ICE_arrest_reported_in_Longview,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
-  },
-  {
-    "id": "2025-11-21-vancouver-0",
-    "date": "2025-11-21",
-    "town": "Vancouver",
-    "area": "southwest",
-    "source_kind": "Community alert (unconfirmed)",
-    "evidence": false,
-    "title": "Arrest reported",
-    "place_type": "Not given",
-    "place": "",
-    "time": "",
-    "date_is_filed": true,
-    "url": "https://theicelist.org/index.php?title=2025-11-21_ICE_arrest_reported_in_Vancouver,_Washington",
-    "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2025-11-21-seattle-0",
@@ -1876,7 +1860,23 @@
     "date_is_filed": true,
     "url": "https://theicelist.org/index.php?title=2025-11-21_ICE_arrest_reported_in_Seattle,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
+  },
+  {
+    "id": "2025-11-21-vancouver-0",
+    "date": "2025-11-21",
+    "town": "Vancouver",
+    "area": "southwest",
+    "source_kind": "Community alert (unconfirmed)",
+    "evidence": false,
+    "title": "Arrest reported",
+    "place_type": "Not given",
+    "place": "",
+    "time": "",
+    "date_is_filed": true,
+    "url": "https://theicelist.org/index.php?title=2025-11-21_ICE_arrest_reported_in_Vancouver,_Washington",
+    "as_of": "2026-12-24",
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2025-11-20-everson-0",
@@ -1892,7 +1892,7 @@
     "date_is_filed": true,
     "url": "https://theicelist.org/index.php?title=2025-11-20_ICE_arrest_reported_in_Everson,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2025-11-03-redmond-0",
@@ -1908,7 +1908,7 @@
     "date_is_filed": false,
     "url": "https://theicelist.org/index.php?title=Incident:2025-11-03_ICE_arrests_multiple_people_in_Redmond_-_King5_NBC_News",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2025-10-30-bellingham-0",
@@ -1924,7 +1924,7 @@
     "date_is_filed": false,
     "url": "https://theicelist.org/index.php?title=Incident:2025-10-30_ICE_arrests_two_men_near_courthouses_in_Bellingham,_apparently_violating_state_law_-_Cascadia_Daily_News",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2025-10-22-vancouver-0",
@@ -1940,7 +1940,7 @@
     "date_is_filed": true,
     "url": "https://theicelist.org/index.php?title=2025-10-22_ICE_arrest_reported_in_Vancouver,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2025-09-23-vancouver-0",
@@ -1956,7 +1956,7 @@
     "date_is_filed": true,
     "url": "https://theicelist.org/index.php?title=2025-09-23_ICE_arrest_reported_in_Vancouver,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2025-09-20-puyallup-0",
@@ -1972,7 +1972,7 @@
     "date_is_filed": true,
     "url": "https://theicelist.org/index.php?title=2025-09-20_ICE_arrest_reported_in_Puyallup,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2025-08-27-hoodsport-0",
@@ -1988,7 +1988,7 @@
     "date_is_filed": false,
     "url": "https://theicelist.org/index.php?title=2025-08-27_Border_Patrol_shooting_in_Hoodsport,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2025-07-10-fife-0",
@@ -2004,7 +2004,7 @@
     "date_is_filed": false,
     "url": "",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2025-07-05-seattle-0",
@@ -2020,7 +2020,7 @@
     "date_is_filed": true,
     "url": "https://theicelist.org/index.php?title=2025-07-05_ICE_raid_reported_in_Seattle,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2025-07-01-auburn-0",
@@ -2036,7 +2036,7 @@
     "date_is_filed": true,
     "url": "https://theicelist.org/index.php?title=2025-07-01_ICE_raid_reported_in_Auburn,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2025-06-20-bellingham-0",
@@ -2052,7 +2052,7 @@
     "date_is_filed": true,
     "url": "https://theicelist.org/index.php?title=2025-06-20_ICE_arrest_reported_in_Bellingham,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2025-06-11-spokane-0",
@@ -2068,7 +2068,7 @@
     "date_is_filed": false,
     "url": "https://theicelist.org/index.php?title=2025-06-11_ICE_detention_in_Spokane,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2025-05-21-seattle-0",
@@ -2084,7 +2084,7 @@
     "date_is_filed": false,
     "url": "https://theicelist.org/index.php?title=2025-05-21_ICE_courthouse_arrest_in_Seattle,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2025-05-20-kent-0",
@@ -2100,7 +2100,7 @@
     "date_is_filed": false,
     "url": "https://theicelist.org/index.php?title=2025-05-20_ICE_raid_in_Kent,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2025-04-29-spokane-0",
@@ -2116,7 +2116,7 @@
     "date_is_filed": false,
     "url": "https://theicelist.org/index.php?title=2025-04-29_Border_Patrol_arrest_in_Spokane,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2025-04-02-bellingham-0",
@@ -2132,7 +2132,7 @@
     "date_is_filed": false,
     "url": "https://theicelist.org/index.php?title=2025-04-02_ICE_raid_in_Bellingham,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   },
   {
     "id": "2025-03-10-spokane-valley-0",
@@ -2148,6 +2148,6 @@
     "date_is_filed": false,
     "url": "https://theicelist.org/index.php?title=2025-03-10_ICE_home_raid_in_Spokane_Valley,_Washington",
     "as_of": "2026-12-24",
-    "checked_at": "2026-12-24T18:22:56Z"
+    "checked_at": "2026-12-25T06:14:44Z"
   }
 ]
