@@ -1,5 +1,32 @@
 [
   {
+    "outlet": "OPB",
+    "date": "Dec 9, 2026",
+    "title": "Trump administration challenges Washington mask ban, license plate reader rules",
+    "summary": "The Justice Department sued over three state laws: the ban on masks for law enforcement, the limits on helping immigration agents, and the license plate reader rules.",
+    "url": "https://www.opb.org/article/2026/12/09/washington-trump-nick-brown-bob-fergusen-face-coverings-ice/",
+    "date_es": "9 dic. 2026",
+    "summary_es": "El Departamento de Justicia demandó por tres leyes estatales: la prohibición de máscaras para agentes, los límites a la cooperación con inmigración y las reglas sobre lectores de placas."
+  },
+  {
+    "outlet": "Cascadia Daily News",
+    "date": "Dec 4, 2026",
+    "title": "ACLU of Washington sues ICE over recent warrantless arrests",
+    "summary": "Four Washington residents and the United Farm Workers say agents have been arresting people without warrants. One was arrested on the Sea-Tac jet bridge.",
+    "url": "https://www.cascadiadaily.com/2026/dec/04/aclu-of-washington-sues-ice-over-recent-warrantless-arrests/",
+    "date_es": "4 dic. 2026",
+    "summary_es": "Cuatro residentes de Washington y el sindicato United Farm Workers dicen que los agentes arrestan a personas sin orden judicial. Una fue arrestada en la pasarela de Sea-Tac."
+  },
+  {
+    "outlet": "OPB / KUOW",
+    "date": "Aug 30, 2026",
+    "title": "New records detail ICE arrests in Washington during summer surge. Yakima, Seattle top the list",
+    "summary": "ICE's own records show roughly 700 arrests a month in Washington in June and July 2026.",
+    "url": "https://www.opb.org/article/2026/08/30/washington-ice-arrests-records/",
+    "date_es": "30 ago. 2026",
+    "summary_es": "Los propios registros de ICE muestran unos 700 arrestos al mes en Washington en junio y julio de 2026."
+  },
+  {
     "outlet": "ProPublica",
     "date": "Nov 12, 2026",
     "title": "The U.S. Citizens Detained by Immigration Agents: Photo Essay",

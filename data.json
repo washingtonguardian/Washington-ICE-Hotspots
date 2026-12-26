@@ -103,6 +103,29 @@
     "checked_at": "2026-12-25T18:14:37Z"
   },
   {
+    "id": "2026-10-17-lynnwood-0",
+    "date": "2026-10-17",
+    "town": "Lynnwood",
+    "area": "north",
+    "source_kind": "News report",
+    "evidence": true,
+    "title": "Worker arrested at a tire shop; video shows a man posing as a customer",
+    "place_type": "Workplace",
+    "place": "TOS Wheels and Tires",
+    "time": "",
+    "date_is_filed": false,
+    "url": "https://www.fox13seattle.com/news/ice-agents-pose-customers-lynnwood",
+    "sources": [
+      "https://www.fox13seattle.com/news/ice-agents-pose-customers-lynnwood",
+      "https://www.king5.com/article/news/politics/immigration-news/ice-officer-poses-customer-to-arrest-employee-at-lynnwood-tire-shop-video-shows/281-89ac7c9e-6e5a-4bd5-9336-d8334972736a",
+      "https://lynnwoodtimes.com/2026/10/21/ruiz-de-jesus/"
+    ],
+    "people_affected": "",
+    "agents_involved": "",
+    "as_of": "2026-12-25",
+    "checked_at": "2026-12-26T05:07:16Z"
+  },
+  {
     "id": "2026-10-16-federal-way-0",
     "date": "2026-10-16",
     "town": "Federal Way",
@@ -391,6 +414,28 @@
     "checked_at": "2026-12-25T18:14:37Z"
   },
   {
+    "id": "2026-09-23-yakima-0",
+    "date": "2026-09-23",
+    "town": "Yakima",
+    "area": "central",
+    "source_kind": "News report",
+    "evidence": true,
+    "title": "Orchard arrests, number disputed: advocates say seven farmworkers, the orchard says one person who was not its worker",
+    "place_type": "Workplace",
+    "place": "Evans Fruit orchard, Naches Heights area",
+    "time": "",
+    "date_is_filed": false,
+    "url": "https://www.yakimaherald.com/news/local/seven-farmworkers-detained-in-upper-yakima-valley-immigrant-support-group-says/article_a7bd7caa-6c87-4822-a4f3-ddce9709f2c3.html",
+    "sources": [
+      "https://www.yakimaherald.com/news/local/seven-farmworkers-detained-in-upper-yakima-valley-immigrant-support-group-says/article_a7bd7caa-6c87-4822-a4f3-ddce9709f2c3.html",
+      "https://www.king5.com/article/news/community/facing-race/washington-immigration/farmworkers-detained-evans-fruit-orchard-tieton/281-e234f4fb-85ee-41ae-b693-36e4302c66ad"
+    ],
+    "people_affected": "",
+    "agents_involved": "",
+    "as_of": "2026-12-25",
+    "checked_at": "2026-12-26T05:07:16Z"
+  },
+  {
     "id": "2026-09-22-seattle-1",
     "date": "2026-09-22",
     "town": "Seattle",
@@ -475,16 +520,23 @@
     "date": "2026-09-21",
     "town": "Everett",
     "area": "north",
-    "source_kind": "Community alert (unconfirmed)",
-    "evidence": false,
-    "title": "Arrest reported",
-    "place_type": "Not given",
-    "place": "",
+    "source_kind": "News report",
+    "evidence": true,
+    "title": "Man arrested outside a north Everett home, with video; confirmed by DHS",
+    "place_type": "Home",
+    "place": "Near Everett Community College",
     "time": "",
-    "date_is_filed": true,
-    "url": "https://theicelist.org/index.php?title=2026-09-21_ICE_arrest_reported_in_Everett,_Washington",
+    "date_is_filed": false,
+    "url": "https://www.heraldnet.com/2026/10/02/homeland-security-responds-to-video-of-ice-arrest-in-north-everett/",
     "as_of": "2026-12-25",
-    "checked_at": "2026-12-25T18:14:37Z"
+    "checked_at": "2026-12-26T05:07:16Z",
+    "sources": [
+      "https://www.heraldnet.com/2026/10/02/homeland-security-responds-to-video-of-ice-arrest-in-north-everett/",
+      "https://www.heraldnet.com/2026/09/22/video-shows-apparent-ice-arrest-outside-north-everett-home/",
+      "https://theicelist.org/index.php?title=2026-09-21_ICE_arrest_reported_in_Everett,_Washington"
+    ],
+    "people_affected": "",
+    "agents_involved": ""
   },
   {
     "id": "2026-09-20-tacoma-0",
@@ -677,6 +729,29 @@
     "url": "https://theicelist.org/index.php?title=2026-09-05_ICE_arrest_reported_in_Lacey,_Washington",
     "as_of": "2026-12-25",
     "checked_at": "2026-12-25T18:14:37Z"
+  },
+  {
+    "id": "2026-09-05-granite-falls-0",
+    "date": "2026-09-05",
+    "town": "Granite Falls",
+    "area": "north",
+    "source_kind": "News report",
+    "evidence": true,
+    "title": "Five men arrested at a campground by ICE with Forest Service rangers; all later released on bond",
+    "place_type": "Not given",
+    "place": "Red Bridge Campground, Mountain Loop Highway",
+    "time": "23:00",
+    "date_is_filed": false,
+    "url": "https://www.spokesman.com/stories/2026/oct/30/5-wa-immigrants-arrested-by-ice-during-camping-tri/",
+    "sources": [
+      "https://www.spokesman.com/stories/2026/oct/30/5-wa-immigrants-arrested-by-ice-during-camping-tri/",
+      "https://www.heraldnet.com/2026/10/07/congressional-democrats-ask-u-s-forest-service-for-answers-on-ice-involvement/",
+      "https://www.outsideonline.com/outdoor-adventure/environment/ice-arrests-national-forest-granite-falls/"
+    ],
+    "people_affected": "",
+    "agents_involved": "",
+    "as_of": "2026-12-25",
+    "checked_at": "2026-12-26T05:07:16Z"
   },
   {
     "id": "2026-09-04-seattle-0",
@@ -1191,6 +1266,27 @@
     "checked_at": "2026-12-25T18:14:37Z"
   },
   {
+    "id": "2026-07-26-renton-0",
+    "date": "2026-07-26",
+    "town": "Renton",
+    "area": "king",
+    "source_kind": "News report",
+    "evidence": true,
+    "title": "One person taken into custody outside City Hall, confirmed by Renton police",
+    "place_type": "Government building",
+    "place": "Renton City Hall",
+    "time": "11:40",
+    "date_is_filed": false,
+    "url": "https://www.seattleweekly.com/2026/07/28/ice-in-auburn-conducting-immigration-enforcement/",
+    "sources": [
+      "https://www.seattleweekly.com/2026/07/28/ice-in-auburn-conducting-immigration-enforcement/"
+    ],
+    "people_affected": "",
+    "agents_involved": "",
+    "as_of": "2026-12-25",
+    "checked_at": "2026-12-26T05:07:16Z"
+  },
+  {
     "id": "2026-07-25-olympia-0",
     "date": "2026-07-25",
     "town": "Olympia",
@@ -1227,16 +1323,22 @@
     "date": "2026-07-22",
     "town": "Vancouver",
     "area": "southwest",
-    "source_kind": "Eyewitness report",
+    "source_kind": "News report",
     "evidence": true,
-    "title": "One person detained by four agents, with video",
-    "place_type": "Not given",
-    "place": "",
+    "title": "Man arrested outside the Clark County Jail, with video",
+    "place_type": "Government building",
+    "place": "Clark County Jail",
     "time": "",
     "date_is_filed": false,
-    "url": "https://theicelist.org/index.php?title=2026-07-22_Incident_in_Vancouver_,_Washington",
+    "url": "https://www.columbian.com/news/2026/jul/22/ice-arrests-man-outside-clark-county-jail/",
     "as_of": "2026-12-25",
-    "checked_at": "2026-12-25T18:14:37Z"
+    "checked_at": "2026-12-26T05:07:16Z",
+    "sources": [
+      "https://www.columbian.com/news/2026/jul/22/ice-arrests-man-outside-clark-county-jail/",
+      "https://theicelist.org/index.php?title=2026-07-22_Incident_in_Vancouver_,_Washington"
+    ],
+    "people_affected": "",
+    "agents_involved": ""
   },
   {
     "id": "2026-07-22-seattle-0",
@@ -1335,6 +1437,27 @@
     "checked_at": "2026-12-25T18:14:37Z"
   },
   {
+    "id": "2026-07-07-seattle-0",
+    "date": "2026-07-07",
+    "town": "Seattle",
+    "area": "king",
+    "source_kind": "News report",
+    "evidence": true,
+    "title": "Landscaper arrested in Maple Leaf, confirmed by DHS; advocates say two were detained",
+    "place_type": "Street or vehicle stop",
+    "place": "NE Elk Place and 5th Ave NE",
+    "time": "08:45",
+    "date_is_filed": false,
+    "url": "https://www.spokesman.com/stories/2026/jul/16/amid-ice-ramp-up-outraged-seattle-man-confronts-of/",
+    "sources": [
+      "https://www.spokesman.com/stories/2026/jul/16/amid-ice-ramp-up-outraged-seattle-man-confronts-of/"
+    ],
+    "people_affected": "",
+    "agents_involved": "",
+    "as_of": "2026-12-25",
+    "checked_at": "2026-12-26T05:07:16Z"
+  },
+  {
     "id": "2026-07-06-pasco-0",
     "date": "2026-07-06",
     "town": "Pasco",
@@ -1383,6 +1506,28 @@
     "checked_at": "2026-12-25T18:14:37Z"
   },
   {
+    "id": "2026-06-28-shelton-0",
+    "date": "2026-06-28",
+    "town": "Shelton",
+    "area": "south",
+    "source_kind": "News report",
+    "evidence": true,
+    "title": "Advocates say at least 21 people were detained; ICE has not confirmed it",
+    "place_type": "Home",
+    "place": "",
+    "time": "",
+    "date_is_filed": false,
+    "url": "https://www.masoncounty.com/story/2026/07/16/news/ice-activity-in-mason-county/7481.html",
+    "sources": [
+      "https://www.masoncounty.com/story/2026/07/16/news/ice-activity-in-mason-county/7481.html",
+      "https://www.king5.com/article/news/community/facing-race/washington-immigration/weekend-wave-of-ice-arrests-reported-across-western-washington/281-b9a61257-2ac0-4303-800c-6bcac9e32be7"
+    ],
+    "people_affected": "",
+    "agents_involved": "",
+    "as_of": "2026-12-25",
+    "checked_at": "2026-12-26T05:07:16Z"
+  },
+  {
     "id": "2026-06-22-lakewood-0",
     "date": "2026-06-22",
     "town": "Lakewood",
@@ -1415,6 +1560,27 @@
     "checked_at": "2026-12-25T18:14:37Z"
   },
   {
+    "id": "2026-06-13-lynnwood-0",
+    "date": "2026-06-13",
+    "town": "Lynnwood",
+    "area": "north",
+    "source_kind": "News report",
+    "evidence": true,
+    "title": "Edmonds College student arrested in a campus parking lot, confirmed by ICE and the college",
+    "place_type": "School",
+    "place": "Edmonds College, near Snoqualmie Hall",
+    "time": "",
+    "date_is_filed": false,
+    "url": "https://www.heraldnet.com/2026/06/18/edmonds-college-notifies-ags-office-after-ice-agents-arrest-student/",
+    "sources": [
+      "https://www.heraldnet.com/2026/06/18/edmonds-college-notifies-ags-office-after-ice-agents-arrest-student/"
+    ],
+    "people_affected": "",
+    "agents_involved": "",
+    "as_of": "2026-12-25",
+    "checked_at": "2026-12-26T05:07:16Z"
+  },
+  {
     "id": "2026-05-29-bellingham-0",
     "date": "2026-05-29",
     "town": "Bellingham",
@@ -1429,6 +1595,27 @@
     "url": "https://theicelist.org/index.php?title=2026-05-29_ICE_arrest_reported_in_Bellingham,_Washington",
     "as_of": "2026-12-25",
     "checked_at": "2026-12-25T18:14:37Z"
+  },
+  {
+    "id": "2026-05-28-ferndale-0",
+    "date": "2026-05-28",
+    "town": "Ferndale",
+    "area": "north",
+    "source_kind": "News report",
+    "evidence": true,
+    "title": "Mother and three children detained at a check-in, confirmed by DHS; lawyer says they were already set to leave",
+    "place_type": "ICE check-in",
+    "place": "Scheduled check-in",
+    "time": "09:30",
+    "date_is_filed": false,
+    "url": "https://www.cascadiadaily.com/2026/may/28/ice-detains-mother-and-3-children-set-to-self-deport-in-june-lawyer-says/",
+    "sources": [
+      "https://www.cascadiadaily.com/2026/may/28/ice-detains-mother-and-3-children-set-to-self-deport-in-june-lawyer-says/"
+    ],
+    "people_affected": "",
+    "agents_involved": "",
+    "as_of": "2026-12-25",
+    "checked_at": "2026-12-26T05:07:16Z"
   },
   {
     "id": "2026-05-11-woodland-0",
@@ -1703,6 +1890,28 @@
     "checked_at": "2026-12-25T18:14:37Z"
   },
   {
+    "id": "2026-01-12-vancouver-0",
+    "date": "2026-01-12",
+    "town": "Vancouver",
+    "area": "southwest",
+    "source_kind": "News report",
+    "evidence": true,
+    "title": "Man arrested near the courthouse during a lunch break in his trial",
+    "place_type": "Government building",
+    "place": "Near Clark County Courthouse, Franklin and W 11th streets",
+    "time": "",
+    "date_is_filed": false,
+    "url": "https://www.columbian.com/news/2026/jan/14/ice-arrests-vancouver-man-near-clark-county-courthouse-during-break-in-trial/",
+    "sources": [
+      "https://www.columbian.com/news/2026/jan/14/ice-arrests-vancouver-man-near-clark-county-courthouse-during-break-in-trial/",
+      "https://www.kptv.com/2026/01/17/ice-detains-man-outside-vancouver-courthouse-during-trial-break/"
+    ],
+    "people_affected": "",
+    "agents_involved": "",
+    "as_of": "2026-12-25",
+    "checked_at": "2026-12-26T05:07:16Z"
+  },
+  {
     "id": "2026-01-09-kent-0",
     "date": "2026-01-09",
     "town": "Kent",
@@ -1813,6 +2022,29 @@
     "url": "https://theicelist.org/index.php?title=2025-12-06_ICE_arrest_reported_in_Longview,_Washington",
     "as_of": "2026-12-25",
     "checked_at": "2026-12-25T18:14:37Z"
+  },
+  {
+    "id": "2025-12-04-vancouver-0",
+    "date": "2025-12-04",
+    "town": "Vancouver",
+    "area": "southwest",
+    "source_kind": "News report",
+    "evidence": true,
+    "title": "Man arrested, with video; family says an ICE vehicle ran over his foot, DHS denies it",
+    "place_type": "Street or vehicle stop",
+    "place": "Fourth Plain Boulevard",
+    "time": "",
+    "date_is_filed": false,
+    "url": "https://www.opb.org/article/2025/12/08/vancouver-man-speaks-for-first-time-since-viral-video-of-ice-arrest/",
+    "sources": [
+      "https://www.opb.org/article/2025/12/08/vancouver-man-speaks-for-first-time-since-viral-video-of-ice-arrest/",
+      "https://www.oregonlive.com/crime/2025/12/ice-denies-agents-ran-over-mans-foot-in-incident-investigated-by-vancouver-police.html",
+      "https://katu.com/news/local/family-seeks-answers-immigration-customs-enforcement-ice-detains-vancouver-washington-man-in-alleged-leg-ran-over-violent-arrest"
+    ],
+    "people_affected": "",
+    "agents_involved": "",
+    "as_of": "2026-12-25",
+    "checked_at": "2026-12-26T05:07:16Z"
   },
   {
     "id": "2025-11-28-vancouver-0",
@@ -1927,6 +2159,29 @@
     "checked_at": "2026-12-25T18:14:37Z"
   },
   {
+    "id": "2025-10-24-issaquah-0",
+    "date": "2025-10-24",
+    "town": "Issaquah",
+    "area": "king",
+    "source_kind": "News report",
+    "evidence": true,
+    "title": "Mother arrested at preschool drop-off, with doorbell video",
+    "place_type": "School",
+    "place": "Preschool on Newport Way NW",
+    "time": "",
+    "date_is_filed": false,
+    "url": "https://www.kuow.org/stories/issaquah-on-edge-after-ice-arrest-outside-day-care-center",
+    "sources": [
+      "https://www.kuow.org/stories/issaquah-on-edge-after-ice-arrest-outside-day-care-center",
+      "https://www.king5.com/article/news/community/facing-race/washington-immigration/more-ice-arrests-issaquah-mother-arrested-preschool/281-db4a8a1f-253b-4be3-8143-c2ccb60d7255",
+      "https://sammamishindependent.com/2025/11/if-ice-comes-to-sammamish/"
+    ],
+    "people_affected": "",
+    "agents_involved": "",
+    "as_of": "2026-12-25",
+    "checked_at": "2026-12-26T05:07:16Z"
+  },
+  {
     "id": "2025-10-22-vancouver-0",
     "date": "2025-10-22",
     "town": "Vancouver",
@@ -1989,6 +2244,28 @@
     "url": "https://theicelist.org/index.php?title=2025-08-27_Border_Patrol_shooting_in_Hoodsport,_Washington",
     "as_of": "2026-12-25",
     "checked_at": "2026-12-25T18:14:37Z"
+  },
+  {
+    "id": "2025-07-24-blaine-0",
+    "date": "2025-07-24",
+    "town": "Blaine",
+    "area": "north",
+    "source_kind": "News report",
+    "evidence": true,
+    "title": "Everett mother and her 6-year-old son detained at the Canadian border; home after about three weeks",
+    "place_type": "Government building",
+    "place": "Border crossing",
+    "time": "",
+    "date_is_filed": false,
+    "url": "https://www.cascadiadaily.com/2025/aug/09/state-employee-and-son-detained-by-ice-transferred-to-texas-immigration-facility/",
+    "sources": [
+      "https://www.cascadiadaily.com/2025/aug/09/state-employee-and-son-detained-by-ice-transferred-to-texas-immigration-facility/",
+      "https://www.king5.com/article/news/community/facing-race/washington-immigration/visa-issue-ice-detention-everett-mom-washington-employee/281-407419b4-eb77-44e6-97be-2c2d2e1852f2"
+    ],
+    "people_affected": "",
+    "agents_involved": "",
+    "as_of": "2026-12-25",
+    "checked_at": "2026-12-26T05:07:16Z"
   },
   {
     "id": "2025-07-10-fife-0",

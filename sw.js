@@ -2,7 +2,7 @@
    Site files: always try the network first (so updates show right away), fall back to the saved copy offline.
    Libraries and fonts from CDNs: use the saved copy, refresh it in the background.
    Anything else (Wikipedia, form posts): network only. */
-const CACHE = 'wa-ice-v14', META = 'wa-ice-meta';
+const CACHE = 'wa-ice-v15', META = 'wa-ice-meta';
 const SHELL = ['./', 'index.html', 'data.json', 'news.json', 'social.json', 'stories.json', 'school-board.json', 'life.js', 'life.css', 'incidents.json',
   'combine.js', 'stopice.json', 'stopice-plates-wa.json', 'stopice-widget.js', 'chat-widget.js', 'near-me.js', 'crime.json', 'area-check.js', 'stories-widget.js', 'schools-widget.js', 'site-nav.js', 'motion.js', 'map3d.js', 'visuals.js', 'expand.js', 'app.js', 'whistle.js', 'whistle.json', 'voice.js', 'officer-check.html',
   'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
@@ -56,7 +56,7 @@ async function checkNew() {
   const seen = await metaGet('seen');
   await metaSet('seen', ids);
   if (!seen) return; // first run: remember what's there, don't alert on old reports
-  const old = new Set(seen), fresh = rows.filter((r) => r.id && !old.has(r.id));
+  const old = new Set(seen), fresh = rows.filter((r) => r.id && !old.has(r.id) && Date.now() - Date.parse(r.date) < 30 * 864e5); // older reports added later are not news
   if (!fresh.length) return;
   const towns = [...new Set(fresh.map((r) => r.town).filter(Boolean))];
   const title = fresh.length === 1 ? 'New ICE report: ' + (fresh[0].town || 'Washington') : fresh.length + ' new ICE reports';
