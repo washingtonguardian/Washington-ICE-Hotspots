@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://www.gstatic.com https://translate.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://wa-safety.wa-guardian.workers.dev https://formspree.io https://nominatim.openstreetmap.org https://en.wikipedia.org https://theicelist.org https://data.wa.gov https://translate.googleapis.com https://translate-pa.googleapis.com; frame-src 'self' https://www.instagram.com https://platform.twitter.com https://translate.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self' https://formspree.io">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Officer check · Washington ICE</title>
+<meta name="description" content="Who runs ICE in Washington, who works with it, and police officers with misconduct cases, with sources and photos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #11161d; color: #e4e9f0; line-height: 1.5; font-size: 17px; font-family: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif; }
+body.locked { overflow: hidden; }
+a { color: #f0b35a; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+.bar { display: flex; align-items: center; gap: 18px; min-height: 60px; }
+.bar b { letter-spacing: .1em; text-transform: uppercase; font-size: 15px; }
+.bar a { color: #e4e9f0; text-decoration: none; }
+.bar a:hover { text-decoration: underline; }
+.lang { margin-left: auto; display: flex; border: 1px solid #55657a; border-radius: 999px; padding: 3px; }
+.lang button { font: inherit; font-size: 14px; font-weight: 700; border: 0; border-radius: 999px; padding: 6px 12px; cursor: pointer; background: transparent; color: #9aa6b4; }
+.lang button[aria-pressed="true"] { background: #e4e9f0; color: #11161d; }
+.hero { background: #f0b35a; color: #11161d; padding: 44px 0 40px; }
+h1 { font-size: clamp(34px, 5.4vw, 58px); line-height: 1.05; margin: 0 0 10px; max-width: 15em; text-wrap: balance; }
+.hero p { font-size: 19px; margin: 0 0 22px; }
+form.search { display: flex; max-width: 720px; background: #fff; border: 2px solid #11161d; border-radius: 10px; overflow: hidden; }
+form.search:focus-within { outline: 3px solid #11161d; outline-offset: 2px; }
+form.search input { flex: 1; min-width: 0; font: inherit; font-size: 20px; color: #11161d; background: #fff; border: 0; padding: 15px 16px; outline: 0; }
+form.search input::placeholder { color: #55606d; }
+form.search button { font: inherit; font-weight: 700; border: 0; background: #11161d; color: #fff; padding: 0 24px; cursor: pointer; }
+.tabs { display: flex; gap: 6px; margin: 26px 0 0; border-bottom: 1px solid #55657a; }
+.tabs button { font: inherit; font-size: 18px; font-weight: 700; color: #b3bdc9; background: transparent; border: 0; border-bottom: 4px solid transparent; padding: 10px 14px; cursor: pointer; }
+.tabs button[aria-pressed="true"] { color: #fff; border-color: #f0b35a; }
+.end { margin-top: auto; } .end .tag { margin: 0; font-size: 14px; padding: 2px 8px; } .head .tag { margin: 0 0 4px; }
+.tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin: 30px 0 18px; }
+.tools h2 { flex: 1 1 260px; font-size: 28px; line-height: 1.15; margin: 0; }
+.tools label { font-size: 14px; color: #b3bdc9; display: grid; gap: 3px; }
+select { font: inherit; font-size: 16px; color: #e4e9f0; background: #1b2430; border: 1px solid #55657a; border-radius: 8px; padding: 8px 10px; max-width: 250px; }
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; list-style: none; margin: 0; padding: 0; }
+.card { display: flex; flex-direction: column; height: 100%; background: #1b2430; border: 1px solid #2a3542; border-radius: 10px; overflow: hidden; color: inherit; text-decoration: none; }
+.card:hover { border-color: #f0b35a; }
+.pic { position: relative; aspect-ratio: 4 / 5; background: #27323f; overflow: hidden; }
+.pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
+.pic svg { display: block; width: 100%; height: 100%; }
+.pic .none { position: absolute; left: 0; right: 0; bottom: 10px; text-align: center; font-size: 14px; color: #b3bdc9; }
+.info { padding: 13px 15px 15px; display: flex; flex-direction: column; flex: 1; }
+.info h3 { font-size: 20px; line-height: 1.2; margin: 0 0 3px; overflow-wrap: anywhere; }
+.info p { margin: 0 0 10px; color: #b3bdc9; font-size: 15px; line-height: 1.35; }
+.nums { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: auto; font-size: 14px; color: #b3bdc9; }
+.nums b { display: block; font-size: 20px; line-height: 1.2; color: #e4e9f0; }
+.nums .bad b, .nums .bad { color: #ff8a8d; }
+.nums .open b, .nums .open { color: #f0b35a; }
+.ghost { aspect-ratio: 4 / 6.3; background: #1b2430; border-radius: 10px; }
+.msg { padding: 26px 0; font-size: 19px; }
+.btn { font: inherit; font-weight: 700; border: 1px solid #55657a; border-radius: 8px; padding: 12px 22px; cursor: pointer; background: transparent; color: #e4e9f0; }
+.btn.main { background: #e4e9f0; color: #11161d; border-color: #e4e9f0; }
+.center { text-align: center; margin: 26px 0 0; }
+dialog { width: min(920px, 100%); max-width: 100%; max-height: 100dvh; margin: auto; padding: 0; border: 1px solid #55657a; border-radius: 12px; background: #11161d; color: inherit; overflow: auto; overscroll-behavior: contain; }
+dialog::backdrop { background: rgba(5,8,12,.8); }
+.shut { position: sticky; top: 0; z-index: 2; display: flex; justify-content: flex-end; height: 0; }
+.shut button { margin: 12px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid #55657a; background: #11161d; color: #e4e9f0; font-size: 24px; line-height: 1; cursor: pointer; }
+.head { display: grid; grid-template-columns: 250px 1fr; gap: 26px; padding: 26px 26px 20px; }
+.head .pic { border-radius: 10px; }
+.head h2 { font-size: 36px; line-height: 1.08; margin: 4px 50px 6px 0; overflow-wrap: anywhere; }
+.head p { margin: 0 0 14px; color: #b3bdc9; }
+.head .nums { margin: 0 0 16px; font-size: 15px; } .head .nums b { font-size: 28px; }
+.credit { font-size: 13px; color: #9aa6b4; margin: 6px 0 0; }
+.cases { padding: 0 26px 26px; }
+.cases h3 { font-size: 22px; margin: 6px 0 4px; }
+.case { border-top: 1px solid #2a3542; padding: 16px 0; }
+.tag { display: inline-block; font-weight: 700; border-radius: 5px; padding: 3px 10px; margin: 0 0 6px; border: 1px solid #55657a; font-size: 16px; }
+.tag.bad { background: #b4262b; border-color: #b4262b; color: #fff; }
+.tag.open { border-color: #f0b35a; color: #f0b35a; }
+.case p { margin: 0 0 5px; }
+.small { color: #9aa6b4; font-size: 15px; overflow-wrap: anywhere; }
+.more h2 { font-size: 28px; line-height: 1.15; margin: 60px 0 6px; }
+.more h2 + p { color: #b3bdc9; margin: 0 0 20px; max-width: 680px; }
+.box h3 { font-size: 20px; margin: 0 0 6px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.box { background: #1b2430; border: 1px solid #2a3542; border-radius: 12px; padding: 20px; }
+.box ul, .plain { margin: 10px 0 0; padding-left: 20px; }
+.box li, .plain li { margin: 0 0 12px; }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.fields .full { grid-column: 1 / -1; }
+.fields label { display: block; font-weight: 700; font-size: 15px; margin: 0 0 5px; }
+.fields input, textarea { width: 100%; font: inherit; color: #e4e9f0; background: #0d1117; border: 1px solid #55657a; border-radius: 8px; padding: 11px 12px; }
+textarea { min-height: 88px; resize: vertical; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; align-items: center; }
+:is(select, textarea, button, a, .fields input):focus-visible { outline: 3px solid #f0b35a; outline-offset: 2px; }
+.hero button:focus-visible { outline-color: #fff; outline-offset: -5px; }
+footer { color: #9aa6b4; font-size: 15px; border-top: 1px solid #2a3542; margin-top: 60px; padding: 24px 0 60px; }
+[hidden] { display: none !important; }
+@media (max-width: 960px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 700px) {
+.wrap { padding: 0 14px; } .bar { gap: 12px; } .bar a { white-space: nowrap; font-size: 15px; } .bar b { font-size: 13px; letter-spacing: .04em; } .bar .map { display: none; } .lang button { padding: 6px 9px; } .hero { padding: 28px 0 26px; }
+.grid { grid-template-columns: 1fr 1fr; gap: 12px; } .info { padding: 10px 11px 12px; } .info h3 { font-size: 18px; }
+.tabs button { flex: 1; font-size: 16px; padding: 9px 6px; }
+.tools label { flex: 1 1 140px; min-width: 0; } select { width: 100%; max-width: 100%; } .tools h2 { flex-basis: 100%; }
+form.search button { padding: 0 16px; }
+.two, .fields { grid-template-columns: 1fr; }
+dialog { border: 0; border-radius: 0; height: 100dvh; margin: 0; }
+.head { grid-template-columns: 1fr; gap: 14px; padding: 16px; } .head .pic { width: 62%; } .head h2 { font-size: 30px; margin-right: 0; } .cases { padding: 0 16px 24px; }
+}
+</style>
+</head>
+<body>
+<header class="wrap bar"><a href="./"><b>Washington ICE</b></a><a class="map" href="./" data-en="Map" data-es="Mapa"></a><a href="#complain" data-en="File a complaint" data-es="Quejarse"></a>
+<div class="lang" role="group" aria-label="Language / Idioma"><button type="button" data-l="en" aria-label="English">EN</button><button type="button" data-l="es" aria-label="Español">ES</button></div></header>
+<section class="hero"><div class="wrap">
+<h1 data-en="Who runs ICE in Washington." data-es="Quién dirige ICE en Washington."></h1>
+<p data-en="ICE leaders, the people who work with them, and officers with misconduct cases." data-es="Jefes de ICE, quienes trabajan con ellos y policías con casos de mala conducta."></p>
+<form class="search" id="search" role="search"><input id="q" type="search" maxlength="80" autocomplete="off" spellcheck="false" aria-label="Search"><button data-en="Search" data-es="Buscar"></button></form>
+</div></section>
+<main class="wrap">
+<div class="tabs" role="group"><button type="button" data-v="ice" data-en="ICE and people tied to it" data-es="ICE y quienes trabajan con ICE"></button><button type="button" data-v="state" data-en="State and local officers" data-es="Policía estatal y local"></button></div>
+<div class="tools"><h2 id="state" role="status" aria-live="polite"></h2>
+<label data-only="ice"><span data-en="Show" data-es="Mostrar"></span><select id="group"></select></label>
+<label data-only="state"><span data-en="Agency" data-es="Agencia"></span><select id="agency"></select></label>
+<label data-only="state"><span data-en="Outcome" data-es="Resultado"></span><select id="kind"><option value="" data-en="Any" data-es="Cualquiera"></option><option value="lost" data-en="Revoked or denied" data-es="Revocada o negada"></option><option value="open" data-en="Still open" data-es="Aún abierto"></option></select></label>
+<label data-only="state"><span data-en="Order" data-es="Orden"></span><select id="sort"><option value="photo" data-en="Photos first" data-es="Con foto primero"></option><option value="n" data-en="Most cases" data-es="Más casos"></option><option value="last" data-en="Newest case" data-es="Caso más reciente"></option><option value="az" data-en="Last name A to Z" data-es="Apellido A a Z"></option></select></label></div>
+<ul class="grid" id="grid"></ul>
+<p class="center"><button type="button" class="btn main" id="also" hidden></button> <button type="button" class="btn" id="more" hidden data-en="Show more" data-es="Mostrar más"></button></p>
+<div class="more">
+<h2 id="complain" data-en="File a complaint" data-es="Presentar una queja"></h2>
+<p data-en="Where to go depends on who the officer works for. If you are worried about your own immigration case, talk to a lawyer before you file."
+data-es="Depende de para quién trabaja el agente. Si te preocupa tu propio caso migratorio, habla con un abogado antes de presentarla."></p>
+<div class="two">
+<section class="box">
+<h3 data-en="ICE or other federal agents" data-es="ICE u otros agentes federales"></h3>
+<ul>
+<li><a href="https://hotline.oig.dhs.gov/" target="_blank" rel="noopener" data-en="Homeland Security Inspector General" data-es="Inspector General de Seguridad Nacional"></a><br>
+<span data-en="1-800-323-8603. You can stay anonymous, but they say it may limit what they can do." data-es="1-800-323-8603. Puedes ser anónimo, pero dicen que eso puede limitar lo que pueden hacer."></span></li>
+<li><a href="https://www.ice.gov/opr" target="_blank" rel="noopener" data-en="ICE Office of Professional Responsibility" data-es="Oficina de Responsabilidad Profesional de ICE"></a><br>
+<span data-en="1-833-442-3677. This is ICE investigating its own staff." data-es="1-833-442-3677. Aquí ICE investiga a su propio personal."></span></li>
+<li><a href="https://www.dhs.gov/make-civil-rights-complaint" target="_blank" rel="noopener" data-en="Homeland Security civil rights complaint" data-es="Queja de derechos civiles ante Seguridad Nacional"></a></li>
+</ul>
+</section>
+<section class="box">
+<h3 data-en="City, county or state officers" data-es="Policías de ciudad, condado o estado"></h3>
+<ul>
+<li><a href="https://cjtc.wa.gov/certification/certification-complaint-process" target="_blank" rel="noopener" data-en="State certification complaint" data-es="Queja estatal de certificación"></a><br>
+<span data-en="The commission that can take away an officer's certification. It accepts anonymous complaints." data-es="La comisión que puede quitarle la certificación a un agente. Acepta quejas anónimas."></span></li>
+<li><a href="https://www.seattle.gov/police-accountability" target="_blank" rel="noopener" data-en="Seattle police accountability" data-es="Supervisión de la policía de Seattle"></a></li>
+<li><a href="https://oii.wa.gov/" target="_blank" rel="noopener" data-en="State Office of Independent Investigations" data-es="Oficina Estatal de Investigaciones Independientes"></a><br>
+<span data-en="For deadly force by police." data-es="Para casos de fuerza letal de la policía."></span></li>
+<li data-en="For any other city or county, you can also complain to that police department or sheriff's office." data-es="En cualquier otra ciudad o condado, también puedes quejarte ante ese departamento de policía o alguacil."></li>
+</ul>
+</section>
+</div>
+
+<h2 data-en="Write down what happened" data-es="Anota lo que pasó"></h2>
+<p data-en="Fill in what you know, then copy it or save it as a file. This page does not send or keep any of it. Closing the page erases it."
+data-es="Llena lo que sepas y luego cópialo o guárdalo como archivo. Esta página no envía ni guarda nada. Al cerrarla se borra."></p>
+<form id="notes" class="fields" autocomplete="off">
+<div><label for="n1" data-en="Date and time" data-es="Fecha y hora"></label><input id="n1"></div>
+<div><label for="n2" data-en="Place" data-es="Lugar"></label><input id="n2"></div>
+<div><label for="n3" data-en="Agency on the uniform or car" data-es="Agencia en el uniforme o vehículo"></label><input id="n3"></div>
+<div><label for="n4" data-en="Officer name or badge number" data-es="Nombre o número de placa del agente"></label><input id="n4"></div>
+<div><label for="n5" data-en="Vehicle and license plate" data-es="Vehículo y matrícula"></label><input id="n5"></div>
+<div><label for="n6" data-en="Witnesses, photos or video" data-es="Testigos, fotos o video"></label><input id="n6"></div>
+<div class="full"><label for="n7" data-en="What you saw and heard, in order" data-es="Lo que viste y oíste, en orden"></label><textarea id="n7"></textarea></div>
+<div class="full"><label for="n8" data-en="Injuries or damage" data-es="Lesiones o daños"></label><textarea id="n8"></textarea></div>
+</form>
+<div class="row"><button type="button" class="btn main" id="copy" data-en="Copy notes" data-es="Copiar notas"></button>
+<button type="button" class="btn" id="save" data-en="Save as a file" data-es="Guardar como archivo"></button>
+<span id="said" role="status" aria-live="polite"></span></div>
+
+<h2 data-en="More records" data-es="Más registros"></h2>
+<ul class="plain">
+<li><a href="https://national.cpdp.co/" target="_blank" rel="noopener" data-en="National Police Index" data-es="Índice Nacional de Policía"></a><span data-en=": police job history in the states that release it." data-es=": historial laboral de policías en los estados que lo publican."></span></li>
+<li><a href="https://wadeps.org/" target="_blank" rel="noopener" data-en="Washington use of force data" data-es="Datos de uso de la fuerza en Washington"></a></li>
+<li><a href="https://www.atg.wa.gov/obtaining-records" target="_blank" rel="noopener" data-en="How to ask an agency for its public records" data-es="Cómo pedir registros públicos a una agencia"></a></li>
+<li><a href="https://www.nwirp.org/" target="_blank" rel="noopener" data-en="Northwest Immigrant Rights Project" data-es="Northwest Immigrant Rights Project"></a><span data-en=": immigration legal help in Washington." data-es=": ayuda legal de inmigración en Washington."></span></li>
+</ul>
+</div>
+</main>
+<footer class="wrap">
+<p><span data-en="Cases: " data-es="Casos: "></span><a href="https://data.wa.gov/d/r5ki-dmfz" target="_blank" rel="noopener" data-en="Officer Certification Cases, Washington State Criminal Justice Training Commission" data-es="Casos de certificación de agentes, Comisión de Capacitación en Justicia Penal del Estado de Washington"></a><span id="updated"></span>. <span data-en="The ICE list is put together by this site from the sources on each profile. It shows leaders, partners and people convicted in court, not every agent." data-es="La lista de ICE la prepara este sitio con las fuentes de cada perfil. Muestra jefes, colaboradores y condenados por un tribunal, no a cada agente."></span></p>
+<p data-en="Photos come from the source named on each profile. What you search for stays in your browser. This site is not run by the state." data-es="Las fotos vienen de la fuente indicada en cada perfil. Lo que buscas se queda en tu navegador. Este sitio no es del estado."></p>
+<p><a href="privacy.html">Privacy</a> &nbsp; <a href="terms.html">Terms</a></p></footer>
+<dialog id="prof" aria-labelledby="pname"><div class="shut"><button type="button" id="shut">×</button></div><div id="pbody"></div></dialog>
+<script>
+const API = "https://data.wa.gov/resource/r5ki-dmfz.json", PAGE = 24;
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const safeUrl = (u) => (/^https:\/\//i.test(u || "") ? u : "");
+let lang = "en"; try { lang = localStorage.getItem("site-lang") === "es" ? "es" : "en"; } catch {}
+const t = (en, es) => (lang === "es" ? es : en);
+
+// The state's outcome codes in plain words: [style, English, Spanish]. The state's own wording is shown under it.
+const OUT = {
+"Revocation - Default": ["bad", "Certification revoked: the officer did not contest it", "Certificación revocada: el agente no la disputó"],
+"Revocation - Surrendered Certification": ["bad", "Certification given up", "Certificación entregada"],
+"Revocation - Hearing": ["bad", "Certification revoked after a hearing", "Certificación revocada tras una audiencia"],
+"Revocation - Summary Judgment": ["bad", "Certification revoked by summary judgment", "Certificación revocada por fallo sumario"],
+"Denied Certification": ["bad", "Certification denied", "Certificación negada"],
+"Denied Reinstatement": ["bad", "Reinstatement denied", "Reincorporación negada"],
+"Discipline - Post Hearing": ["bad", "Disciplined after a hearing", "Disciplinado tras una audiencia"],
+"Admin Closure - Revoked": ["", "Case closed: listed as already revoked", "Caso cerrado: figura como ya revocado"],
+"Settlement": ["", "Settled", "Resuelto por acuerdo"],
+"Settlement - Completed": ["", "Settled, terms completed", "Resuelto por acuerdo, términos cumplidos"],
+"Eligibility Reinstated": ["", "Eligible for certification again", "Elegible otra vez para certificación"],
+"Charge(s) Dismissed": ["", "Charges dismissed", "Cargos desestimados"],
+"Decline": ["", "The commission declined to pursue it", "La comisión decidió no seguir el caso"],
+"Admin Closure - Lack of Jurisdiction": ["", "Closed: outside the commission's authority", "Cerrado: fuera de la autoridad de la comisión"],
+"Admin Closure - Duplicate Case": ["", "Closed: duplicate of another case", "Cerrado: duplicado de otro caso"],
+"Admin Closure - Not Certified, Expired, or Deceased": ["", "Closed: not certified, expired or deceased", "Cerrado: sin certificación, vencida o fallecido"],
+"Admin Closure - Insufficient Information": ["", "Closed: not enough information", "Cerrado: información insuficiente"],
+"Admin Closure - Discretionary": ["", "Closed by the commission's choice", "Cerrado por decisión de la comisión"],
+"Admin Closure - Implausible": ["", "Closed: found implausible", "Cerrado: considerado no creíble"],
+};
+const STATUS_ES = { "Closed": "Cerrado", "Investigative Queue": "En espera de investigador", "Investigation": "En investigación", "Settlement": "Acuerdo",
+"Assistant Director Review": "En revisión del subdirector", "Discipline - Post Hearing": "Disciplina tras audiencia", "Open - Pending Expiration": "Abierto, pendiente de vencimiento" };
+const LOST = Object.keys(OUT).filter((k) => /^(Revocation|Denied)/.test(k));
+
+function outcome(r) {
+const d = (r.case_determination || "").trim();
+if (OUT[d]) return [OUT[d][0], t(OUT[d][1], OUT[d][2])];
+if (d) return ["", d];
+if (r.status === "Closed") return ["", t("Closed, outcome not listed", "Cerrado, resultado no indicado")];
+return ["open", t("Open: nothing has been decided", "Abierto: no se ha decidido nada")];
+}
+const day = (s) => { const d = new Date(String(s || "").slice(0, 10) + "T12:00:00"); return isNaN(d) ? "" : d.toLocaleDateString(lang === "es" ? "es-US" : "en-US", { year: "numeric", month: "short", day: "numeric" }); };
+// Photos. First name, last name AND agency must match the state's record, because people share names.
+// Add one only when its source names the person. Never match by looks.
+const PHOTOS = [
+{ first: "Derek", last: "Sanders", agency: "Thurston County Sheriff's Office", src: "officer-derek-sanders.jpg", credit: "Thurston County, 2025", from: "https://www.thurstoncountywa.gov/departments/sheriff" },
+{ first: "Robert", last: "Snaza", agency: "Lewis County Sheriff's Office", src: "officer-robert-snaza.jpg", credit: "Lewis County", from: "https://lewiscountywa.gov/offices/sheriff/" },
+{ first: "John", last: "Horch", agency: "Clark County Sheriff's Office", src: "officer-john-horch.jpg", credit: "Clark County", from: "https://clark.wa.gov/sheriff/sheriff-john-horch" },
+{ first: "James", last: "Raymond", agency: "Franklin County Sheriff's Office", src: "officer-james-raymond.jpg", credit: "Franklin County", from: "https://www.franklincountywa.gov/sheriff" },
+{ first: "Ryan", last: "Spurling", agency: "Mason County Sheriff's Office", src: "officer-ryan-spurling.jpg", credit: "Mason County", from: "https://www.masoncountywa.gov/departments/sheriff/index.php" },
+{ first: "Loren", last: "Culp", agency: "Klickitat County Sheriff's Office", src: "officer-loren-culp.jpg", credit: "Culp for Governor, 2020", from: "https://commons.wikimedia.org/wiki/File:Loren_Culp.png", license: "CC BY 3.0", licenseUrl: "https://creativecommons.org/licenses/by/3.0/" },
+];
+const norm = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’`]/g, "'").replace(/\s+/g, " ").trim().toLowerCase();
+const keyOf = (f, l, a) => [f, l, a].map(norm).join("|");
+const photoOf = new Map(PHOTOS.map((p) => [keyOf(p.first, p.last, p.agency), p]));
+const NOPIC = '<svg viewBox="0 0 200 250" aria-hidden="true"><path fill="#3b4a5c" d="M100 178c-46 0-78 26-82 72h164c-4-46-36-72-82-72z"/><ellipse cx="100" cy="126" rx="38" ry="44" fill="#4a5b70"/><path fill="#1b2430" d="M48 92c4-26 24-40 52-40s48 14 52 40l-8 16c-28-10-60-10-88 0z"/><path fill="#f0b35a" d="M100 60l11 5v10c0 8-5 13-11 16-6-3-11-8-11-16V65z"/></svg>';
+
+async function ask(params) {
+  const c = new AbortController(), timer = setTimeout(() => c.abort(), 30000);
+  try {
+    const r = await fetch(API + "?" + new URLSearchParams(params), { signal: c.signal, referrerPolicy: "no-referrer" });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    return await r.json();
+  } finally { clearTimeout(timer); }
+}
+// One row per officer and agency. The whole list is about 2,300 rows, so searching happens in the browser.
+let people = [], byKey = new Map(), mode = "loading", shown = PAGE, list = [];
+const DUP = "Admin Closure - Duplicate Case";
+async function load() {
+  mode = "loading"; draw();
+  try {
+    const flag = (cond) => `sum(case(${cond},1,true,0))`;
+    const got = await ask({ $select: `officer_first_name,officer_name,employer,count(*) as n,${flag(`case_determination='${DUP}'`)} as dup,${flag("case_determination in(" + LOST.map((k) => `'${k}'`).join(",") + ")")} as lost,${flag("status!='Closed'")} as open,max(date_received) as last`,
+      $group: "officer_first_name,officer_name,employer", $limit: 20000 });
+    byKey = new Map();
+    for (const r of got) {
+      const k = keyOf(r.officer_first_name, r.officer_name, r.employer);
+      let p = byKey.get(k);
+      if (!p) { p = { k, first: (r.officer_first_name || "").trim(), last: (r.officer_name || "").trim(), agency: (r.employer || "").trim(), n: 0, dup: 0, lost: 0, open: 0, date: "", raw: [], photo: photoOf.get(k) }; p.find = norm(p.first + " " + p.last + " " + p.agency); byKey.set(k, p); }
+      p.n += +r.n; p.dup += +r.dup || 0; p.lost += +r.lost || 0; p.open += +r.open || 0; if ((r.last || "") > p.date) p.date = r.last; p.raw.push(r);
+    }
+    people = [...byKey.values()]; mode = "done"; agencies();
+  } catch (e) { mode = "error"; }
+  draw(); route();
+}
+const nameOf = (p) => gone(p) ? t("Removed by the state", "Eliminado por el estado") : [p.first, p.last].filter(Boolean).join(" ") || t("Name not listed", "Nombre no indicado");
+const real = (p) => p.n - p.dup || 1; // the state files repeat complaints as their own cases; those are left out of the number
+function agencies() {
+  const v = $("agency").value, all = [...new Set(people.map((p) => p.agency).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+  $("agency").innerHTML = `<option value="">${esc(t("All agencies", "Todas"))}</option>` + all.map((a) => `<option>${esc(a)}</option>`).join(""); $("agency").value = v;
+}
+const gone = (p) => /removed record/i.test(p.first + p.last), hasName = (p) => (p.last && !gone(p) ? 0 : 1), byCases = (a, b) => hasName(a) - hasName(b) || real(b) - real(a) || (a.last || "~").localeCompare(b.last || "~");
+const ORDER = { photo: (a, b) => (b.photo ? 1 : 0) - (a.photo ? 1 : 0) || byCases(a, b), n: byCases, last: (a, b) => hasName(a) - hasName(b) || b.date.localeCompare(a.date), az: (a, b) => hasName(a) - hasName(b) || a.last.localeCompare(b.last) || a.first.localeCompare(b.first) };
+function nums(p) {
+  const n = real(p);
+  return `<div class="nums"><span><b>${n}</b>${n === 1 ? t("case", "caso") : t("cases", "casos")}</span>${p.lost ? `<span class="bad"><b>${p.lost}</b>${t("revoked or denied", "revocada o negada")}</span>` : ""}${p.open ? `<span class="open"><b>${p.open}</b>${t("open", p.open === 1 ? "abierto" : "abiertos")}</span>` : ""}</div>`;
+}
+const pic = (p) => `<div class="pic">${p.photo ? `<img src="${esc(p.photo.src)}" alt="${esc(t("Photo of ", "Foto de ") + nameOf(p))}" loading="lazy">` : NOPIC + `<span class="none">${esc(t("No photo yet", "Sin foto"))}</span>`}</div>`;
+const link = (p) => "#officer=" + encodeURIComponent(p.k);
+function draw() {
+  $("q").placeholder = view === "ice" ? t("Name, job or agency", "Nombre, cargo o agencia") : t("Name, agency or case number", "Nombre, agencia o número de caso"); $("q").setAttribute("aria-label", $("q").placeholder);
+  $("shut").setAttribute("aria-label", t("Close", "Cerrar"));
+  const g = $("grid"), words = norm($("q").value).split(/[\s,]+/).filter(Boolean), a = $("agency").value, k = $("kind").value;
+  $("more").hidden = true;
+  if (view === "ice") return drawIce();
+  $("also").hidden = true;
+  if (mode === "loading") { $("state").textContent = t("Loading officers…", "Cargando agentes…"); g.innerHTML = '<li class="ghost"></li>'.repeat(8); return; }
+  if (mode === "error") { $("state").textContent = t("The state's data site did not answer.", "El sitio de datos del estado no respondió."); g.innerHTML = `<li><button type="button" class="btn main" id="again">${esc(t("Try again", "Intentar otra vez"))}</button></li>`; $("again").onclick = load; return; }
+  list = people.filter((p) => words.every((w) => p.find.includes(w)) && (!a || p.agency === a) && (!k || p[k])).sort(ORDER[$("sort").value]);
+  const n = list.length, c = n.toLocaleString("en-US");
+  $("state").textContent = n ? t(`${c} ${n === 1 ? "officer" : "officers"}`, `${c} ${n === 1 ? "agente" : "agentes"}`) : t("No officers found. Try only the last name.", "No se encontró a nadie. Prueba solo con el apellido.");
+  g.innerHTML = list.slice(0, shown).map((p) => `<li><a class="card" href="${esc(link(p))}">${pic(p)}<div class="info"><h3>${esc(nameOf(p))}</h3><p>${esc(p.agency || t("Agency not listed", "Agencia no indicada"))}</p>${nums(p)}</div></a></li>`).join("");
+  $("more").hidden = n <= shown;
+}
+// A photo that fails to load turns into the plain drawing.
+document.addEventListener("error", (e) => { if (e.target.tagName === "IMG" && e.target.closest(".pic")) e.target.closest(".pic").innerHTML = NOPIC; }, true);
+
+let caseRun = 0;
+async function byNumber(v) { // a case number is not in the officer list, so ask the state which officer it belongs to
+  const me = ++caseRun, q = v.replace(/'/g, "''").toUpperCase();
+  try { const [r] = await ask({ $where: `upper(case)='${q}' or upper(legacy_case_number)='${q}'`, $limit: 1 });
+    if (me === caseRun && r) { const p = byKey.get(keyOf(r.officer_first_name, r.officer_name, r.employer)); if (p) location.hash = link(p); } } catch {}
+}
+const fresh = () => { shown = PAGE; draw(); };
+$("search").addEventListener("submit", (e) => { e.preventDefault(); caseRun++; fresh(); const v = $("q").value.trim(); if (/^\d{2,4}-\d+$/.test(v)) { setView("state"); byNumber(v); } $("q").blur(); $("state").scrollIntoView({ block: "start" }); });
+$("q").addEventListener("input", () => { caseRun++; fresh(); });
+document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => setView(b.dataset.v)));
+$("also").addEventListener("click", () => { setView("state"); $("state").scrollIntoView({ block: "start" }); });
+["agency", "kind", "sort", "group"].forEach((i) => $(i).addEventListener("change", fresh));
+$("more").addEventListener("click", () => { const at = shown; shown += PAGE; draw(); $("grid").children[at]?.querySelector("a").focus(); });
+
+// ICE and people tied to it. Only people in a public role, or convicted in court, each with a source that names them.
+// Never add home addresses, family, or agents identified by looks. Fields: fact = [English, Spanish, source name, link].
+const GROUPS = { ice: ["Runs ICE", "Dirige ICE"], bp: ["Border Patrol", "Patrulla Fronteriza"], jail: ["Detention center", "Centro de detención"], local: ["Local police", "Policía local"], guilty: ["Convicted", "Condenado"] };
+const GOV = "https://www.ice.gov/leadership";
+const ICE = [
+{ id: "laura-hermosillo", name: "Laura Hermosillo", g: "ice", org: "ICE Seattle", role: ["Field Office Director for arrests and deportations", "Directora de la oficina de arrestos y deportaciones"], facts: [
+  ["Named as Seattle Field Office Director in a federal court order filed November 2, 2026. Some court papers say acting director.", "Figura como directora de la oficina de Seattle en una orden judicial federal del 2 de noviembre de 2026. Algunos documentos dicen directora interina.", "Federal court order", "https://www.courthousenews.com/wp-content/uploads/2026/11/mjma-wamsley-order-nov-2.pdf"],
+  ["A defendant, as director, in the case where a federal judge ordered ICE to stop arrests without warrants in Oregon. The government has appealed.", "Demandada, como directora, en el caso en que un juez federal ordenó a ICE detener los arrestos sin orden judicial en Oregón. El gobierno apeló.", "Yahoo News", "https://www.yahoo.com/news/articles/federal-judge-halts-warrantless-ice-054717316.html"]] },
+{ id: "april-miller", name: "April Miller", g: "ice", org: "Homeland Security Investigations, Seattle", role: ["Acting Special Agent in Charge", "Agente especial a cargo, interina"], facts: [
+  ["Speaks for ICE's investigations branch in Seattle, which works on trafficking, drugs and fraud.", "Representa a la rama de investigaciones de ICE en Seattle, que trabaja en trata, drogas y fraude.", "KATU News", "https://katu.com/news/local/3-seattle-area-men-indicted-in-alleged-onlyfans-trafficking-scheme-in-bellevue-nikita-tyukalo-fraud-chaturbate-criminal-network-who-got-arresed-for-bellevue-onlyfans-house"]] },
+{ id: "bruce-scott", name: "Bruce Scott", g: "jail", org: "The GEO Group, Tacoma", role: ["Facility administrator, Northwest ICE Processing Center", "Administrador del centro de detención de ICE en Tacoma"], facts: [
+  ["Turned state health inspectors away from the detention center after checking with ICE, by the sworn statements in the case.", "Negó la entrada a inspectores de salud del estado tras consultar con ICE, según las declaraciones juradas del caso.", "Washington State Standard, January 2024", "https://washingtonstatestandard.com/2024/01/24/state-inspectors-denied-entry-to-privately-run-immigration-detention-center-in-tacoma/"],
+  ["In July 2026 a federal judge ruled that GEO must let state inspectors in.", "En julio de 2026 un juez federal decidió que GEO debe dejar entrar a los inspectores del estado.", "Washington State Standard, July 2026", "https://washingtonstatestandard.com/2026/07/09/wa-inspectors-must-be-let-inside-tacoma-immigrant-detention-center-judge-rules/"],
+  ["GEO sold the building to Homeland Security for $453 million in November 2026 and still runs it.", "GEO vendió el edificio a Seguridad Nacional por $453 millones en noviembre de 2026 y lo sigue operando.", "KIRO 7", "https://www.kiro7.com/news/local/department-homeland-security-buys-tacoma-ice-detention-center/VFFRBRHSRNDHFMWPNOJGUBJ65U/"]] },
+{ id: "dale-wagner", name: "Dale Wagner", g: "local", org: "Adams County Sheriff's Office", role: ["Sheriff", "Alguacil"], facts: [
+  ["In November 2026 a Spokane judge ruled that the sheriff's office broke state law by helping ICE, and ordered it to stop. Wagner said the office strongly disagrees and would appeal.", "En noviembre de 2026 una jueza de Spokane decidió que su oficina violó la ley estatal al ayudar a ICE y le ordenó parar. Wagner dijo que no está de acuerdo y que apelaría.", "The Spokesman-Review", "https://www.spokesman.com/stories/2026/nov/13/adams-county-illegally-cooperated-with-federal-imm/"],
+  ["The state attorney general sued in March 2025.", "La fiscalía general del estado presentó la demanda en marzo de 2025.", "Attorney General", "https://www.atg.wa.gov/news/news-releases/washington-state-sues-adams-county-stop-illegal-federal-immigration-enforcement"]] },
+{ id: "david-venturella", name: "David Venturella", g: "ice", org: "ICE headquarters", role: ["Leads ICE nationwide", "Dirige ICE en todo el país"], src: "ice-david-venturella.jpg", credit: "ICE", from: GOV, facts: [
+  ["Acting director since June 1, 2026.", "Director interino desde el 1 de junio de 2026.", "Wikipedia", "https://en.wikipedia.org/wiki/David_Venturella"],
+  ["Worked for the GEO Group from 2012 to 2023, then was its paid consultant until 2025. GEO runs the Tacoma detention center.", "Trabajó para GEO Group de 2012 a 2023 y luego fue su consultor pagado hasta 2025. GEO opera el centro de detención de Tacoma.", "Wikipedia", "https://en.wikipedia.org/wiki/David_Venturella"]] },
+{ id: "charles-wall", name: "Charles Wall", g: "ice", org: "ICE headquarters", role: ["Deputy Director", "Subdirector"], src: "ice-charles-wall.jpg", credit: "ICE", from: GOV, facts: [
+  ["Second in command of ICE nationwide.", "Segundo al mando de ICE en todo el país.", "ICE leadership page", GOV]] },
+{ id: "pete-vasquez", name: "Rosario “Pete” Vasquez", g: "bp", org: "U.S. Border Patrol", role: ["Chief", "Jefe"], src: "ice-pete-vasquez.jpg", credit: "U.S. Customs and Border Protection", from: "https://www.cbp.gov/about/leadership-organization/executive-assistant-commissioners-offices/us-border-patrol", facts: [
+  ["Became national chief in June 2026. Before that, ran the Blaine Sector in Washington.", "Jefe nacional desde junio de 2026. Antes dirigió el sector de Blaine, en Washington.", "U.S. Customs and Border Protection", "https://www.cbp.gov/about/leadership-organization/executive-assistant-commissioners-offices/us-border-patrol"]] },
+{ id: "jason-liebe", name: "Jason Liebe", g: "bp", org: "U.S. Border Patrol, Spokane Sector", role: ["Chief Patrol Agent", "Jefe del sector"], facts: [
+  ["Listed as Spokane Sector chief for a December 2026 border security conference.", "Figura como jefe del sector de Spokane en una conferencia de diciembre de 2026.", "Homeland Security & Defense Forum", "https://www.hsdf.org/border-2026/"]] },
+{ id: "raphael-sanchez", name: "Raphael Sanchez", g: "guilty", org: "Formerly ICE Seattle", role: ["Former chief counsel", "Exjefe de abogados"], facts: [
+  ["Sentenced in June 2018 to 48 months in prison for wire fraud and aggravated identity theft. Used ICE files to open loans and credit cards in immigrants' names.", "Condenado en junio de 2018 a 48 meses de prisión por fraude electrónico y robo de identidad agravado. Usó archivos de ICE para abrir préstamos y tarjetas a nombre de inmigrantes.", "ICE news release", "https://www.ice.gov/news/releases/former-seattle-chief-counsel-sentenced-4-years-prison-wire-fraud-aggravated-identity"]] },
+{ id: "koby-williams", name: "Koby Don Williams", g: "guilty", org: "Formerly ICE", role: ["Former ICE officer", "Exagente de ICE"], facts: [
+  ["Sentenced in September 2024 to 11 years and 3 months in federal prison after a Spokane jury found him guilty of attempted online enticement of a minor.", "Condenado en septiembre de 2024 a 11 años y 3 meses de prisión federal tras ser hallado culpable por un jurado de Spokane de intentar atraer a una menor por internet.", "Tri-City Herald, on AOL", "https://www.aol.com/news/federal-agent-planned-sex-13-222652122.html"]] },
+{ id: "jonathan-love", name: "Jonathan Love", g: "guilty", org: "Formerly ICE Seattle", role: ["Former ICE attorney", "Exabogado de ICE"], facts: [
+  ["Sentenced in April 2016 to 30 days in prison for using a falsified document against an immigrant in court. Also ordered to pay the victim $12,000.", "Condenado en abril de 2016 a 30 días de prisión por usar un documento falsificado contra un inmigrante en la corte. También debió pagar $12,000 a la víctima.", "ICE news release", "https://www.ice.gov/news/releases/ex-ice-attorney-sentenced-prison-falsifying-document-immigration-case"]] },
+];
+ICE.forEach((p) => { p.photo = p.src ? p : null; p.first = p.name; p.last = ""; p.find = norm([p.name, p.org, ...p.role, ...GROUPS[p.g], "ice"].join(" ")); });
+ICE.sort((a, b) => (b.src ? 1 : 0) - (a.src ? 1 : 0)); // photos first, otherwise in the order above
+const tagIce = (p) => `<span class="tag ${p.g === "guilty" ? "bad" : ""}">${esc(t(...GROUPS[p.g]))}</span>`;
+const linkIce = (p) => "#ice=" + p.id;
+let view = "ice";
+function drawIce() {
+  const words = norm($("q").value).split(/[\s,]+/).filter(Boolean), hit = (p) => words.every((w) => p.find.includes(w));
+  const got = ICE.filter((p) => hit(p) && (!$("group").value || p.g === $("group").value)), also = words.length && mode === "done" ? people.filter(hit).length : 0;
+  $("more").hidden = true;
+  $("state").textContent = got.length ? t(`${got.length} ${got.length === 1 ? "person" : "people"}`, `${got.length} ${got.length === 1 ? "persona" : "personas"}`) : t("No one by that search in the ICE list.", "Nadie con esa búsqueda en la lista de ICE.");
+  $("grid").innerHTML = got.map((p) => `<li><a class="card" href="${esc(linkIce(p))}">${pic(p)}<div class="info"><h3>${esc(p.name)}</h3><p>${esc(t(...p.role))}<br>${esc(p.org)}</p><div class="end">${tagIce(p)}</div></div></a></li>`).join("");
+  $("also").hidden = !also;
+  $("also").textContent = also ? t(`See ${also.toLocaleString("en-US")} ${also === 1 ? "match" : "matches"} in state and local officers`, `Ver ${also.toLocaleString("en-US")} en policía estatal y local`) : "";
+}
+function setView(v) { view = v; shown = PAGE; document.querySelectorAll(".tabs button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.v === v)); document.querySelectorAll("[data-only]").forEach((e) => { e.hidden = e.dataset.only !== v; }); draw(); }
+function iceProfile(p) {
+  $("pbody").innerHTML = `<div class="head"><div>${pic(p)}${p.src ? `<p class="credit">${esc(t("Photo: ", "Foto: "))}<a href="${esc(p.from)}" target="_blank" rel="noopener">${esc(p.credit)}</a></p>` : ""}</div>
+<div>${tagIce(p)}<h2 id="pname">${esc(p.name)}</h2><p>${esc(t(...p.role))}<br>${esc(p.org)}</p>
+${p.g === "guilty" ? "" : `<a class="btn main" style="display:inline-block;text-decoration:none" href="#complain" id="pcomplain">${esc(t("Where to file a complaint", "Dónde presentar una queja"))}</a>`}</div></div>
+<div class="cases"><h3>${esc(t("On the record", "Lo que consta"))}</h3>${p.facts.map((f) => `<article class="case"><p>${esc(t(f[0], f[1]))}</p><p class="small">${esc(t("Source: ", "Fuente: "))}<a href="${esc(f[3])}" target="_blank" rel="noopener">${esc(f[2])}</a></p></article>`).join("")}<p class="small">${esc(t("Checked December 24, 2026. Jobs change, so follow the source.", "Revisado el 24 de diciembre de 2026. Los cargos cambian; consulta la fuente."))}</p></div>`;
+  const c = $("pcomplain"); if (c) c.onclick = (e) => { e.preventDefault(); $("prof").close(); $("complain").scrollIntoView(); };
+}
+
+// Officer profile
+let cur = null, cases = null;
+const caseRow = (r) => { const [cls, text] = outcome(r), doc = safeUrl(r.documents_link && r.documents_link.url), dates = [r.date_received && t("Received ", "Recibido el ") + day(r.date_received), r.date_closed && t("closed ", "cerrado el ") + day(r.date_closed)].filter(Boolean).join(", "), st = r.status ? t(r.status, STATUS_ES[r.status] || r.status) : "";
+  return `<article class="case"><span class="tag ${cls}">${esc(text)}</span>${r.conduct_investigated ? `<p>${esc(t("Investigated for: ", "Investigado por: ") + r.conduct_investigated)}</p>` : ""}
+<p class="small">${esc([dates, t("Case ", "Caso ") + r.case, st && t("Status: ", "Estado: ") + st, r.case_determination && t("State's wording: ", "Texto del estado: ") + r.case_determination].filter(Boolean).join(" · "))}</p>${doc ? `<p><a href="${esc(doc)}" target="_blank" rel="noopener">${esc(t("Case documents", "Documentos del caso"))}</a></p>` : ""}</article>`; };
+function drawProfile() {
+  const p = cur; if (!p) return;
+  if (p.id) return iceProfile(p);
+  const twins = people.filter((x) => x !== p && p.last && x.first && norm(x.first) === norm(p.first) && norm(x.last) === norm(p.last)), c = p.photo;
+  const main = Array.isArray(cases) ? cases.filter((r) => r.case_determination !== DUP) : [], dups = Array.isArray(cases) ? cases.filter((r) => r.case_determination === DUP) : [];
+  $("pbody").innerHTML = `<div class="head"><div>${pic(p)}${c ? `<p class="credit">${esc(t("Photo: ", "Foto: "))}<a href="${esc(c.from)}" target="_blank" rel="noopener">${esc(c.credit)}</a>${c.license ? `, <a href="${esc(c.licenseUrl)}" target="_blank" rel="noopener">${esc(c.license)}</a>` : ""}</p>` : ""}</div>
+<div><h2 id="pname">${esc(nameOf(p))}</h2><p>${esc(p.agency || t("Agency not listed", "Agencia no indicada"))}</p>${nums(p)}
+<p>${esc(t("A case starts with a complaint or report. The label on each one says where it stands.", "Un caso empieza con una queja o un informe. La etiqueta de cada uno dice en qué quedó."))}</p>
+${twins.length ? `<p>${esc(t("Same name at another agency, maybe a different person: ", "Mismo nombre en otra agencia, quizá otra persona: "))}${twins.map((x) => `<a href="${esc(link(x))}">${esc(x.agency || t("not listed", "no indicada"))}</a>`).join(", ")}</p>` : ""}
+<a class="btn main" style="display:inline-block;text-decoration:none" href="https://cjtc.wa.gov/certification/certification-complaint-process" target="_blank" rel="noopener">${esc(t("File a state complaint", "Presentar una queja estatal"))}</a></div></div>
+<div class="cases"><h3>${esc(t("Cases", "Casos"))}</h3>${cases === null ? `<p>${esc(t("Loading cases…", "Cargando casos…"))}</p>` : cases === "error" ? `<p>${esc(t("The state's data site did not answer.", "El sitio de datos del estado no respondió."))}</p><button type="button" class="btn" id="pagain">${esc(t("Try again", "Intentar otra vez"))}</button>`
+    : main.map(caseRow).join("") + (dups.length ? `<details${main.length ? "" : " open"}><summary>${esc(t(`${dups.length} filed as duplicates`, `${dups.length} marcados como duplicados`))}</summary>${dups.map(caseRow).join("")}</details>` : "")}</div>`;
+  const b = $("pagain"); if (b) b.onclick = getCases;
+}
+async function getCases() {
+  const p = cur, lit = (c, v) => (v == null ? `${c} is null` : `${c}='${String(v).replace(/'/g, "''")}'`);
+  cases = null; drawProfile();
+  let got; try { got = await ask({ $where: p.raw.map((r) => "(" + ["officer_first_name", "officer_name", "employer"].map((c) => lit(c, r[c])).join(" and ") + ")").join(" or "), $order: "date_received DESC, case DESC", $limit: 500 }); } catch { got = "error"; }
+  if (cur === p) { cases = got; drawProfile(); }
+}
+function route() {
+  const m = /^#officer=(.+)$/.exec(location.hash), i = /^#ice=([\w-]+)$/.exec(location.hash), d = $("prof"); let p = i ? ICE.find((x) => x.id === i[1]) || null : null;
+  if (m && mode === "done") { try { p = byKey.get(decodeURIComponent(m[1])); } catch {} }
+  if (p === cur && (p || !d.open)) return;
+  cur = p;
+  if (!p) { if (d.open) d.close(); return; }
+  if (!d.open) { d.showModal(); document.body.classList.add("locked"); }
+  d.scrollTop = 0; if (p.id) iceProfile(p); else getCases();
+}
+$("prof").addEventListener("close", () => { document.body.classList.remove("locked"); cur = null; if (/^#(officer|ice)=/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search); });
+$("shut").addEventListener("click", () => $("prof").close());
+$("prof").addEventListener("click", (e) => { if (e.target === $("prof")) $("prof").close(); });
+addEventListener("hashchange", route);
+
+// Notes: built only when asked for, never stored or sent.
+function notesText() {
+const out = [];
+document.querySelectorAll("#notes label").forEach((l) => { const v = $(l.htmlFor).value.trim(); if (v) out.push(l.textContent + ":\n" + v); });
+return out.join("\n\n");
+}
+const said = (en, es) => { const s = $("said"); s.dataset.en = en; s.dataset.es = es; s.textContent = t(en, es); };
+$("copy").addEventListener("click", async () => {
+const x = notesText(); if (!x) return said("Nothing written yet.", "Aún no hay nada escrito.");
+try { await navigator.clipboard.writeText(x); said("Copied.", "Copiado."); }
+catch { said("Copying is blocked here. Use Save as a file.", "Aquí no se puede copiar. Usa Guardar como archivo."); }
+});
+$("save").addEventListener("click", () => {
+const x = notesText(); if (!x) return said("Nothing written yet.", "Aún no hay nada escrito.");
+const u = URL.createObjectURL(new Blob([x.replace(/\n/g, "\r\n")], { type: "text/plain" })), a = document.createElement("a");
+a.href = u; a.download = t("what-happened.txt", "lo-que-paso.txt"); document.body.append(a); a.click(); a.remove();
+setTimeout(() => URL.revokeObjectURL(u), 5000);
+said("Saved to your downloads.", "Guardado en tus descargas.");
+});
+let updated = 0;
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.title = t("Officer check · Washington ICE", "Revisar agente · Washington ICE");
+  document.querySelectorAll("[data-en]").forEach((el) => { el.textContent = el.dataset[lang]; });
+  document.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.l === lang));
+  $("updated").textContent = updated ? t(", updated ", ", actualizado el ") + day(new Date(updated * 1000).toISOString()) : "";
+  const g = $("group").value; $("group").innerHTML = `<option value="">${esc(t("Everyone", "Todos"))}</option>` + Object.entries(GROUPS).map(([k, v]) => `<option value="${k}">${esc(t(...v))}</option>`).join(""); $("group").value = g;
+  agencies(); draw(); drawProfile();
+}
+document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => { lang = b.dataset.l; try { localStorage.setItem("site-lang", lang); } catch {} applyLang(); }));
+setView("ice"); applyLang(); route(); load();
+fetch("https://data.wa.gov/api/views/r5ki-dmfz.json", { referrerPolicy: "no-referrer" }).then((r) => r.json()).then((m) => { updated = m.rowsUpdatedAt || 0; applyLang(); }).catch(() => {});
+</script>
+</body>
+</html>
