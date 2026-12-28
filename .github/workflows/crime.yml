@@ -1,0 +1,18 @@
+name: Pull shootings and stabbings (Seattle, Tacoma police open data)
+on:
+  schedule:
+    - cron: "41 14 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 crime_pull.py
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add crime.json crime-geo.json
+          git diff --cached --quiet || (git commit -m "Update shootings and stabbings data" && git pull --rebase && git push)
