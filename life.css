@@ -251,3 +251,9 @@ html.lf .xp-btn:not(:hover):not(:focus-visible) { color: #ff8f95; border-color: 
 html.lf .st-wa { background: #c8102e !important; }
 html.lf .st-news a { background: #141c33 !important; border-color: #2b3658 !important; }
 html.lf #schools .sc-c { color: var(--lf-muted) !important; }
+
+/* readable school pages: school colors can be too dark for text on this background */
+html.lf #schools .sc-open .sc-box b, html.lf #schools .sc-open .sc-who { color: #fff !important; }
+html.lf #schools .sc-open .sc-src a { color: #ffb020 !important; }
+html.lf #schools .sc-list:has(.sc-open) { max-height: 85vh; }
+#schools .sc-open a.sc-go { margin-inline-end: 6px; }

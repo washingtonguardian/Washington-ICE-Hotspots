@@ -218,18 +218,22 @@
   // Nearby public places and confirmed reports for an open school.
   // The school is found with OpenStreetMap (Nominatim), then libraries and community centers near it come from the same service.
   // Only the school's name and town are sent; nothing about the visitor. Results are kept for 30 days on this device.
-  var NEAR = "wa-hs-near-v1", near = {}, reports = null;
+  var NEAR = "wa-hs-near-v2", near = {}, reports = null;
   try { var nc = JSON.parse(localStorage.getItem(NEAR) || "null"); if (nc && nc.at > Date.now() - 30 * 864e5) near = nc.v || {}; } catch (e) {}
   function saveNear() { try { var v = {}; Object.keys(near).forEach(function (k) { if (near[k].st === "ok" || near[k].st === "none") v[k] = near[k]; }); localStorage.setItem(NEAR, JSON.stringify({ at: Date.now(), v: v })); } catch (e) {} }
   function miles(a, b, c, d) { var r = Math.PI / 180, x = Math.sin((c - a) * r / 2), y = Math.sin((d - b) * r / 2); return 7917.6 * Math.asin(Math.sqrt(x * x + Math.cos(a * r) * Math.cos(c * r) * y * y)); }
   function rerender() { if (document.querySelector("#schools .sc-open")) { var y = window.scrollY; render(); window.scrollTo(0, y); } }
-  var NOM = "https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=us&viewbox=-124.85,49.05,-116.9,45.5&bounded=1&q=";
+  var NOM = "https://nominatim.openstreetmap.org/search?format=json&limit=5&addressdetails=1&countrycodes=us&viewbox=-124.85,49.05,-116.9,45.5&bounded=1&q=";
   function findSchool(s) {
     var tries = [s.n + ", " + s.c + ", Washington", s.n + ", Washington"].filter(function (q, i, a) { return a.indexOf(q) === i; });
     function next(i) {
       if (i >= tries.length) return Promise.resolve(null);
       return fetch(NOM + encodeURIComponent(tries[i])).then(function (r) { return r.json(); }).then(function (j) {
-        return j && j[0] ? [+j[0].lat, +j[0].lon] : next(i + 1);
+        // Prefer a result that really is a school. A bus stop or street with the same name must not become the school's address.
+        var hit = (j || []).filter(function (e) { return e.type === "school" || e.type === "college"; })[0];
+        if (!hit) return i + 1 < tries.length ? next(i + 1) : j && j[0] ? { ll: [+j[0].lat, +j[0].lon], sure: false } : null;
+        var a = hit.address || {}, town = a.city || a.town || a.village || a.hamlet || s.c, st = a.road ? (a.house_number ? a.house_number + " " : "") + a.road : "";
+        return { ll: [+hit.lat, +hit.lon], sure: true, num: !!(st && a.house_number), at: (st ? st + ", " : "") + town + ", WA" + (a.postcode ? " " + a.postcode : "") };
       });
     }
     return next(0);
@@ -240,8 +244,9 @@
     var key = s.n + "|" + s.k;
     if (near[key]) return;
     near[key] = { st: "wait" };
-    findSchool(s).then(function (ll) {
-      if (!ll) { near[key] = { st: "none" }; return; }
+    findSchool(s).then(function (f) {
+      if (!f) { near[key] = { st: "none" }; return; }
+      var ll = f.ll;
       // Two searches inside a box about 1.7 miles around the school, a second apart (Nominatim's limit is one per second).
       var vb = "&viewbox=" + (ll[1] - .035) + "," + (ll[0] + .025) + "," + (ll[1] + .035) + "," + (ll[0] - .025);
       function look(word, type) {
@@ -257,7 +262,7 @@
             .sort(function (a, b) { return a.d - b.d; });
           // Libraries first, then the closest community centers, five in all.
           list = list.filter(function (p) { return p.ty === "lib"; }).slice(0, 2).concat(list.filter(function (p) { return p.ty === "cc"; })).slice(0, 5).sort(function (a, b) { return a.d - b.d; });
-          near[key] = { st: "ok", ll: ll, p: list };
+          near[key] = { st: "ok", ll: ll, p: list, at: f.at || "", sure: f.sure, num: f.num };
         });
       });
     }).catch(function () { near[key] = { st: "fail" }; }).then(function () { saveNear(); rerender(); });
@@ -271,6 +276,19 @@
     }).catch(function () {});
   }
   function townLL(name) { var g = window.WA_GEO || {}; return g[name] || null; }
+  // Where the school is: street address, map and directions.
+  function whereHTML(s) {
+    var nr = near[s.n + "|" + s.k], q = s.n + ", " + (s.c ? s.c + ", " : "") + "Washington", ok = nr && nr.st === "ok" && nr.sure;
+    if (!nr) getNear(s);
+    var map = ok ? "https://www.openstreetmap.org/?mlat=" + nr.ll[0] + "&mlon=" + nr.ll[1] + "#map=17/" + nr.ll[0] + "/" + nr.ll[1] : "https://www.openstreetmap.org/search?query=" + encodeURIComponent(q);
+    var go = "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(ok && nr.num ? s.n + ", " + nr.at : q);
+    return '<div class="sc-box">' + sayButton() + "<b>" + T("Where it is", "Dónde está") + "</b><p>"
+      + (ok ? '<span class="sc-at notranslate" translate="no" dir="ltr">' + esc(nr.at) + "</span>" : !near[s.n + "|" + s.k] || near[s.n + "|" + s.k].st === "wait" ? T("Finding the address...", "Buscando la dirección...") : T("We couldn't confirm the street address. Use the map or directions.", "No pudimos confirmar la dirección. Usa el mapa o cómo llegar.")) + "</p>"
+      + (ok && !nr.num ? "<p>" + T("In an emergency, call 911 and give the school's name, street and town.", "En una emergencia, llama al 911 y da el nombre de la escuela, la calle y la ciudad.") + "</p>" : "")
+      + (ok && nr.num ? "<p>" + T("In an emergency, call 911 and give the school's name and this address.", "En una emergencia, llama al 911 y da el nombre de la escuela y esta dirección.") + "</p>" : "")
+      + '<a class="sc-call sc-go" href="' + esc(go) + '" target="_blank" rel="noopener">' + T("Directions", "Cómo llegar") + '</a> <a class="sc-call sc-go" href="' + esc(map) + '" target="_blank" rel="noopener">' + T("Map", "Mapa") + '</a><div class="sc-src">'
+      + T("Map data: OpenStreetMap contributors. Check with your school before relying on it.", "Datos del mapa: colaboradores de OpenStreetMap. Confirma con tu escuela.") + "</div></div>";
+  }
   function placesHTML(s) {
     var key = s.n + "|" + s.k, nr = near[key], map = "https://www.openstreetmap.org/search?query=" + encodeURIComponent("library near " + s.n + ", " + s.c + ", Washington");
     var head = '<div class="sc-box">' + sayButton() + '<b>' + T("Public places nearby", "Lugares públicos cercanos") + "</b><p>" + T("Libraries and community centers close to campus. They have staff and are open to everyone, so they are good places to meet a parent or trusted adult after school or if you can't get home. Check hours before you count on one.", "Bibliotecas y centros comunitarios cerca de la escuela. Tienen personal y están abiertos a todos, así que son buenos lugares para encontrarte con un familiar o adulto de confianza después de clases o si no puedes llegar a casa. Revisa el horario antes de contar con uno.") + "</p>";
@@ -347,10 +365,11 @@
   function openHTML(s) {
     var posts = board.filter(function (p) { return p.county === s.k; });
     var lk = looks[s.w];
-    return '<div class="sc-open"' + lookStyle(lk) + ">" + emblem(s, lk) + "<h3>" + esc(s.n) + "</h3><div class=\"sc-c\">" + esc((s.c ? s.c + " · " : "") + s.k) + "</div>"
+    return '<div class="sc-open"' + lookStyle(lk) + ">" + emblem(s, lk) + '<h3 class="sc-name notranslate" translate="no">' + esc(s.n) + "</h3><div class=\"sc-c\">" + esc((s.c ? s.c + " · " : "") + s.k) + "</div>"
       + (lk && lk.m ? '<div class="sc-mascot">' + T("Home of the ", "Hogar de los ") + esc(lk.m) + "</div>" : "")
       + (lk && lk.c && lk.c.length ? '<div class="sc-cols">' + lk.c.map(function (c) { return '<i style="background:' + c + '"></i>'; }).join("") + "</div>" : "")
       + sayButton(true)
+      + whereHTML(s)
       + '<div class="sc-box">' + sayButton() + '<b>' + T("Your rights if immigration agents come to school", "Tus derechos si llegan agentes de inmigración a la escuela") + "</b><ul>"
       + "<li>" + T("Every kid in Washington can go to public school, no matter their or their family's immigration status. You never have to tell your school your status.", "Todo niño en Washington puede ir a la escuela pública, sin importar su estatus migratorio o el de su familia. Nunca tienes que decirle tu estatus a tu escuela.") + "</li>"
       + "<li>" + T("Immigration agents can't go into classrooms, offices or other areas not open to the public without permission.", "Los agentes de inmigración no pueden entrar a salones, oficinas u otras áreas que no están abiertas al público sin permiso.") + "</li>"
@@ -363,10 +382,24 @@
       + "<li>" + T("Ask \"Am I free to go?\" If they say yes, walk away calmly. Don't run: running can give officers a reason to hold you.", "Pregunta \"¿Me puedo ir?\" Si dicen que sí, aléjate con calma. No corras: correr les puede dar una razón para detenerte.") + "</li>"
       + "<li>" + T("Don't lie, don't show false papers, and don't sign anything without a lawyer.", "No mientas, no muestres documentos falsos y no firmes nada sin un abogado.") + "</li>"
       + "<li>" + T("Tell a teacher or the office right away. Write down names, badge numbers and what happened.", "Avisa a un maestro o a la oficina de inmediato. Anota nombres, números de placa y lo que pasó.") + "</li>"
-      + "<li>" + T("If fear keeps you home, the absence can be excused. Talk to your counselor.", "Si el miedo te hace quedarte en casa, la falta puede ser justificada. Habla con tu consejero.") + "</li>"
+      + "<li>" + T("If fear about immigration keeps you home, the school must excuse the absence. Talk to your counselor.", "Si el miedo por inmigración te hace quedarte en casa, la escuela debe justificar la falta. Habla con tu consejero.") + "</li>"
       + '</ul><div class="sc-src">' + T("Sources: ", "Fuentes: ")
       + '<a href="https://ospi.k12.wa.us/sites/default/files/2026-10/202610_protections-immigrant-students-washington-public-schools_english.pdf" target="_blank" rel="noopener">' + T("OSPI guide for schools", "Guía de OSPI para escuelas") + "</a>"
       + '<a href="https://www.atg.wa.gov/know-your-rights-civil-immigration-enforcement-washington" target="_blank" rel="noopener">' + T("WA Attorney General: know your rights", "Fiscal General de WA: conoce tus derechos") + "</a></div></div>"
+      + '<div class="sc-box">' + sayButton() + '<b>' + T("Parents: your rights and what to do", "Padres: sus derechos y qué hacer") + "</b><ul>"
+      + "<li>" + T("Before anything happens, update your emergency contacts. List someone you trust who can pick up your child.", "Antes de que pase algo, actualice sus contactos de emergencia. Ponga a alguien de confianza que pueda recoger a su hijo.") + "</li>"
+      + "<li>" + T("You never have to give the school your immigration status or a Social Security number to enroll your child.", "Nunca tiene que dar a la escuela su estatus migratorio ni un número de Seguro Social para inscribir a su hijo.") + "</li>"
+      + "<li>" + T("Ask the school in writing not to share your child's directory information, and ask to see its immigration enforcement policy.", "Pida por escrito que la escuela no comparta la información de directorio de su hijo, y pida ver su política sobre inmigración.") + "</li>"
+      + "<li>" + T("The school must ask agents for a judge's order before they talk to your child, and should make a reasonable effort to tell you.", "La escuela debe pedir a los agentes una orden de un juez antes de que hablen con su hijo, y debe hacer un esfuerzo razonable por avisarle.") + "</li>"
+      + "<li>" + T("If agents are there now, call the office. Ask where your child is, what paper the agents showed and who signed it. Then call a lawyer.", "Si hay agentes ahora, llame a la oficina. Pregunte dónde está su hijo, qué papel mostraron los agentes y quién lo firmó. Luego llame a un abogado.") + "</li>"
+      + "<li>" + T("If going to the school is not safe for you, send the emergency contact.", "Si no es seguro para usted ir a la escuela, mande al contacto de emergencia.") + "</li>"
+      + "<li>" + T("You have the right to a free interpreter when you talk with the school.", "Tiene derecho a un intérprete gratis cuando hable con la escuela.") + "</li></ul></div>"
+      + '<div class="sc-box">' + sayButton() + '<b>' + T("If you work or volunteer at the school", "Si trabaja o es voluntario en la escuela") + "</b><ul>"
+      + "<li>" + T("Tell the principal right away, and send the agents to the principal.", "Avise al director de inmediato y mande a los agentes con el director.") + "</li>"
+      + "<li>" + T("Ask for a court order or warrant signed by a judge. The district or its lawyer checks it.", "Pida una orden firmada por un juez. El distrito o su abogado la revisa.") + "</li>"
+      + "<li>" + T("Don't share records, schedules or who is in class. Don't open areas the order doesn't name.", "No comparta registros, horarios ni quién está en clase. No abra áreas que la orden no nombre.") + "</li>"
+      + "<li>" + T("Don't physically block agents. Write down names, badge numbers, times and what was said.", "No bloquee físicamente a los agentes. Anote nombres, números de placa, horas y lo que se dijo.") + "</li>"
+      + "<li>" + T("Bus drivers: if agents are waiting at a stop, the state guide says keep circling, don't let students off, and call your supervisor.", "Conductores: si hay agentes esperando en una parada, la guía estatal dice que sigan circulando, no bajen a los estudiantes y llamen a su supervisor.") + "</li></ul></div>"
       + '<div class="sc-box">' + sayButton() + '<b>' + T("If there's an intruder or emergency at school", "Si hay un intruso o emergencia en la escuela") + "</b><p>" + T("Many Washington schools use the Standard Response Protocol. Follow your teacher and the drills you practiced. Your school's own plan comes first.", "Muchas escuelas de Washington usan el Protocolo de Respuesta Estándar. Sigue a tu maestro y los simulacros que practicaste. El plan de tu escuela va primero.") + "</p><ul>"
       + "<li><b>" + T("Lockdown: ", "Encierro: ") + "</b>" + T("Locks, lights, out of sight. Lock the door, turn off the lights, get away from the door window and stay silent. Don't open the door; police or staff will open it.", "Cerrar, apagar, esconderse. Cierra la puerta con llave, apaga las luces, aléjate de la ventana de la puerta y guarda silencio. No abras la puerta; la policía o el personal la abrirán.") + "</li>"
       + "<li>" + T("In a hallway when lockdown starts? Get into the nearest room that locks. If you can't, get out of sight or leave the building if it's safe.", "¿Estás en el pasillo cuando empieza el encierro? Entra al salón más cercano que se pueda cerrar. Si no puedes, escóndete o sal del edificio si es seguro.") + "</li>"
@@ -376,8 +409,8 @@
       + "<li>" + T("Ask your school where families pick up students after an emergency, and make a plan with your family for who picks you up.", "Pregunta a tu escuela dónde recogen las familias a los estudiantes después de una emergencia, y haz un plan con tu familia sobre quién te recoge.") + "</li>"
       + '</ul><div class="sc-src">' + T("Source: ", "Fuente: ") + '<a href="https://iloveuguys.org/" target="_blank" rel="noopener">' + T("Standard Response Protocol (I Love U Guys Foundation)", "Protocolo de Respuesta Estándar (I Love U Guys Foundation)") + "</a></div></div>"
       + placesHTML(s) + reportsHTML(s)
-      + '<div class="sc-box">' + sayButton() + '<b>' + T("Need help now?", "¿Necesitas ayuda ahora?") + "</b><br>" + T("Call the Washington Immigrant Solidarity Network hotline to report ICE activity or get help for your family.", "Llama a la línea de la Red de Solidaridad con Inmigrantes de Washington para reportar actividad de ICE u obtener ayuda para tu familia.")
-      + '<br><a class="sc-call" href="tel:18447243737">1-844-724-3737</a></div>'
+      + '<div class="sc-box">' + sayButton() + '<b>' + T("Need help now?", "¿Necesitas ayuda ahora?") + "</b><br>" + T("Text the Washington Immigrant Solidarity Network hotline to report ICE activity or get help for your family. Weekdays, 7 a.m. to 2 p.m. If someone is in danger, call 911.", "Manda un mensaje a la línea de la Red de Solidaridad con Inmigrantes de Washington para reportar actividad de ICE u obtener ayuda para tu familia. Lunes a viernes, 7 a.m. a 2 p.m. Si alguien está en peligro, llama al 911.")
+      + '<br><a class="sc-call" href="sms:+18447243737">' + T("Text", "Mensaje") + ' 1-844-724-3737</a> <a class="sc-call" href="#help-near">' + T("Find a legal office", "Buscar ayuda legal") + "</a></div>"
       + "<h4>" + T("Student board: ", "Muro de estudiantes: ") + esc(s.k) + "</h4>"
       + "<p class=\"sc-c\">" + T("Posts are grouped by county, not by school, so no one can trace them back to you. Every post is checked before it shows.", "Las publicaciones se agrupan por condado, no por escuela, para que nadie pueda saber que eres tú. Cada publicación se revisa antes de aparecer.") + "</p>"
       + (posts.length ? posts.map(function (p) {
@@ -388,7 +421,7 @@
 
   function formHTML(s) {
     return '<form class="sc-form" data-county="' + esc(s.k) + '"><b>' + T("Share what happened", "Cuenta lo que pasó") + "</b>"
-      + '<select name="who" required><option value="">' + esc(t("Who was affected?", "¿A quién le afectó?")) + "</option>"
+      + '<select name="who" required aria-label="' + esc(t("Who was affected?", "¿A quién le afectó?")) + '"><option value="">' + esc(t("Who was affected?", "¿A quién le afectó?")) + "</option>"
       + WHO.map(function (w) { return '<option value="' + w[0] + '">' + esc(t(w[1], w[2])) + "</option>"; }).join("") + "</select>"
       + '<textarea name="text" maxlength="1000" required placeholder="' + esc(t("How were you or your family affected? How are you doing?", "¿Cómo te afectó a ti o a tu familia? ¿Cómo estás?")) + '"></textarea>'
       + '<label class="sc-ok"><input type="checkbox" name="ok" required> <span>' + T("I didn't include any names, addresses, phone numbers, or the name of my school.", "No incluí nombres, direcciones, teléfonos ni el nombre de mi escuela.") + "</span></label>"

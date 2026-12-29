@@ -8,6 +8,8 @@
   var ITEMS = [
     ["top", "Home", "Inicio"],
     ["help", "Get help", "Pedir ayuda"],
+    ["help-near", "Where to get help", "Dónde pedir ayuda"],
+    ["rights", "Your rights", "Tus derechos"],
     ["whistle", "Whistle", "Silbato"],
     ["schools", "High school students", "Estudiantes de preparatoria"],
     ["chat", "Chat room", "Sala de chat"],
@@ -53,6 +55,8 @@
     "whistle": '<circle cx="9" cy="14" r="6"/><path d="M13.5 10H22v4h-4"/><path d="M9 8V4"/><path d="M5 5.5 6.5 8"/><path d="M13 5.5 11.5 8"/>',
     "officer-check.html": '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
     "help": '<path d="M4 18v-5a8 8 0 0 1 16 0v5"/><rect x="2" y="14" width="4" height="6" rx="1"/><rect x="18" y="14" width="4" height="6" rx="1"/>',
+    "help-near": '<path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.500-7 12-7 12z"/><path d="M12 6v6M9 9h6"/>',
+    "rights": '<path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M12 8v5M12 16v.01"/>',
     "st-stories": '<path d="M4 4h10l6 6v10H4z"/><path d="M14 4v6h6M8 14h8M8 17h5"/>',
     "report": '<path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/>',
     "chat": '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',

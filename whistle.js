@@ -34,7 +34,8 @@
     sound: { en: 'Play whistle sound', es: 'Sonar silbato', ar: 'تشغيل صوت الصافرة', fa: 'پخش صدای سوت' },
     call911: { en: 'Call 911 (if someone is hurt)', es: 'Llamar al 911 (si alguien está herido)', ar: 'اتصل بـ 911 (إذا أُصيب أحد)', fa: 'تماس با ۹۱۱ (اگر کسی آسیب دیده)' },
     hotline: { en: 'WAISN hotline ' + HOTLINE_SHOW, es: 'Línea WAISN ' + HOTLINE_SHOW, ar: 'خط WAISN ' + HOTLINE_SHOW, fa: 'خط WAISN ' + HOTLINE_SHOW },
-    hotlineNote: { en: 'Free legal help and rapid response, Mon-Fri. English and Spanish, interpreters for other languages.', es: 'Ayuda legal gratis y respuesta rápida, lun-vie. Inglés y español, intérpretes para otros idiomas.', ar: 'مساعدة قانونية مجانية واستجابة سريعة، من الاثنين إلى الجمعة. مترجمون متاحون.', fa: 'کمک حقوقی رایگان و واکنش سریع، دوشنبه تا جمعه. مترجم برای زبان‌های دیگر.' },
+    hotlineText: { en: 'Text the WAISN hotline', es: 'Mandar mensaje a la línea WAISN', ar: 'أرسل رسالة إلى خط WAISN', fa: 'پیامک به خط WAISN' },
+    hotlineNote: { en: 'Immigrant help line, Mon-Fri 7 a.m. to 2 p.m. Texting is best. English and Spanish, interpreters for other languages.', es: 'Línea de ayuda a inmigrantes, lun-vie de 7 a.m. a 2 p.m. Es mejor mandar mensaje. Inglés y español, intérpretes para otros idiomas.', ar: 'خط مساعدة للمهاجرين، من الاثنين إلى الجمعة، من 7 صباحاً إلى 2 ظهراً. الرسائل النصية أفضل. مترجمون متاحون.', fa: 'خط کمک به مهاجران، دوشنبه تا جمعه، ۷ صبح تا ۲ بعدازظهر. پیامک بهتر است. مترجم برای زبان‌های دیگر.' },
     rightsH: { en: 'Your rights', es: 'Tus derechos', ar: 'حقوقك', fa: 'حقوق شما' },
     rights: {
       en: ['You can stay silent. Say "I choose to remain silent."', "Don't open the door unless they show a warrant signed by a judge.", "Don't sign anything. Ask for a lawyer.", "Don't run. Keep your hands where they can be seen.", 'Anyone nearby can film from a safe distance.'],
@@ -210,6 +211,7 @@
 
     const snd = el('button', 'wh-b', t('sound')); snd.type = 'button'; snd.addEventListener('click', blast); inner.appendChild(snd);
     const c911 = el('a', 'wh-b dark', t('call911')); c911.href = 'tel:911'; inner.appendChild(c911);
+    const hs = el('a', 'wh-b', t('hotlineText')); hs.href = 'sms:+' + HOTLINE; inner.appendChild(hs);
     const hl = el('a', 'wh-b', t('hotline')); hl.href = 'tel:' + HOTLINE; inner.appendChild(hl);
     inner.appendChild(el('p', 'wh-loc', t('hotlineNote')));
 

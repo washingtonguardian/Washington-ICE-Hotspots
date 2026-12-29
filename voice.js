@@ -1,8 +1,10 @@
 // Voice: ask the site a question out loud (or type it) and hear the answer read back.
-// Uses only the browser's own speech features. Answers come only from this site's files.
+// Answers come only from this site's files. Published text is read by a natural voice (Azure "Ava") through the wa-voice Worker.
+// Chat, stories, address checks and other personal sections always use the device's own voice, and so does everything if the Worker is down.
 (function () {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   const TTS = 'speechSynthesis' in window ? window.speechSynthesis : null;
+  const VOICE_API = 'https://wa-voice.wa-guardian.workers.dev'; // '' turns the natural voice off
   const ES = (() => { try { return localStorage.getItem('site-lang') === 'es'; } catch (e) { return false; } })();
   const LANG = ES ? 'es-US' : 'en-US';
   const T = {
@@ -14,8 +16,8 @@
     net: ['Your browser could not reach its speech service. Check your connection, or type your question.', 'Tu navegador no pudo conectar con su servicio de voz. Revisa tu conexión, o escribe tu pregunta.'],
     noDev: ['No microphone was found. Plug one in, or type your question.', 'No se encontró un micrófono. Conecta uno, o escribe tu pregunta.'],
     head: ['Talk to this site', 'Habla con este sitio'],
-    priv: ['When you tap the mic, your browser turns your words into text. Chrome and Edge send the sound to Google or Microsoft to do that, and Safari may send it to Apple. This site never receives or saves your voice. Typing a question works too, and it stays on your device.',
-      'Cuando tocas el micrófono, tu navegador convierte tus palabras en texto. Chrome y Edge envían el sonido a Google o Microsoft para hacerlo, y Safari puede enviarlo a Apple. Este sitio nunca recibe ni guarda tu voz. También puedes escribir tu pregunta, y se queda en tu dispositivo.'],
+    priv: ['When you tap the mic, your browser turns your words into text. Chrome and Edge send the sound to Google or Microsoft to do that, and Safari may send it to Apple. This site never receives or saves your voice. Typing a question works too, and your question stays on your device. To read answers and public sections aloud, their text goes through this site\'s server to Microsoft. Chat, stories and address checks are read by your own device.',
+      'Cuando tocas el micrófono, tu navegador convierte tus palabras en texto. Chrome y Edge envían el sonido a Google o Microsoft para hacerlo, y Safari puede enviarlo a Apple. Este sitio nunca recibe ni guarda tu voz. También puedes escribir tu pregunta, y tu pregunta se queda en tu dispositivo. Para leer en voz alta las respuestas y las secciones públicas, su texto pasa por el servidor de este sitio a Microsoft. El chat, las historias y las búsquedas de direcciones los lee tu propio dispositivo.'],
     noMic: ['This browser can\'t listen, but you can type a question and hear the answer.', 'Este navegador no puede escuchar, pero puedes escribir una pregunta y oír la respuesta.'],
     noTts: ['This browser can\'t read aloud. Answers show as text.', 'Este navegador no puede leer en voz alta. Las respuestas se muestran como texto.'],
     talk: ['Tap and talk', 'Toca y habla'],
@@ -106,11 +108,11 @@
       : `The site has ${data.length} reports from ${towns().length} Washington towns. ${un} of them are not confirmed.`;
   }
   const RIGHTS = ES
-    ? 'Tus derechos. Mantén la calma y deja tus manos a la vista. Di: elijo guardar silencio, y pide un abogado. No abras la puerta a menos que te muestren una orden firmada por un juez. No firmes nada ni contestes preguntas sobre tu estatus migratorio. No corras, no te resistas y no mientas. Si eres testigo, graba desde una distancia segura. Para ayuda, llama a la línea de WAISN al 1 8 4 4, 7 2 4, 3 7 3 7. Si alguien está herido, llama al 911.'
-    : 'Your rights. Stay calm and keep your hands where agents can see them. Say: I choose to remain silent, and ask for a lawyer. Don\'t open your door unless agents show a warrant signed by a judge. Don\'t sign anything or answer questions about immigration status. Don\'t run, resist, or lie. If you are a bystander, film from a safe distance. For help, call the WAISN hotline at 1 8 4 4, 7 2 4, 3 7 3 7. Call 911 if anyone is hurt.';
+    ? 'Tus derechos. Mantén la calma y deja tus manos a la vista. Di: elijo guardar silencio, y pide un abogado. No abras la puerta a menos que te muestren una orden firmada por un juez. No firmes nada ni contestes preguntas sobre tu estatus migratorio. No corras, no te resistas y no mientas. Si eres testigo, graba desde una distancia segura. Para ayuda, manda un mensaje a la línea de WAISN al 1 8 4 4, 7 2 4, 3 7 3 7, de lunes a viernes de 7 a 2. Si alguien está herido, llama al 911.'
+    : 'Your rights. Stay calm and keep your hands where agents can see them. Say: I choose to remain silent, and ask for a lawyer. Don\'t open your door unless agents show a warrant signed by a judge. Don\'t sign anything or answer questions about immigration status. Don\'t run, resist, or lie. If you are a bystander, film from a safe distance. For help, text the WAISN hotline at 1 8 4 4, 7 2 4, 3 7 3 7, weekdays from 7 to 2. Call 911 if anyone is hurt.';
   const HELP = ES
-    ? 'Puedes preguntar: cuál es el último reporte; cuántos reportes hay en un pueblo, por ejemplo Auburn; qué pasó esta semana; dónde hay más reportes; cuáles son mis derechos; qué hace el silbato. También puedes decir: ve a las cámaras, ve al mapa, ve a reportar, busca un agente, lee esta sección, más despacio, repite, o para.'
-    : 'You can ask: what\'s the latest sighting; how many reports in a town, like Auburn; what happened this week; where are the most reports; what are my rights; what does the whistle do. You can also say: go to cameras, go to the map, go to report a sighting, open the officer check, read this section, slower, repeat, or stop.';
+    ? 'Puedes preguntar: cuál es el último reporte; cuántos reportes hay en un pueblo, por ejemplo Auburn; qué pasó esta semana; dónde hay más reportes; cuáles son mis derechos; dónde hay ayuda en un pueblo, por ejemplo Yakima; qué hace el silbato. También puedes decir: ve a las cámaras, ve al mapa, ve a reportar, busca un agente, lee esta sección, más despacio, repite, o para.'
+    : 'You can ask: what\'s the latest sighting; how many reports in a town, like Auburn; what happened this week; where are the most reports; what are my rights; where can I get help in a town, like Yakima; what does the whistle do. You can also say: go to cameras, go to the map, go to report a sighting, open the officer check, read this section, slower, repeat, or stop.';
 
   // [what was said, the section ids to try]. A value ending in .html is its own page; app-... is one of the app's screens.
   const SECTIONS = [
@@ -121,7 +123,7 @@
     [/every report|all (the )?reports|\blist\b|\blista\b|todos los reportes/, 'list'], [/find someone|detained|\blocat|detenid|buscar a/, 'locate'],
     [/plate|placa|\bcar\b|\bcarro|\bauto\b/, 'plates'], [/\bstor(y|ies)\b|historia/, 'st-stories'], [/school|student|escuela|estudiante/, 'schools'],
     [/\bchat\b/, 'chat'], [/\baddress\b|direccion/, 'area'], [/near me|cerca de mi/, 'near-me'],
-    [/\bhelp\b|hotline|\bayuda\b|lawyer|abogado/, 'help'], [/whistle|silbato/, 'whistle'], [/pattern|patron/, 'patterns'],
+    [/\brights\b|derechos/, 'rights'], [/where.*help|help near|office|oficina|donde.*ayuda|lawyer|abogado/, 'help-near', 'help'], [/\bhelp\b|hotline|\bayuda\b/, 'help'], [/whistle|silbato/, 'whistle'], [/pattern|patron/, 'patterns'],
     [/outlook|forecast|pronostico/, 'outlook'], [/\btowns?\b|\bcities\b|ciudades|pueblos/, 'towns'], [/\btotals?\b|totales/, 'totals'],
     [/\btop\b|\bhome\b|inicio|beginning/, 'top'],
   ];
@@ -194,8 +196,12 @@
     }
     return out.join(' ').replace(/([.!?:])(\s*\.)+/g, '$1');
   }
+  // Only these sections, all published text, may be sent out to be read by the natural voice.
+  const PUBLIC = ['top', 'help', 'rights', 'whistle', 'active', 'totals', 'outlook', 'patterns', 'towns', 'places', 'kinds', 'weekdays', 'hours', 'months', 'laws'];
+  let pub = true; // may the last answer be sent out?
   function readHere() {
     const sec = sectionHere(), w = sec && wordsOf(sec);
+    pub = !!sec && PUBLIC.includes(sec.id);
     return w || (ES ? 'No encuentro nada para leer aquí.' : 'I can\'t find anything to read here.');
   }
 
@@ -225,13 +231,14 @@
     return null;
   }
 
-  let lastAnswer = '';
+  let lastAnswer = '', lastPub = true;
   // Returns the answer, '' for "stop", or null when it did not understand.
   function answer(raw) {
     const q = clean(raw);
+    pub = true;
     if (!q) return null;
     if (/^(stop|para|parar|pare|callate|quiet|be quiet|silence|enough|basta|cancel|cancelar|shut up|never ?mind)\b(?! ?ice)/.test(q)) return '';
-    if (/^(repeat|say (that|it) again|again|what was that|repite|otra vez)\b/.test(q)) return lastAnswer || HELP;
+    if (/^(repeat|say (that|it) again|again|what was that|repite|otra vez)\b/.test(q)) { pub = lastPub; return lastAnswer || HELP; }
     if (/\b(slower|slow down|mas despacio|mas lento)\b/.test(q)) { setRate(rate - 0.2); return ES ? 'Más despacio.' : 'Reading slower.'; }
     if (/\b(faster|speed up|mas rapido)\b/.test(q)) { setRate(rate + 0.2); return ES ? 'Más rápido.' : 'Reading faster.'; }
     if (/^(scroll |go |page |move )?(down|abajo)\b|^baja/.test(q)) { scrollBy({ top: innerHeight * 0.8, behavior: 'smooth' }); return ES ? 'Bajando.' : 'Scrolling down.'; }
@@ -245,6 +252,10 @@
       return p ? (p.innerText || p.textContent).trim() : RIGHTS;
     }
     const tw = findTown(q);
+    // Where to get help. The town stays on this device, so the device's own voice reads this one.
+    if (window.siteHelp && /\b(help|lawyers?|legal|attorney|ayuda|abogados?)\b/.test(q) && (tw || /where|near|close|find|donde|cerca|busca/.test(q))) {
+      const say = window.siteHelp.near(tw || ''), box = document.getElementById('help-near'); pub = false; if (box) jump(box); return say;
+    }
     if (tw) return town(tw, q);
     if (/today|this week|past week|last week|recent|\bhoy\b|esta semana|ultima semana|recientes/.test(q)) return recent(7);
     if (/this month|last month|este mes/.test(q)) return recent(30);
@@ -278,7 +289,7 @@
   // Short pieces: Chrome goes silent partway through long ones.
   function pieces(text) {
     const out = [];
-    (text.match(/[^.!?;:]+[.!?;:]*\s*/g) || [text]).forEach((s) => {
+    (text.match(/[^.!?;:؟؛]+[.!?;:؟؛]*\s*/g) || [text]).forEach((s) => {
       s = s.trim(); if (!/[\p{L}\p{N}]/u.test(s)) return;
       while (s.length > 200) { let i = s.lastIndexOf(' ', 200); if (i < 60) i = 200; out.push(s.slice(0, i)); s = s.slice(i).trim(); }
       const l = out.length - 1;
@@ -295,11 +306,61 @@
     || (/Safari/.test(navigator.userAgent) && !/Chrome|Chromium|CriOS|Edg|Firefox|FxiOS/.test(navigator.userAgent));
   // Safari 17+: play speech like media, so the iPhone's silent switch doesn't mute it.
   const loud = () => { try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {} };
-  function openSound() { if (!TTS) return; loud(); if (opened) return; opened = true; try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; TTS.speak(u); } catch (e) {} }
+  function openSound() { openAudio(); if (!TTS) return; loud(); if (opened) return; opened = true; try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; TTS.speak(u); } catch (e) {} }
   const cut = () => { cutAt = Date.now(); try { TTS.cancel(); } catch (e) {} };
-  function hush() { turn++; clearTimeout(timer); live = null; if (TTS && (reading || TTS.speaking || TTS.pending)) cut(); setReading(false); }
+  function hush() { turn++; clearTimeout(timer); if (player) { player.onended = player.onerror = null; player.pause(); } live = null; if (TTS && (reading || TTS.speaking || TTS.pending)) cut(); setReading(false); }
+  // ---------- Natural voice ----------
+  // One player, unlocked during the tap: iPhones only let a player make sound later if it was started by a tap.
+  const SILENCE = 'data:audio/wav;base64,UklGRjQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YRAAAAAAAAAAAAAAAAAAAAAAAAAA';
+  let player = null, unlocked = false, apiDown = 0;
+  const clips = new Map();
+  function openAudio() {
+    if (!VOICE_API || unlocked) return;
+    loud(); unlocked = true;
+    try { player = new Audio(SILENCE); const p = player.play(); if (p) p.catch(() => {}); } catch (e) { player = null; }
+  }
+  // Longer pieces than the device voice uses: they sound more natural and use fewer requests. The first is short so it starts fast.
+  function parts(text) {
+    const out = [];
+    pieces(text).forEach((s) => { const l = out.length - 1; if (l > 0 && out[l].length + s.length < 500) out[l] += ' ' + s; else out.push(s); });
+    return out;
+  }
+  function clip(text, lang) {
+    const k = lang + '|' + text;
+    if (clips.has(k)) return clips.get(k);
+    const stop = new AbortController(), t0 = setTimeout(() => stop.abort(), 7000);
+    const p = fetch(VOICE_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text, lang }), signal: stop.signal })
+      .then((r) => { if (!r.ok) throw new Error(r.status); return r.blob(); }).then((b) => URL.createObjectURL(b)).finally(() => clearTimeout(t0));
+    clips.set(k, p); p.catch(() => clips.delete(k));
+    if (clips.size > 40) { const [old, u] = clips.entries().next().value; clips.delete(old); u.then((x) => URL.revokeObjectURL(x)).catch(() => {}); }
+    return p;
+  }
+  // Call this from a tap. "open" = the words are published text, so they may be sent out.
+  function say(text, lang, open, failed) {
+    lang = lang || LANG;
+    if (!open || !VOICE_API || !player || Date.now() < apiDown || navigator.onLine === false) return speak(text, lang, failed);
+    hush();
+    const list = parts(String(text || '')), l2 = lang.slice(0, 2); if (!list.length) return;
+    const my = turn; setReading(true); loud();
+    const next = (i) => {
+      if (my !== turn) return;
+      if (i >= list.length) return setReading(false);
+      // Anything wrong: the device's own voice picks up from this piece.
+      let gone = false;
+      const giveUp = () => { if (gone || my !== turn) return; gone = true; apiDown = Date.now() + 60000; speak(list.slice(i).join(' '), lang, failed); };
+      clip(list[i], l2).then((url) => {
+        if (my !== turn) return;
+        player.onended = () => next(i + 1); player.onerror = giveUp;
+        player.src = url; player.defaultPlaybackRate = player.playbackRate = rate;
+        const p = player.play(); if (p) p.catch(giveUp);
+        if (list[i + 1]) clip(list[i + 1], l2).catch(() => {});
+      }, giveUp);
+    };
+    next(0);
+  }
+
   function speak(text, lang, failed) {
-    if (!TTS) return;
+    if (!TTS) { hush(); if (failed) failed(); return; }
     hush();
     const list = pieces(String(text || '')); if (!list.length) return;
     const my = turn; lang = lang || LANG;
@@ -344,7 +405,7 @@
   }
 
   // Shared with schools-widget.js so its read-aloud buttons use this same voice.
-  window.siteVoice = { speak: (text) => speak(text, null, () => { show(true); note(t('silent')); }), stop: hush, busy: () => reading };
+  window.siteVoice = { speak: (text) => speak(text, /[\u0600-\u06ff]/.test(text) ? PAGE_LANG : null, () => { show(true); note(t('silent')); }), stop: hush, busy: () => reading };
 
   // ---------- UI ----------
   const RED = '#e0141e';
@@ -402,7 +463,7 @@ html.lf .vo-chips span,html.lf .vo-q{color:var(--lf-muted)}
 
   const bar = document.createElement('div');
   bar.className = 'vo-bar vo-float';
-  bar.innerHTML = (TTS ? `<button type="button" class="vo-read" aria-pressed="false"></button>` : '') +
+  bar.innerHTML = (TTS || VOICE_API ? `<button type="button" class="vo-read" aria-pressed="false"></button>` : '') +
     `<button type="button" class="vo-ask" aria-haspopup="dialog" aria-expanded="false">${MIC}<span>${esc(t('btn'))}</span></button>`;
   const readBtn = bar.querySelector('.vo-read'), askBtn = bar.querySelector('.vo-ask');
 
@@ -418,7 +479,7 @@ html.lf .vo-chips span,html.lf .vo-q{color:var(--lf-muted)}
   <p class="vo-a" aria-live="polite"></p>
   <button type="button" class="vo-stop" hidden>${esc(t('stop'))}</button>
   <form class="vo-form"><input type="text" maxlength="200" placeholder="${esc(t('type'))}" aria-label="${esc(t('type'))}" enterkeyhint="send"><button type="submit">${esc(t('ask'))}</button></form>
-  <div class="vo-chips"><span>${esc(t('try'))}:</span>${SUGG.map((s) => `<button type="button">${esc(s)}</button>`).join('')}</div>
+  <div class="vo-chips"><span>${esc(t('try'))}:</span>${SUGG.map((s) => `<button type="button" data-q="${esc(s)}">${esc(s)}</button>`).join('')}</div>
   ${SR ? `<p class="vo-priv">${esc(t('priv'))}</p>` : ''}`;
   document.body.appendChild(panel);
   // The buttons live in the app's top bar, on every screen, so they never cover the page.
@@ -442,26 +503,40 @@ html.lf .vo-chips span,html.lf .vo-q{color:var(--lf-muted)}
   function run(guesses) {
     return ready.then(() => {
       const [said, a] = best([].concat(guesses));
-      note(TTS ? '' : t('noTts'));
+      note(TTS || VOICE_API ? '' : t('noTts'));
       qEl.hidden = false; qEl.textContent = t('you') + ': “' + said + '”';
       aEl.textContent = a.length > 900 ? a.slice(0, 900).replace(/\s\S*$/, '') + '…' : a;
       if (!a) return hush();
-      if (!/^(repeat|say|again|repite|otra)/.test(clean(said))) lastAnswer = a;
-      speak(a, /\bread\b|\blee|\bleer/.test(clean(said)) ? PAGE_LANG : LANG, () => note(t('silent')));
+      if (!/^(repeat|say|again|repite|otra)/.test(clean(said))) { lastAnswer = a; lastPub = pub; }
+      // Arabic and Persian: the page translator rewrites the answer on screen, so wait for that and read the translation.
+      if (/^(ar|fa)/.test(PAGE_LANG) && !/[\u0600-\u06ff]/.test(a)) {
+        const my = turn, open = pub, shown = aEl.textContent, t0 = Date.now();
+        return new Promise((done) => {
+          const look = () => {
+            if (my !== turn || panel.hidden) return done();
+            const now = aEl.textContent, ok = now !== shown && /[\u0600-\u06ff]/.test(now);
+            if (!ok && Date.now() - t0 < 3000) return setTimeout(look, 150);
+            say(ok ? now : a, ok ? PAGE_LANG : LANG, open, () => note(t('silent'))); done();
+          };
+          setTimeout(look, 300);
+        });
+      }
+      say(a, /\bread\b|\blee|\bleer/.test(clean(said)) ? PAGE_LANG : LANG, pub, () => note(t('silent')));
     });
   }
 
   if (readBtn) readBtn.addEventListener('click', () => {
     if (reading) return hush();
-    listenStop(); opened = true;
-    speak(readHere(), PAGE_LANG, () => { show(true); note(t('silent')); });
+    listenStop(); const w = readHere();
+    if (pub) openSound(); else opened = true;
+    say(w, PAGE_LANG, pub, () => { show(true); note(t('silent')); });
   });
   // One tap on Ask opens the panel and starts listening.
   askBtn.addEventListener('click', () => { if (!panel.hidden) return show(false); openSound(); show(true); if (mic) listen(); });
   $('.vo-x').addEventListener('click', () => show(false));
   panel.addEventListener('keydown', (e) => { if (e.key === 'Escape') show(false); });
   $('.vo-form').addEventListener('submit', (e) => { e.preventDefault(); openSound(); listenStop(); const v = input.value.trim(); if (v) { run(v); input.value = ''; } });
-  $('.vo-chips').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { openSound(); listenStop(); run(b.textContent); } });
+  $('.vo-chips').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { openSound(); listenStop(); run(b.dataset.q); } });
   stopBtn.addEventListener('click', hush);
 
   // ---------- Listening ----------
