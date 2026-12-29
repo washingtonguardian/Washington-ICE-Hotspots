@@ -1,5 +1,5 @@
 // Voice: ask the site a question out loud (or type it) and hear the answer read back.
-// Answers come only from this site's files. Published text is read by a natural voice (Azure "Ava") through the wa-voice Worker.
+// Answers come only from this site's files. Published English and Spanish text is read by a natural voice (Cloudflare) through the wa-voice Worker.
 // Chat, stories, address checks and other personal sections always use the device's own voice, and so does everything if the Worker is down.
 (function () {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -16,8 +16,8 @@
     net: ['Your browser could not reach its speech service. Check your connection, or type your question.', 'Tu navegador no pudo conectar con su servicio de voz. Revisa tu conexión, o escribe tu pregunta.'],
     noDev: ['No microphone was found. Plug one in, or type your question.', 'No se encontró un micrófono. Conecta uno, o escribe tu pregunta.'],
     head: ['Talk to this site', 'Habla con este sitio'],
-    priv: ['When you tap the mic, your browser turns your words into text. Chrome and Edge send the sound to Google or Microsoft to do that, and Safari may send it to Apple. This site never receives or saves your voice. Typing a question works too, and your question stays on your device. To read answers and public sections aloud, their text goes through this site\'s server to Microsoft. Chat, stories and address checks are read by your own device.',
-      'Cuando tocas el micrófono, tu navegador convierte tus palabras en texto. Chrome y Edge envían el sonido a Google o Microsoft para hacerlo, y Safari puede enviarlo a Apple. Este sitio nunca recibe ni guarda tu voz. También puedes escribir tu pregunta, y tu pregunta se queda en tu dispositivo. Para leer en voz alta las respuestas y las secciones públicas, su texto pasa por el servidor de este sitio a Microsoft. El chat, las historias y las búsquedas de direcciones los lee tu propio dispositivo.'],
+    priv: ['When you tap the mic, your browser turns your words into text. Chrome and Edge send the sound to Google or Microsoft to do that, and Safari may send it to Apple. This site never receives or saves your voice. Typing a question works too, and your question stays on your device. To read answers and public sections aloud, their English or Spanish text goes to this site\'s server at Cloudflare, which turns it into speech. Chat, stories and address checks are read by your own device.',
+      'Cuando tocas el micrófono, tu navegador convierte tus palabras en texto. Chrome y Edge envían el sonido a Google o Microsoft para hacerlo, y Safari puede enviarlo a Apple. Este sitio nunca recibe ni guarda tu voz. También puedes escribir tu pregunta, y tu pregunta se queda en tu dispositivo. Para leer en voz alta las respuestas y las secciones públicas, su texto pasa por el servidor de este sitio en Cloudflare, que lo convierte en voz. El chat, las historias y las búsquedas de direcciones los lee tu propio dispositivo.'],
     noMic: ['This browser can\'t listen, but you can type a question and hear the answer.', 'Este navegador no puede escuchar, pero puedes escribir una pregunta y oír la respuesta.'],
     noTts: ['This browser can\'t read aloud. Answers show as text.', 'Este navegador no puede leer en voz alta. Las respuestas se muestran como texto.'],
     talk: ['Tap and talk', 'Toca y habla'],
@@ -319,16 +319,16 @@
     loud(); unlocked = true;
     try { player = new Audio(SILENCE); const p = player.play(); if (p) p.catch(() => {}); } catch (e) { player = null; }
   }
-  // Longer pieces than the device voice uses: they sound more natural and use fewer requests. The first is short so it starts fast.
+  // Making a clip takes a little less time than playing it, so keep pieces short and ask for the next two early. The first is shortest so it starts fast.
   function parts(text) {
     const out = [];
-    pieces(text).forEach((s) => { const l = out.length - 1; if (l > 0 && out[l].length + s.length < 500) out[l] += ' ' + s; else out.push(s); });
+    pieces(text).forEach((s) => { const l = out.length - 1; if (l >= 0 && out[l].length + s.length < (l ? 200 : 90)) out[l] += ' ' + s; else out.push(s); });
     return out;
   }
   function clip(text, lang) {
     const k = lang + '|' + text;
     if (clips.has(k)) return clips.get(k);
-    const stop = new AbortController(), t0 = setTimeout(() => stop.abort(), 7000);
+    const stop = new AbortController(), t0 = setTimeout(() => stop.abort(), 15000);
     const p = fetch(VOICE_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text, lang }), signal: stop.signal })
       .then((r) => { if (!r.ok) throw new Error(r.status); return r.blob(); }).then((b) => URL.createObjectURL(b)).finally(() => clearTimeout(t0));
     clips.set(k, p); p.catch(() => clips.delete(k));
@@ -338,7 +338,7 @@
   // Call this from a tap. "open" = the words are published text, so they may be sent out.
   function say(text, lang, open, failed) {
     lang = lang || LANG;
-    if (!open || !VOICE_API || !player || Date.now() < apiDown || navigator.onLine === false) return speak(text, lang, failed);
+    if (!open || !VOICE_API || !/^(en|es)/.test(lang) || !player || Date.now() < apiDown || navigator.onLine === false) return speak(text, lang, failed);
     hush();
     const list = parts(String(text || '')), l2 = lang.slice(0, 2); if (!list.length) return;
     const my = turn; setReading(true); loud();
@@ -347,14 +347,15 @@
       if (i >= list.length) return setReading(false);
       // Anything wrong: the device's own voice picks up from this piece.
       let gone = false;
-      const giveUp = () => { if (gone || my !== turn) return; gone = true; apiDown = Date.now() + 60000; speak(list.slice(i).join(' '), lang, failed); };
+      // 429 = the free daily amount is used up, so don't ask again for a while.
+      const giveUp = (e) => { if (gone || my !== turn) return; gone = true; apiDown = Date.now() + (e && e.message === '429' ? 1800000 : 60000); speak(list.slice(i).join(' '), lang, failed); };
       clip(list[i], l2).then((url) => {
         if (my !== turn) return;
         player.onended = () => next(i + 1); player.onerror = giveUp;
         player.src = url; player.defaultPlaybackRate = player.playbackRate = rate;
         const p = player.play(); if (p) p.catch(giveUp);
-        if (list[i + 1]) clip(list[i + 1], l2).catch(() => {});
-      }, giveUp);
+        }, giveUp);
+      [1, 2].forEach((n) => { if (list[i + n]) clip(list[i + n], l2).catch(() => {}); });
     };
     next(0);
   }
